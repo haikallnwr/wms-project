@@ -1,0 +1,25 @@
+import { RoleUser } from "@prisma/client";
+import z, { ZodType } from "zod";
+
+export class UseValidation {
+    static readonly USER_REGISTER: ZodType = z.object({
+        uname: z.string(),
+        full_name: z.string(),
+        city: z.string(),
+        password: z.string().min(8),
+        role: z.enum(Object.values(RoleUser) as [RoleUser, ...RoleUser[]])
+    })
+
+    static readonly USER_LOGIN: ZodType = z.object({
+        uname: z.string(),
+        password: z.string().min(8)
+    })
+
+    static readonly USER_UPDATE: ZodType = z.object({
+        uname: z.string().optional(),
+        full_name: z.string().optional(),
+        city: z.string().optional(),
+        password: z.string().min(8).optional(),
+        role: z.enum(Object.values(RoleUser) as [RoleUser, ...RoleUser[]]).optional()
+    })
+}
