@@ -26,16 +26,14 @@ model users {
   isActive   Boolean? @default(true)
   created_at DateTime @default(now()) @db.Timestamp(6)
   updated_at DateTime @updatedAt @db.Timestamp(6)
-
-  logActivities log_activities?
 }
 
 model log_activities {
   id         Int      @id @default(autoincrement())
   user_id    Int      @unique
-  token      String   @db.VarChar(255)
+  subject_id Int
+  reason     String   @db.VarChar(255)
+  module     String   @db.VarChar(255)
   created_at DateTime @default(now()) @db.Timestamp(6)
   updated_at DateTime @updatedAt @db.Timestamp(6)
-
-  user users @relation(fields: user_id, references: id)
 }

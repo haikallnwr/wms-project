@@ -3,7 +3,7 @@ import { ResponseError } from "../lib/error";
 import { prisma } from "../lib/prisma";
 import { Validation } from "../lib/validation";
 import { UseValidation } from "../middleware/validation";
-import { toUserResponse, UserRegister, UserResponse } from "../model/user";
+import { toUserResponse, UserLogin, UserRegister, UserResponse, UserUpdate } from "../model/user";
 import { RoleUser } from "@prisma/client";
 
 export class UserService {
@@ -46,6 +46,46 @@ export class UserService {
 
         if (!response) {
             throw new ResponseError(404, "Uname not found")
+        }
+
+        return toUserResponse(response)
+    }
+
+    static async userLogin(request: UserLogin): Promise<UserResponse> {
+        const loginValidate = Validation.validate(UseValidation.USER_LOGIN, request) as UserLogin
+        const response = await prisma.users.findUnique({
+            where: {
+                uname: loginValidate.uname
+            }
+        })
+
+        if (!response) {
+            throw new ResponseError(404, "Uname not found")
+        }
+
+        const checkHashPassword = await bcrypt.compare(loginValidate.password, response.password)
+        if (!checkHashPassword) {
+            throw new ResponseError(404, "Password Not Matched")
+        }
+
+        return toUserResponse(response)
+    }
+
+    static async update(id: number, request: UserUpdate): Promise<UserResponse> {
+        const updateValidate = Validation.validate(UseValidation.USER_UPDATE, request) as UserUpdate
+        const response = await prisma.users.update({
+            where: {
+                id:id
+            },
+            data: {
+                city: updateValidate.city,
+                role: updateValidate.role,
+                uname: updateValidate.uname
+            }
+        })
+
+        if (!response) {
+            throw new ResponseError(400, "Invalid Request")
         }
 
         return toUserResponse(response)

@@ -10,7 +10,7 @@ export type UserRegister = {
 }
 
 export type UserUpdate = {
-    email?: string
+    uname?: string
     password?: string
     role?: RoleUser
     city?: string

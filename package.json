@@ -7,7 +7,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "dev:api": "nodemon api/app.ts",
+    "build:api": "npx prisma generate && tsc ./api",
+    "start:api": "node api/build/app.js"
   },
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.7.0",
