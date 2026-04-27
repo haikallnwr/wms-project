@@ -26,14 +26,66 @@ model users {
   isActive   Boolean? @default(true)
   created_at DateTime @default(now()) @db.Timestamp(6)
   updated_at DateTime @updatedAt @db.Timestamp(6)
+
+  logActivities log_activities[]
 }
 
 model log_activities {
   id         Int      @id @default(autoincrement())
-  user_id    Int      @unique
+  user_id    Int
   subject_id Int
   reason     String   @db.VarChar(255)
   module     String   @db.VarChar(255)
   created_at DateTime @default(now()) @db.Timestamp(6)
   updated_at DateTime @updatedAt @db.Timestamp(6)
+  user       users    @relation(fields: [user_id], references: [id])
+}
+
+model items {
+  id            Int             @id @default(autoincrement())
+  sku           String          @unique @db.Char(10)
+  item_name     String          @db.VarChar(100)
+  item_brand    String          @db.VarChar(100)
+  category_id   Int
+  uom           String          @db.VarChar(65)
+  begin_stock   Int             @db.Int
+  current_stock Int             @db.Int
+  isActive      Boolean?        @default(true)
+  created_at    DateTime        @default(now()) @db.Timestamp(6)
+  updated_at    DateTime        @updatedAt @db.Timestamp(6)
+  category      item_categories @relation(fields: [category_id], references: [id])
+}
+
+model item_categories {
+  id            Int      @id @default(autoincrement())
+  category_name String   @unique @db.VarChar(255)
+  description   String   @db.Text
+  isActive      Boolean? @default(true)
+  created_at    DateTime @default(now()) @db.Timestamp(6)
+  updated_at    DateTime @updatedAt @db.Timestamp(6)
+
+  items items[]
+}
+
+model warehouses {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(45)
+  description String   @db.Text
+  city        String   @db.VarChar(50)
+  address     String   @db.Text
+  postal_code String   @db.Char(8)
+  isActive    Boolean? @default(true)
+  created_at  DateTime @default(now()) @db.Timestamp(6)
+  updated_at  DateTime @updatedAt @db.Timestamp(6)
+}
+
+model suppliers {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(45)
+  city        String   @db.VarChar(50)
+  address     String   @db.Text
+  postal_code String   @db.Char(8)
+  isActive    Boolean? @default(true)
+  created_at  DateTime @default(now()) @db.Timestamp(6)
+  updated_at  DateTime @updatedAt @db.Timestamp(6)
 }

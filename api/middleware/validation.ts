@@ -22,4 +22,34 @@ export class UseValidation {
         password: z.string().min(8).optional(),
         role: z.enum(Object.values(RoleUser) as [RoleUser, ...RoleUser[]]).optional()
     })
+
+    static readonly WAREHOUSE_REGISTER: ZodType = z.object({
+        name: z.string(),
+        city: z.string(),
+        description: z.string(),
+        postal_code: z.string(),
+        address: z.string()
+    })
+
+    static readonly WAREHOUSE_UPDATE: ZodType = z.object({
+        name: z.string().optional(),
+        city: z.string().optional(),
+        description: z.string().optional(),
+        postal_code: z.string().optional(),
+        address: z.string().optional()
+    })
+
+    static readonly SUPPLIER_REGISTER: ZodType = z.object({
+        name: z.string(),
+        city: z.string(),
+        postal_code: z.string(),
+        address: z.string()
+    })
+
+    static readonly SUPPLIER_UPDATE: ZodType = z.object({
+        name: z.string().optional(),
+        city: z.string().optional(),
+        postal_code: z.string().optional(),
+        address: z.string().optional()
+    })
 }

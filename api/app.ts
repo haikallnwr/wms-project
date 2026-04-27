@@ -2,7 +2,8 @@ import "dotenv/config"
 import express from "express"
 import cors from "cors"
 import { userRouter } from "./route/user"
-import { errorMiddleware } from "./middleware/error"
+import { errorMiddleware, verifyJsonWebToken } from "./middleware/error"
+import { managementRouter } from "./route/management"
 
 const web = express()
 web.use(cors())
@@ -10,6 +11,7 @@ web.use(express.json())
 web.use(errorMiddleware)
 
 web.use("/api/users", userRouter)
+web.use("/api/management", verifyJsonWebToken, managementRouter)
 
 const PORT: number = parseInt(process.env.APP_PORT as string, 10)
 web.listen(PORT, () => {
