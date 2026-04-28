@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
+import NavbarLandingPage from "@/components/NavbarLandingPage";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,7 +20,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html suppressHydrationWarning data-t lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col text-zinc-500 bg-zinc-100 dark:text-zinc-400 dark:bg-zinc-900">{children}</body>
+      <body className="min-h-full flex flex-col text-zinc-500 bg-zinc-100 dark:text-zinc-400 dark:bg-zinc-900">
+        <NavbarLandingPage />
+        {children}
+      </body>
     </html>
   );
 }
