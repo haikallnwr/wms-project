@@ -1,7 +1,8 @@
+import { ResponseError } from "../lib/error";
 import { prisma } from "../lib/prisma";
 import { Validation } from "../lib/validation";
 import { UseValidation } from "../middleware/validation";
-import { ItemRegister, ItemResponse, toItemResponse } from "../model/item";
+import { ItemRegister, ItemResponse, toItemResponse, toItemResponseGetAll } from "../model/item";
 
 export class ItemService {
     static async itemRegister(request: ItemRegister): Promise<ItemResponse> {
@@ -21,6 +22,53 @@ export class ItemService {
             }
         })
 
+        return toItemResponse(result)
+    }
+
+    static async itemGetDetail(id: number): Promise<ItemResponse> {
+        const result = await prisma.items.findUnique({
+            where: {
+                id: id
+            },
+            include: {
+                category: true
+            }
+        })
+
+        if (!result) {
+            throw new ResponseError(400, "Item Not Found")
+        }
+
+        return toItemResponse(result)
+    }
+
+    static async itemGetAll(): Promise<ItemResponse[]> {
+        const result = await prisma.items.findMany({
+            include: {
+                category: true
+            }
+        })
+
+        return toItemResponseGetAll(result)
+    }
+
+    static async itemDeactive(id: number): Promise<ItemResponse> {
+        const result = await prisma.items.update({
+            where: {
+                id: id
+            },
+            data: {
+                isActive: false
+            },
+            include: {
+                category: true
+            }
+        })
+
+        if (!result) {
+            throw new ResponseError(404, "Item Not Found")
+        }
+        
         return toItemResponse(result)
     }
 }

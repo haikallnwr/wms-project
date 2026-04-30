@@ -4,6 +4,7 @@ import cors from "cors"
 import { userRouter } from "./route/user"
 import { errorMiddleware, verifyJsonWebToken } from "./middleware/error"
 import { managementRouter } from "./route/management"
+import { itemRouter } from "./route/item"
 
 const web = express()
 web.use(cors())
@@ -12,6 +13,7 @@ web.use(errorMiddleware)
 
 web.use("/api/users", userRouter)
 web.use("/api/management", verifyJsonWebToken, managementRouter)
+web.use("/api/items", verifyJsonWebToken, itemRouter)
 
 const PORT: number = parseInt(process.env.APP_PORT as string, 10)
 web.listen(PORT, () => {
