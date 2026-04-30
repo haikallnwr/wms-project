@@ -52,4 +52,22 @@ export class UseValidation {
         postal_code: z.string().optional(),
         address: z.string().optional()
     })
+
+    static readonly ITEM_REGISTER: ZodType = z.object({
+        sku: z.string(),
+        item_name: z.string(),
+        item_brand: z.string(),
+        category_id: z.number().min(1),
+        uom: z.string(),
+        begin_stock: z.number().min(1),
+    })
+
+    static readonly ITEM_UPDATE: ZodType = z.object({
+        sku: z.string().optional(),
+        item_name: z.string().optional(),
+        item_brand: z.string().optional(),
+        category_id: z.number().min(1).optional(),
+        uom: z.string().optional(),
+        begin_stock: z.number().min(1).optional(),
+    })
 }

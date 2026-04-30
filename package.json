@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "dev:api": "nodemon api/app.ts",
+    "dev:api": "tsx api/api.ts",
     "build:api": "npx prisma generate && tsc ./api",
     "start:api": "node api/build/app.js"
   },
@@ -24,6 +24,7 @@
     "jsonwebtoken": "^9.0.3",
     "next": "16.2.4",
     "next-themes": "^0.4.6",
+    "nodemon": "^3.1.14",
     "prisma": "^7.3.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -39,6 +40,7 @@
     "eslint-config-next": "16.2.4",
     "tailwindcss": "^4",
     "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
     "typescript": "^5",
     "zod": "^4.3.6"
   }
