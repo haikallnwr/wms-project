@@ -1,4 +1,5 @@
 import { Prisma } from "@prisma/client"
+import { LogResponse } from "./management"
 
 type itemPayload = Prisma.itemsGetPayload<{
     include: {
@@ -52,9 +53,10 @@ export type ItemResponse = {
     isActive: boolean
     created_at: Date
     updated_at: Date
+    logs?: LogResponse[]
 }
 
-export function toItemResponse(item: itemPayload): ItemResponse {
+export function toItemResponse(item: itemPayload, logs?: LogResponse[]): ItemResponse {
     return {
         id: item.id,
         sku: item.sku,
@@ -66,7 +68,8 @@ export function toItemResponse(item: itemPayload): ItemResponse {
         category_name: item.category.category_name,
         isActive: item.isActive as boolean,
         created_at: item.created_at,
-        updated_at: item.updated_at
+        updated_at: item.updated_at,
+        logs: logs
     }
 }
 

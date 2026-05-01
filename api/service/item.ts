@@ -3,6 +3,7 @@ import { prisma } from "../lib/prisma";
 import { Validation } from "../lib/validation";
 import { UseValidation } from "../middleware/validation";
 import { ItemRegister, ItemResponse, toItemResponse, toItemResponseGetAll } from "../model/item";
+import { LogResponse } from "../model/management";
 
 export class ItemService {
     static async itemRegister(request: ItemRegister): Promise<ItemResponse> {
@@ -39,7 +40,17 @@ export class ItemService {
             throw new ResponseError(400, "Item Not Found")
         }
 
-        return toItemResponse(result)
+        const logItem = await prisma.$queryRaw<LogResponse[]>`
+            SELECT 
+                la.reason as clause, 
+                la.created_at as time, 
+                u.full_name as user_name 
+            FROM log_activities la 
+            LEFT JOIN users u ON la.user_id = u.id 
+            WHERE subject_id = ${id} AND module = 'ITEM'
+        `
+
+        return toItemResponse(result, logItem)
     }
 
     static async itemGetAll(): Promise<ItemResponse[]> {

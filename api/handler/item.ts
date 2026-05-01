@@ -51,4 +51,50 @@ export class ItemHandler {
             next(e)
         }
     }
+
+    static async itemGetAll(req: Request, res: Response, next: NextFunction) {
+        try {
+            // Handling request parameter into service layer
+            const result = await ItemService.itemGetAll()
+
+            // Response result into JSON
+            res.status(200).json({
+                metadata: {
+                    code: 200,
+                    msg: "Success get all item"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
+
+    static async itemDeactive(req: Request, res: Response, next: NextFunction) {
+        try {
+            // catch id from parameter
+            const id = Number(req.params.id)
+
+            // Get token n tl to middleware layer
+            const header = req.headers.authorization
+            const token = await getDetailToken(header as string)
+            
+            // Handling request into service layer
+            const result = await ItemService.itemDeactive(id)
+
+            // storing log into database
+            storeLog(token.id, result.id, `Deactive item at: ${result.created_at}`, "ITEM")
+
+            // Response result into JSON
+            res.status(200).json({
+                metadata: {
+                    code: 204,
+                    msg: "Success deactive item"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
 }
