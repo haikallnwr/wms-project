@@ -56,6 +56,13 @@ export type ItemResponse = {
     logs?: LogResponse[]
 }
 
+export type ItemUsed = {
+    item_id: number
+    reason: string
+    qty: number
+    warehouse_id: number
+}
+
 export function toItemResponse(item: itemPayload, logs?: LogResponse[]): ItemResponse {
     return {
         id: item.id,

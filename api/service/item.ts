@@ -82,4 +82,6 @@ export class ItemService {
         
         return toItemResponse(result)
     }
+
+    // static async itemUsed()
 }
