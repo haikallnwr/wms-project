@@ -16,6 +16,13 @@ enum RoleUser {
   LOGISTIK
 }
 
+enum ReasonUsed {
+  HUMAN_ERROR_PLUS
+  HUMAN_ERROR_MINUS
+  PENGGUNAAN
+  PENAMBAHAN
+}
+
 model users {
   id         Int      @id @default(autoincrement())
   uname      String   @unique
@@ -42,18 +49,29 @@ model log_activities {
 }
 
 model items {
-  id            Int             @id @default(autoincrement())
-  sku           String          @unique @db.Char(10)
-  item_name     String          @db.VarChar(100)
-  item_brand    String          @db.VarChar(100)
-  category_id   Int
-  uom           String          @db.VarChar(65)
-  begin_stock   Int             @db.Int
-  current_stock Int             @db.Int
-  isActive      Boolean?        @default(true)
-  created_at    DateTime        @default(now()) @db.Timestamp(6)
-  updated_at    DateTime        @updatedAt @db.Timestamp(6)
-  category      item_categories @relation(fields: [category_id], references: [id])
+  id          Int               @id @default(autoincrement())
+  sku         String            @unique @db.Char(10)
+  item_name   String            @db.VarChar(100)
+  item_brand  String            @db.VarChar(100)
+  category_id Int
+  uom         String            @db.VarChar(65)
+  begin_stock Int               @db.Int
+  isActive    Boolean?          @default(true)
+  created_at  DateTime          @default(now()) @db.Timestamp(6)
+  updated_at  DateTime          @updatedAt @db.Timestamp(6)
+  category    item_categories   @relation(fields: [category_id], references: [id])
+  warehouses  item_warehouses[]
+  logItems    log_items[]
+}
+
+model item_warehouses {
+  item_id       Int
+  warehouse_id  Int
+  current_stock Int        @db.Int
+  item          items      @relation(fields: [item_id], references: [id])
+  warehouse     warehouses @relation(fields: [warehouse_id], references: [id])
+
+  @@id([item_id, warehouse_id])
 }
 
 model item_categories {
@@ -68,15 +86,17 @@ model item_categories {
 }
 
 model warehouses {
-  id          Int      @id @default(autoincrement())
-  name        String   @db.VarChar(45)
-  description String   @db.Text
-  city        String   @db.VarChar(50)
-  address     String   @db.Text
-  postal_code String   @db.Char(8)
-  isActive    Boolean? @default(true)
-  created_at  DateTime @default(now()) @db.Timestamp(6)
-  updated_at  DateTime @updatedAt @db.Timestamp(6)
+  id          Int               @id @default(autoincrement())
+  name        String            @db.VarChar(45)
+  description String            @db.Text
+  city        String            @db.VarChar(50)
+  address     String            @db.Text
+  postal_code String            @db.Char(8)
+  isActive    Boolean?          @default(true)
+  created_at  DateTime          @default(now()) @db.Timestamp(6)
+  updated_at  DateTime          @updatedAt @db.Timestamp(6)
+  items       item_warehouses[]
+  logItems    log_items[]
 }
 
 model suppliers {
@@ -88,4 +108,17 @@ model suppliers {
   isActive    Boolean? @default(true)
   created_at  DateTime @default(now()) @db.Timestamp(6)
   updated_at  DateTime @updatedAt @db.Timestamp(6)
+}
+
+model log_items {
+  id           Int        @id @default(autoincrement())
+  item_id      Int        @db.Int
+  warehouse_id Int        @db.Int
+  qty          Int        @db.Int
+  reason       ReasonUsed
+  remarks      String     @db.Text()
+  created_at   DateTime   @default(now()) @db.Timestamp(6)
+  updated_at   DateTime   @updatedAt @db.Timestamp(6)
+  warehouse    warehouses @relation(fields: [warehouse_id], references: [id])
+  item         items      @relation(fields: [item_id], references: [id])
 }

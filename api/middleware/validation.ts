@@ -1,4 +1,4 @@
-import { RoleUser } from "@prisma/client";
+import { ReasonUsed, RoleUser } from "@prisma/client";
 import z, { ZodType } from "zod";
 
 export class UseValidation {
@@ -60,6 +60,9 @@ export class UseValidation {
         category_id: z.number().min(1),
         uom: z.string(),
         begin_stock: z.number().min(1),
+        warehouse_ids: z.array(
+            z.number().int().min(1)
+        ).min(1, 'At least assign to one warehouse')
     })
 
     static readonly ITEM_UPDATE: ZodType = z.object({
@@ -69,5 +72,16 @@ export class UseValidation {
         category_id: z.number().min(1).optional(),
         uom: z.string().optional(),
         begin_stock: z.number().min(1).optional(),
+        warehouse_ids: z.array(
+            z.number().int().min(1)
+        ).optional()
+    })
+
+    static readonly ITEM_USED: ZodType = z.object({
+        item_id: z.number().min(1),
+        warehouse_id: z.number().min(1),
+        qty: z.number().min(1),
+        remarks: z.string().min(5),
+        reason: z.enum(Object.values(ReasonUsed) as [ReasonUsed, ...ReasonUsed[]])
     })
 }

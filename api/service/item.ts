@@ -2,7 +2,7 @@ import { ResponseError } from "../lib/error";
 import { prisma } from "../lib/prisma";
 import { Validation } from "../lib/validation";
 import { UseValidation } from "../middleware/validation";
-import { ItemRegister, ItemResponse, toItemResponse, toItemResponseGetAll } from "../model/item";
+import { ItemRegister, ItemResponse, ItemUsed, ItemUsedResponse, toItemResponse, toItemResponseGetAll, toItemUsed, toItemUsedGetAll } from "../model/item";
 import { LogResponse } from "../model/management";
 
 export class ItemService {
@@ -12,14 +12,26 @@ export class ItemService {
             data: {
                 sku: itemValidate.sku,
                 begin_stock: itemValidate.begin_stock,
-                current_stock: itemValidate.begin_stock,
                 category_id: itemValidate.category_id,
                 item_brand: itemValidate.item_brand,
                 item_name: itemValidate.item_name,
-                uom: itemValidate.uom
+                uom: itemValidate.uom,
+                warehouses: {
+                    create: itemValidate.warehouse_ids.map((id) => ({
+                        warehouse: {
+                            connect: { id },
+                        },
+                        current_stock: itemValidate.begin_stock
+                    }))
+                }
             },
             include: {
-                category: true
+                category: true,
+                warehouses: {
+                    include: {
+                        warehouse: true
+                    }
+                }
             }
         })
 
@@ -32,7 +44,12 @@ export class ItemService {
                 id: id
             },
             include: {
-                category: true
+                category: true,
+                warehouses: {
+                    include: {
+                        warehouse: true
+                    }
+                }
             }
         })
 
@@ -56,7 +73,12 @@ export class ItemService {
     static async itemGetAll(): Promise<ItemResponse[]> {
         const result = await prisma.items.findMany({
             include: {
-                category: true
+                category: true,
+                warehouses: {
+                    include: {
+                        warehouse: true
+                    }
+                }
             }
         })
 
@@ -72,16 +94,106 @@ export class ItemService {
                 isActive: false
             },
             include: {
-                category: true
+                category: true,
+                warehouses: {
+                    include: {
+                        warehouse: true
+                    }
+                }
             }
         })
 
         if (!result) {
             throw new ResponseError(404, "Item Not Found")
         }
-        
+
         return toItemResponse(result)
     }
 
-    // static async itemUsed()
+    static async itemUsed(request: ItemUsed): Promise<ItemUsedResponse> {
+        const itemUsedValidate = Validation.validate(UseValidation.ITEM_USED, request) as ItemUsed
+
+        const result = await prisma.$transaction(async (tx) => {
+            const log = await tx.log_items.create({
+                data: {
+                    item_id: itemUsedValidate.item_id,
+                    qty: itemUsedValidate.qty,
+                    warehouse_id: itemUsedValidate.warehouse_id,
+                    remarks: itemUsedValidate.remarks,
+                    reason: itemUsedValidate.reason
+                },
+                include: {
+                    item: true,
+                    warehouse: true
+                }
+            })
+
+            const stockActionMap = {
+                HUMAN_ERROR_PLUS: "increment",
+                PENAMBAHAN: "increment",
+                HUMAN_ERROR_MINUS: "decrement",
+                PENGGUNAAN: "decrement"
+            } as const
+
+            const action = stockActionMap[log.reason]
+
+            if (!action) {
+                throw new ResponseError(400, `Invalid reason: ${log.reason}`)
+            }
+
+            if (action === "increment") {
+                await tx.item_warehouses.update({
+                    where: {
+                        item_id_warehouse_id: {
+                            item_id: log.item_id,
+                            warehouse_id: log.warehouse_id
+                        }
+                    },
+                    data: {
+                        current_stock: {
+                            increment: log.qty
+                        }
+                    }
+                })
+            } else {
+                const updated = await tx.item_warehouses.updateMany({
+                    where: {
+                        item_id: log.item_id,
+                        warehouse_id: log.warehouse_id,
+                        current_stock: {
+                            gte: log.qty
+                        }
+                    },
+                    data: {
+                        current_stock: {
+                            decrement: log.qty
+                        }
+                    }
+                })
+
+                if (updated.count === 0) {
+                    throw new ResponseError(400, "Insufficient stock")
+                }
+            }
+
+            return log
+        })
+
+        return toItemUsed(result)
+    }
+
+    static async itemUsedGetAll(): Promise<ItemUsedResponse[]> {
+        const result = await prisma.log_items.findMany({
+            include: {
+                item: true,
+                warehouse: true
+            }
+        })
+
+        if (!result) {
+            throw new ResponseError(404, "Not Having Used Item")
+        }
+
+        return toItemUsedGetAll(result)
+    }
 }

@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { getDetailToken } from "../middleware/token";
-import { ItemRegister } from "../model/item";
+import { ItemRegister, ItemUsed } from "../model/item";
 import { ItemService } from "../service/item";
 import { storeLog } from "../lib/log";
 
@@ -90,6 +90,32 @@ export class ItemHandler {
                 metadata: {
                     code: 204,
                     msg: "Success deactive item"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
+
+    static async itemUsed(req: Request, res: Response, next: NextFunction) {
+        try {
+            // catch token to get information
+            const header = req.headers.authorization
+            const token = await getDetailToken(header as string)
+
+            // Handling into service layer
+            const request = req.body as ItemUsed
+            const result = await ItemService.itemUsed(request)
+
+            // storing into log db
+            storeLog(token.id, result.id, `Used item: ${result.item_name}`, "LOG_ITEM")
+
+            // Response result into JSON
+            res.status(201).json({
+                metadata: {
+                    code: 201,
+                    msg: "Success used item"
                 },
                 data: result
             })
