@@ -123,4 +123,22 @@ export class ItemHandler {
             next(e)
         }
     }
+
+    static async itemUsedGetAll(req: Request, res: Response, next: NextFunction) {
+        try {
+            // Handling into service layer
+            const result = await ItemService.itemUsedGetAll()
+
+            // Response result into JSON
+            res.status(201).json({
+                metadata: {
+                    code: 201,
+                    msg: "Success get all log items"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
 }
