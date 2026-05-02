@@ -1,4 +1,4 @@
-import { Prisma, ReasonUsed } from "@prisma/client"
+import { item_categories, Prisma, ReasonUsed } from "@prisma/client"
 import { LogResponse } from "./management"
 
 type itemPayload = Prisma.itemsGetPayload<{
@@ -19,12 +19,6 @@ type itemUsedPayload = Prisma.log_itemsGetPayload<{
     }
 }>
 
-type categoryItemPayload = Prisma.item_categoriesGetPayload<{
-    include: {
-        items: true
-    }
-}>
-
 export type CategoryItemRegister = {
     category_name: string
     description: string
@@ -35,6 +29,14 @@ export type CategoryItemUpdate = {
     description?: string
 }
 
+export type CategoryItemResponse = {
+    id: number
+    category_name: string
+    description: string
+    created_at: Date
+    updated_at: Date
+    isActive: boolean
+}
 
 export type ItemRegister = {
     sku: string
@@ -114,6 +116,7 @@ export function toItemResponse(item: itemPayload, logs?: LogResponse[]): ItemRes
     }
 }
 
+
 export function toItemResponseGetAll(items: itemPayload[]): ItemResponse[] {
     return items.map((item) => ({
         id: item.id,
@@ -156,5 +159,27 @@ export function toItemUsedGetAll(item: itemUsedPayload[]): ItemUsedResponse[] {
         remarks: item.remarks,
         created_at: item.created_at,
         updated_at: item.updated_at
+    }))
+}
+
+export function toItemCategoryResponse(category: item_categories): CategoryItemResponse {
+    return {
+        id: category.id,
+        category_name: category.category_name,
+        description: category.description,
+        created_at: category.created_at,
+        updated_at: category.updated_at,
+        isActive: category.isActive as boolean,
+    }
+}
+
+export function toItemCategoryResponseAll(categories: item_categories[]): CategoryItemResponse[] {
+    return categories.map((category) => ({
+        id: category.id,
+        category_name: category.category_name,
+        description: category.description,
+        created_at: category.created_at,
+        updated_at: category.updated_at,
+        isActive: category.isActive as boolean,
     }))
 }

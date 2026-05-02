@@ -2,7 +2,7 @@ import { ResponseError } from "../lib/error";
 import { prisma } from "../lib/prisma";
 import { Validation } from "../lib/validation";
 import { UseValidation } from "../middleware/validation";
-import { ItemRegister, ItemResponse, ItemUsed, ItemUsedResponse, toItemResponse, toItemResponseGetAll, toItemUsed, toItemUsedGetAll } from "../model/item";
+import { CategoryItemRegister, CategoryItemResponse, ItemRegister, ItemResponse, ItemUsed, ItemUsedResponse, toItemCategoryResponse, toItemCategoryResponseAll, toItemResponse, toItemResponseGetAll, toItemUsed, toItemUsedGetAll } from "../model/item";
 import { LogResponse } from "../model/management";
 
 export class ItemService {
@@ -195,5 +195,58 @@ export class ItemService {
         }
 
         return toItemUsedGetAll(result)
+    }
+
+    static async itemCategoryRegister(request: CategoryItemRegister): Promise<CategoryItemResponse> {
+        const categoryValidate = await Validation.validate(UseValidation.CATEGORY_REGISTER, request) as CategoryItemRegister
+        const result = await prisma.item_categories.create({
+            data: {
+                category_name: categoryValidate.category_name,
+                description: categoryValidate.description
+            }
+        })
+
+        return toItemCategoryResponse(result)
+    }
+
+    static async itemCategoryGet(id: number): Promise<CategoryItemResponse> {
+        const result = await prisma.item_categories.findUnique({
+            where: {
+                id: id
+            }
+        })
+
+        if (!result) {
+            throw new ResponseError(404, "Category Not Found")
+        }
+
+        return toItemCategoryResponse(result)
+    }
+
+    static async itemCategoryGetAll(): Promise<CategoryItemResponse[]> {
+        const result = await prisma.item_categories.findMany()
+
+        if (!result) {
+            throw new ResponseError(404, "Category hasn't been create")
+        }
+        
+        return toItemCategoryResponseAll(result)
+    }
+
+    static async itemCategoryDeactive(id: number): Promise<CategoryItemResponse> {
+        const result = await prisma.item_categories.update({
+            where: {
+                id: id
+            },
+            data: {
+                isActive: false
+            },
+        })
+
+        if (!result) {
+            throw new ResponseError(404, "Category Not Found")
+        }
+
+        return toItemCategoryResponse(result)
     }
 }

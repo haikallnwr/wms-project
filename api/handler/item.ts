@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { getDetailToken } from "../middleware/token";
-import { ItemRegister, ItemUsed } from "../model/item";
+import { CategoryItemRegister, ItemRegister, ItemUsed } from "../model/item";
 import { ItemService } from "../service/item";
 import { storeLog } from "../lib/log";
 
@@ -134,6 +134,99 @@ export class ItemHandler {
                 metadata: {
                     code: 201,
                     msg: "Success get all log items"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
+
+    static async itemCategoryRegister(req: Request, res: Response, next: NextFunction) {
+        try {
+            // catch token to get information
+            const header = req.headers.authorization
+            const token = await getDetailToken(header as string)
+
+            // Handling into service layer
+            const request = req.body as CategoryItemRegister
+            const result = await ItemService.itemCategoryRegister(request)
+
+            // storing into log db
+            storeLog(token.id, result.id, `Create category: ${result.category_name}`, "CATEGORY_ITEM")
+
+            // Response result into JSON
+            res.status(201).json({
+                metadata: {
+                    code: 201,
+                    msg: "Success create category"
+                },
+                data: result
+            }) 
+        } catch (e) {
+            next(e)
+        }
+    }
+
+    static async itemCategoryGetDetail(req: Request, res: Response, next: NextFunction) {
+        try {
+            // catch id from parameter
+            const id = Number(req.params.id)
+
+            // Handling request parameter into service layer
+            const result = await ItemService.itemCategoryGet(id)
+
+            // Response Result into JSON
+            res.status(200).json({
+                metadata: {
+                    code: 200,
+                    msg: "Success get detail category"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
+
+    static async itemCategoryGetAll(req: Request, res: Response, next: NextFunction) {
+        try {
+            // Handling into service layer
+            const result = await ItemService.itemCategoryGetAll()
+
+            // Response result into JSON
+            res.status(201).json({
+                metadata: {
+                    code: 201,
+                    msg: "Success get all category"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
+
+    static async itemCategoryDeactive(req: Request, res: Response, next: NextFunction) {
+        try {
+            // catch id from parameter
+            const id = Number(req.params.id)
+
+            // Get token n tl to middleware layer
+            const header = req.headers.authorization
+            const token = await getDetailToken(header as string)
+            
+            // Handling request into service layer
+            const result = await ItemService.itemCategoryDeactive(id)
+
+            // storing log into database
+            storeLog(token.id, result.id, `Deactive category at: ${result.created_at}`, "CATEGORY_ITEM")
+
+            // Response result into JSON
+            res.status(200).json({
+                metadata: {
+                    code: 204,
+                    msg: "Success deactive category"
                 },
                 data: result
             })

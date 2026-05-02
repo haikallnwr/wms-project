@@ -84,4 +84,14 @@ export class UseValidation {
         remarks: z.string().min(5),
         reason: z.enum(Object.values(ReasonUsed) as [ReasonUsed, ...ReasonUsed[]])
     })
+
+    static readonly CATEGORY_REGISTER: ZodType = z.object({
+        name: z.string(),
+        description: z.string()
+    })
+
+    static readonly CATEGORY_UPDATE: ZodType = z.object({
+        name: z.string().optional(),
+        description: z.string().optional()
+    })
 }
