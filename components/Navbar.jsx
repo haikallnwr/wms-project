@@ -5,10 +5,14 @@ import ToggleTheme from "./ToggleTheme";
 import { usePathname } from "next/navigation";
 import { IconRollercoasterFilled, IconBell, IconMoon, IconHome, IconForklift, IconSettingsSpark, IconCashRegister, IconReportAnalytics, IconUserShield, IconPackageImport, IconChevronDown, IconMenu2Filled, IconXFilled } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import capitalize from "@/lib/utils";
 
 export default function Navbar() {
   const [isDropDown, setIsDropDown] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const { user } = useAuth();
 
   const pathname = usePathname();
 
@@ -52,8 +56,8 @@ export default function Navbar() {
                 <IconUserShield size={20} />
               </div>
               <div className="hidden md:block">
-                <h2 className="text-sm">Username</h2>
-                <p className="text-sm">Role</p>
+                <h2 className="text-sm font-medium">{user?.full_name}</h2>
+                <p className="text-[13px]">{capitalize(user?.role)}</p>
               </div>
             </div>
           </li>
@@ -75,25 +79,25 @@ export default function Navbar() {
       >
         <ul className="flex flex-col md:flex-row md:items-center md:gap-2 xl:gap-4">
           <li className={` md:py-2 md:border-b-2 ${pathname === "/home" ? "md:border-b-emerald-700" : "md:border-b-transparent"}`}>
-            <Link href="/home" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/home" ? "rounded-md bg-zinc-50 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-50 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
+            <Link href="/home" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/home" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
               <IconHome size={20} stroke={1.5} />
               <span>Home</span>
             </Link>
           </li>
           <li className={` md:py-2 md:border-b-2 ${pathname === "/inventory" ? "md:border-b-emerald-700" : "md:border-b-transparent"}`}>
-            <Link href="/inventory" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/inventory" ? "rounded-md bg-zinc-50 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-50 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
+            <Link href="/inventory" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/inventory" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
               <IconForklift size={20} stroke={1.5} />
               <span>Inventory</span>
             </Link>
           </li>
           <li className={` md:py-2 md:border-b-2 ${pathname === "/purchase-order" ? "md:border-b-emerald-700" : "md:border-b-transparent"}`}>
-            <Link href="purchase-order" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/purchase-order" ? "rounded-md bg-zinc-50 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-50 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
+            <Link href="purchase-order" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/purchase-order" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
               <IconCashRegister size={20} stroke={1.5} />
               <span>Purchase Order</span>
             </Link>
           </li>
           <li className={`md:relative md:py-2 md:border-b-2 ${pathname === "/warehouse" || pathname === "/supplier" ? "md:border-b-emerald-700" : "md:border-b-transparent"}`}>
-            <button onClick={() => setIsDropDown(!isDropDown)} className={`flex gap-2 items-center py-3 px-4 ${pathname === "/warehouse" || pathname === "/supplier" ? "rounded-md bg-zinc-50 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-50 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
+            <button onClick={() => setIsDropDown(!isDropDown)} className={`flex gap-2 items-center py-3 px-4 ${pathname === "/warehouse" || pathname === "/supplier" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200 cursor-pointer`}>
               <IconSettingsSpark size={20} stroke={1.5} />
               <span className="flex items-center gap-1">
                 <span>Management</span>
@@ -121,13 +125,13 @@ export default function Navbar() {
             )}
           </li>
           <li className={` md:py-2 md:border-b-2 ${pathname === "/receive-items" ? "md:border-b-emerald-700" : "md:border-b-transparent"}`}>
-            <Link href="/receive-items" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/receive-items" ? "rounded-md bg-zinc-50 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-50 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
+            <Link href="/receive-items" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/receive-items" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
               <IconPackageImport size={20} stroke={1.5} />
               <span>Receive Items</span>
             </Link>
           </li>
           <li className={` md:py-2 md:border-b-2 ${pathname === "/report" ? "md:border-b-emerald-700" : "md:border-b-transparent"}`}>
-            <Link href="/report" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/report" ? "rounded-md bg-zinc-50 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-50 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
+            <Link href="/report" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/report" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
               <IconReportAnalytics size={20} stroke={1.5} />
               <span>Report</span>
             </Link>
