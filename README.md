@@ -16,7 +16,7 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:5000](http://localhost:5000) with your browser to see the result.
 
 ## API Documentation
 First, setup ur environtment, copy file `.env.example` to `.env`. And then u can run this script to generate client-prisma and push into db (make sure u have been set db_name in ur database)
@@ -35,5 +35,5 @@ If u have been seed data u can run API for development with this command
 npm run dev:api
 ```
 
-Collection API, u can read this **[file](.github/event-ticket-collection.json)** for get information path url and fully model to request API on Postman
+Collection API, u can read this **[file](.github/wms-collection-api.json)** for get information path url and fully model to request API on Postman
 > Note: Read properly .env.example because that important to set database and for datetime use format ISO-8601 like 2026-01-10T04:34:21Z"

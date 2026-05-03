@@ -12,7 +12,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
       icons={{
-        success: <IconCircleCheck className="size-5" />,
+        success: <IconCircleCheck className="size-5 text-green-600" />,
         info: <IconInfoCircle className="size-5" />,
         warning: <IconAlertTriangle className="size-5" />,
         error: <IconOctagon className="size-5" />,
@@ -20,8 +20,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }}
       toastOptions={{
         classNames: {
-          toast:
-            "!bg-zinc-50 dark:!bg-zinc-800 !border !border-zinc-200 dark:!border-zinc-700 !shadow-lg !rounded-xl !px-5 !py-4 !text-zinc-700 dark:!text-zinc-200",
+          toast: "!bg-zinc-50 dark:!bg-zinc-800 !border !border-zinc-200 dark:!border-zinc-700 !shadow-lg !rounded-xl !px-5 !py-4 !text-zinc-700 dark:!text-zinc-200",
           title: "!text-sm !font-semibold",
           description: "!text-xs !text-zinc-500 dark:!text-zinc-400",
           actionButton: "!bg-blue-500 !text-white",
@@ -33,4 +32,3 @@ const Toaster = ({ ...props }: ToasterProps) => {
 };
 
 export { Toaster };
-

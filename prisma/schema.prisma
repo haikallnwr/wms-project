@@ -50,7 +50,7 @@ model log_activities {
 
 model items {
   id          Int               @id @default(autoincrement())
-  sku         String            @unique @db.Char(10)
+  sku         String            @unique @db.Char(50)
   item_name   String            @db.VarChar(100)
   item_brand  String            @db.VarChar(100)
   category_id Int
