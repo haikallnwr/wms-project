@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { SupplierRegister, SupplierUpdate, WarehouseRegister, WarehouseUpdate } from "../model/management";
 import { ManagementService } from "../service/management";
-import { storeLog } from "../lib/log";
+import { Logger, storeLog } from "../lib/log";
 import { getDetailToken } from "../middleware/token";
 
 export class ManagementHandler {
@@ -17,6 +17,11 @@ export class ManagementHandler {
 
             // Store log activities to database
             storeLog(token.id, result.id, `Create New Warehouse: ${request.name}`, "WAREHOUSE")
+
+            // Handling log to return console
+            Logger.info(`Success create warehouse, with id: ${result.id}, causer by: ${token.id}, request: ${JSON.stringify(request)}`, {
+                service: 'WarehouseService'
+            })
 
             // Response Result into JSON
             res.status(201).json({
@@ -38,6 +43,11 @@ export class ManagementHandler {
 
             // Handling request parameter into service layer
             const result = await ManagementService.warehouseDetail(id)
+
+            // Handling log to return console
+            Logger.info(`Success get detail warehouse, with id: ${result.id}`, {
+                service: 'WarehouseService'
+            })
 
             // Response Result into JSON
             res.status(200).json({
@@ -68,6 +78,11 @@ export class ManagementHandler {
             // Store log activities to database
             storeLog(token.id, result.id, `Update Warehouse: ${request.name} at field: ${JSON.stringify(request)}`, "WAREHOUSE")
 
+            // Handling log to return console
+            Logger.info(`Success update warehouse, with id: ${result.id}, causer by: ${token.id}, request: ${JSON.stringify(request)}`, {
+                service: 'WarehouseService'
+            })
+
             // Response Result into JSON
             res.status(200).json({
                 metadata: {
@@ -94,6 +109,11 @@ export class ManagementHandler {
             // Store log activities to database
             storeLog(token.id, result.id, `Create New Supplier: ${request.name}`, "SUPPLIER")
 
+            // Handling log to return console
+            Logger.info(`Success create supplier, with id: ${result.id}, causer by: ${token.id}, request: ${JSON.stringify(request)}`, {
+                service: 'SupplierService'
+            })
+
             // Response Result into JSON
             res.status(201).json({
                 metadata: {
@@ -114,6 +134,11 @@ export class ManagementHandler {
 
             // Handling request body into service layer
             const result = await ManagementService.supplierDetail(id)
+
+            // Handling log to return console
+            Logger.info(`Success get detail supplier, with id: ${result.id}`, {
+                service: 'SupplierService'
+            })
 
             // Response Result into JSON
             res.status(200).json({
@@ -143,6 +168,11 @@ export class ManagementHandler {
 
             // Store log activities to database
             storeLog(token.id, result.id, `Update Supplier: ${request.name} at field: ${JSON.stringify(request)}`, "SUPPLIER")
+
+            // Handling log to return console
+            Logger.info(`Success update supplier, with id: ${result.id}, causer by: ${token.id}, request: ${JSON.stringify(request)}`, {
+                service: 'SupplierService'
+            })
 
             // Response Result into JSON
             res.status(200).json({

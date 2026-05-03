@@ -2,7 +2,7 @@ import { NextFunction, Request, Response } from "express";
 import { getDetailToken } from "../middleware/token";
 import { CategoryItemRegister, CategoryItemUpdate, ItemRegister, ItemUpdate, ItemUsed } from "../model/item";
 import { ItemService } from "../service/item";
-import { storeLog } from "../lib/log";
+import { Logger, storeLog } from "../lib/log";
 
 export class ItemHandler {
     static async itemRegister(req: Request, res: Response, next: NextFunction) {
@@ -17,6 +17,11 @@ export class ItemHandler {
 
             // Store log activities to database
             storeLog(token.id, result.id, `Create new item: ${result.item_name}`, "ITEM")
+
+            // Handling log to return console
+            Logger.info(`Success create item, with id: ${result.id}, causer by: ${token.id}`, {
+                service: 'ItemService'
+            })
 
             // Response Result into JSON
             res.status(201).json({
@@ -39,6 +44,11 @@ export class ItemHandler {
             // Handling request parameter into service layer
             const result = await ItemService.itemGetDetail(id)
 
+            // Handling log to return console
+            Logger.info(`Success get detail item, with id: ${id}`, {
+                service: 'ItemService'
+            })
+
             // Response Result into JSON
             res.status(200).json({
                 metadata: {
@@ -56,6 +66,11 @@ export class ItemHandler {
         try {
             // Handling request parameter into service layer
             const result = await ItemService.itemGetAll()
+
+            // Handling log to return console
+            Logger.info(`Success get all item`, {
+                service: 'ItemService'
+            })
 
             // Response result into JSON
             res.status(200).json({
@@ -85,6 +100,11 @@ export class ItemHandler {
             // storing log into database
             storeLog(token.id, result.id, `Deactive item at: ${result.created_at}`, "ITEM")
 
+            // Handling log to return console
+            Logger.info(`Success deactive item, with id: ${id}, causer by: ${token.id}`, {
+                service: 'ItemService'
+            })
+
             // Response result into JSON
             res.status(200).json({
                 metadata: {
@@ -112,7 +132,12 @@ export class ItemHandler {
             const result = await ItemService.itemUpdate(id, request)
 
             // storing into log db
-            storeLog(token.id, result.id, `Update item: ${result.item_name}`, "ITEM")
+            storeLog(token.id, result.id, `Update item of body: ${JSON.stringify(request)}`, "ITEM")
+
+            // Handling log to return console
+            Logger.info(`Success update item, with id: ${result.id}, causer by: ${token.id}, and request: ${JSON.stringify(request)}`, {
+                service: 'ItemService'
+            })
 
             // Response result into JSON
             res.status(200).json({
@@ -140,6 +165,11 @@ export class ItemHandler {
             // storing into log db
             storeLog(token.id, result.id, `Used item: ${result.item_name}`, "LOG_ITEM")
 
+            // Handling log to return console
+            Logger.info(`Success create inventory adj, with id: ${result.id}, causer by: ${token.id}`, {
+                service: 'ItemUsedService'
+            })
+
             // Response result into JSON
             res.status(201).json({
                 metadata: {
@@ -157,6 +187,11 @@ export class ItemHandler {
         try {
             // Handling into service layer
             const result = await ItemService.itemUsedGetAll()
+
+            // Handling log to return console
+            Logger.info(`Success get all inv adjustment`, {
+                service: 'ItemUsedService'
+            })
 
             // Response result into JSON
             res.status(201).json({
@@ -184,6 +219,11 @@ export class ItemHandler {
             // storing into log db
             storeLog(token.id, result.id, `Create category: ${result.category_name}`, "CATEGORY_ITEM")
 
+            // Handling log to return console
+            Logger.info(`Success create category, request: ${JSON.stringify(request)}, causer by: ${token.id},`, {
+                service: 'CategoryService'
+            })
+
             // Response result into JSON
             res.status(201).json({
                 metadata: {
@@ -205,6 +245,11 @@ export class ItemHandler {
             // Handling request parameter into service layer
             const result = await ItemService.itemCategoryGet(id)
 
+            // Handling log to return console
+            Logger.info(`Success get detail category, id: ${id}`, {
+                service: 'CategoryService'
+            })
+
             // Response Result into JSON
             res.status(200).json({
                 metadata: {
@@ -223,6 +268,11 @@ export class ItemHandler {
             // Handling into service layer
             const result = await ItemService.itemCategoryGetAll()
 
+            // Handling log to return console
+            Logger.info(`Success get all category`, {
+                service: 'CategoryService'
+            })
+            
             // Response result into JSON
             res.status(201).json({
                 metadata: {
@@ -251,6 +301,11 @@ export class ItemHandler {
             // storing log into database
             storeLog(token.id, result.id, `Deactive category at: ${result.created_at}`, "CATEGORY_ITEM")
 
+            // Handling log to return console
+            Logger.info(`Success deactive category, id: ${id}, causer by: ${token.id},`, {
+                service: 'CategoryService'
+            })
+
             // Response result into JSON
             res.status(200).json({
                 metadata: {
@@ -278,7 +333,12 @@ export class ItemHandler {
             const result = await ItemService.itemCategoryUpdate(id, request)
 
             // storing into log db
-            storeLog(token.id, result.id, `Update category: ${result.category_name}`, "CATEGORY_ITEM")
+            storeLog(token.id, result.id, `Update category of body: ${JSON.stringify(request)}`, "CATEGORY_ITEM")
+
+            // Handling log to return console
+            Logger.info(`Success update category, id: ${id}, causer by: ${token.id}, request: ${JSON.stringify(request)}`, {
+                service: 'CategoryService'
+            })
 
             // Response result into JSON
             res.status(200).json({

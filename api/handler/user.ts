@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction, response } from "express";
 import { UserLogin, UserRegister, UserUpdate } from "../model/user";
 import { UserService } from "../service/user";
-import { storeLog } from "../lib/log";
+import { Logger, storeLog } from "../lib/log";
 import { generateToken, getDetailToken } from "../middleware/token";
 
 export class UserHandler {
@@ -13,6 +13,11 @@ export class UserHandler {
             
             // Store log activities to database
             storeLog(result.id, result.id, "CREATE_NEW_USER", "USER")
+
+            // Handling log to return console
+            Logger.info(`Success create new user, with id: ${result.id}`, {
+                service: 'UserService'
+            })
 
             // Response Result into JSON
             res.status(201).json({
@@ -39,6 +44,11 @@ export class UserHandler {
             // Store log activities to database
             storeLog(result.id, result.id, "LOGIN_USER", "USER")
 
+            // Handling log to return console
+            Logger.info(`Success login user, with id: ${result.id}`, {
+                service: 'UserService'
+            })
+
             // Response result into json
             res.status(200).json({
                 metadata: {
@@ -61,6 +71,11 @@ export class UserHandler {
 
             // Store log activities to database
             storeLog(token.id, token.id, "GET_DATA_USER", "USER")
+
+            // Handling log to return console
+            Logger.info(`Success get data user, with id: ${result.id}, causer by: ${token.id}`, {
+                service: 'UserService'
+            })
 
             // Response result into json
             res.status(200).json({
@@ -85,6 +100,11 @@ export class UserHandler {
 
             // Store log activities into db
             storeLog(token.id, result.id, `Update user: ${JSON.stringify(req.body)}`, "USER")
+            
+            // Handling log to return console
+            Logger.info(`Success update data user, with id: ${result.id}, causer by: ${token.id}`, {
+                service: 'UserService'
+            })
 
             // Return result status into json response
             res.status(200).json({
