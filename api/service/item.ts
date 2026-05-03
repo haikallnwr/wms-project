@@ -2,7 +2,7 @@ import { ResponseError } from "../lib/error";
 import { prisma } from "../lib/prisma";
 import { Validation } from "../lib/validation";
 import { UseValidation } from "../middleware/validation";
-import { CategoryItemRegister, CategoryItemResponse, ItemRegister, ItemResponse, ItemUsed, ItemUsedResponse, toItemCategoryResponse, toItemCategoryResponseAll, toItemResponse, toItemResponseGetAll, toItemUsed, toItemUsedGetAll } from "../model/item";
+import { CategoryItemRegister, CategoryItemResponse, CategoryItemUpdate, ItemRegister, ItemResponse, ItemUpdate, ItemUsed, ItemUsedResponse, toItemCategoryResponse, toItemCategoryResponseAll, toItemResponse, toItemResponseGetAll, toItemUsed, toItemUsedGetAll } from "../model/item";
 import { LogResponse } from "../model/management";
 
 export class ItemService {
@@ -83,6 +83,71 @@ export class ItemService {
         })
 
         return toItemResponseGetAll(result)
+    }
+
+    static async itemUpdate(id: number, request: ItemUpdate): Promise<ItemResponse> {
+        const itemValidate = await Validation.validate(UseValidation.ITEM_UPDATE, request) as ItemUpdate
+
+        const existingItem = await prisma.items.findUnique({
+            where: { id },
+            include: { warehouses: true }
+        })
+
+        if (!existingItem) {
+            throw new ResponseError(404, "Item not found")
+        }
+
+        let warehousesUpdate = undefined
+
+        if (itemValidate.warehouse_ids !== undefined) {
+            const existingIds = existingItem.warehouses.map(w => w.warehouse_id)
+            const newIds = itemValidate.warehouse_ids
+
+            const addWarehouse = newIds.filter(id => !existingIds.includes(id))
+            const removeWarehouse = existingIds.filter(id => !newIds.includes(id))
+
+            warehousesUpdate = {
+                create: addWarehouse.map(id => ({
+                    warehouse: {
+                        connect: { id }
+                    },
+                    current_stock: existingItem.begin_stock ?? 0
+                })),
+                deleteMany: removeWarehouse.map(id => ({
+                    warehouse_id: id
+                }))
+            }
+        }
+
+        const result = await prisma.items.update({
+            where: { id },
+            data: {
+                sku: itemValidate.sku,
+
+                ...(itemValidate.category_id !== undefined && {
+                    category: itemValidate.category_id === null
+                        ? { disconnect: true }
+                        : { connect: { id: itemValidate.category_id } }
+                }),
+
+                item_brand: itemValidate.item_brand,
+                item_name: itemValidate.item_name,
+                uom: itemValidate.uom,
+
+                ...(warehousesUpdate && {
+                    warehouses: warehousesUpdate
+                })
+            },
+
+            include: {
+                category: true,
+                warehouses: {
+                    include: { warehouse: true }
+                }
+            }
+        })
+
+        return toItemResponse(result)
     }
 
     static async itemDeactive(id: number): Promise<ItemResponse> {
@@ -229,7 +294,7 @@ export class ItemService {
         if (!result) {
             throw new ResponseError(404, "Category hasn't been create")
         }
-        
+
         return toItemCategoryResponseAll(result)
     }
 
@@ -246,6 +311,21 @@ export class ItemService {
         if (!result) {
             throw new ResponseError(404, "Category Not Found")
         }
+
+        return toItemCategoryResponse(result)
+    }
+
+    static async itemCategoryUpdate(id: number, request: CategoryItemUpdate): Promise<CategoryItemResponse> {
+        const categoryValidate = await Validation.validate(UseValidation.CATEGORY_UPDATE, Request) as CategoryItemUpdate
+        const result = await prisma.item_categories.update({
+            where: {
+                id: id
+            },
+            data: {
+                category_name: categoryValidate.category_name,
+                description: categoryValidate.description
+            }
+        })
 
         return toItemCategoryResponse(result)
     }

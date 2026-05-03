@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { getDetailToken } from "../middleware/token";
-import { CategoryItemRegister, ItemRegister, ItemUsed } from "../model/item";
+import { CategoryItemRegister, CategoryItemUpdate, ItemRegister, ItemUpdate, ItemUsed } from "../model/item";
 import { ItemService } from "../service/item";
 import { storeLog } from "../lib/log";
 
@@ -90,6 +90,35 @@ export class ItemHandler {
                 metadata: {
                     code: 204,
                     msg: "Success deactive item"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
+
+    static async itemUpdate(req: Request, res: Response, next: NextFunction) {
+        try {
+            // catch id from parameter
+            const id = Number(req.params.id)
+
+            // catch token to get information
+            const header = req.headers.authorization
+            const token = await getDetailToken(header as string)
+
+            // Handling into service layer
+            const request = req.body as ItemUpdate
+            const result = await ItemService.itemUpdate(id, request)
+
+            // storing into log db
+            storeLog(token.id, result.id, `Update item: ${result.item_name}`, "ITEM")
+
+            // Response result into JSON
+            res.status(200).json({
+                metadata: {
+                    code: 200,
+                    msg: "Success update item"
                 },
                 data: result
             })
@@ -227,6 +256,35 @@ export class ItemHandler {
                 metadata: {
                     code: 204,
                     msg: "Success deactive category"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
+
+    static async itemCategoryUpdate(req: Request, res: Response, next: NextFunction) {
+        try {
+            // catch id from parameter
+            const id = Number(req.params.id)
+
+            // catch token to get information
+            const header = req.headers.authorization
+            const token = await getDetailToken(header as string)
+
+            // Handling into service layer
+            const request = req.body as CategoryItemUpdate
+            const result = await ItemService.itemCategoryUpdate(id, request)
+
+            // storing into log db
+            storeLog(token.id, result.id, `Update category: ${result.category_name}`, "CATEGORY_ITEM")
+
+            // Response result into JSON
+            res.status(200).json({
+                metadata: {
+                    code: 200,
+                    msg: "Success update category"
                 },
                 data: result
             })

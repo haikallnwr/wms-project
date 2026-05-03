@@ -71,7 +71,6 @@ export class UseValidation {
         item_brand: z.string().optional(),
         category_id: z.number().min(1).optional(),
         uom: z.string().optional(),
-        begin_stock: z.number().min(1).optional(),
         warehouse_ids: z.array(
             z.number().int().min(1)
         ).optional()

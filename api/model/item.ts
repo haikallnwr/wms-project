@@ -59,7 +59,7 @@ export type ItemUpdate = {
     item_brand?: string
     category_id?: number
     uom?: string
-    begin_stock?: string
+    warehouse_ids?: number[]
 }
 
 export type ItemResponse = {
