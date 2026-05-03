@@ -85,12 +85,12 @@ export class UseValidation {
     })
 
     static readonly CATEGORY_REGISTER: ZodType = z.object({
-        name: z.string(),
+        category_name: z.string(),
         description: z.string()
     })
 
     static readonly CATEGORY_UPDATE: ZodType = z.object({
-        name: z.string().optional(),
+        category_name: z.string().optional(),
         description: z.string().optional()
     })
 }

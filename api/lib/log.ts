@@ -40,7 +40,6 @@ export const Logger = createLogger({
     defaultMeta: {
         service: 'REQUEST'
     },
-    level: 'info'
 })
 
 export const requestLogger = (req: Request, res: Response, next: NextFunction) => {

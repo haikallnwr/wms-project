@@ -316,7 +316,7 @@ export class ItemService {
     }
 
     static async itemCategoryUpdate(id: number, request: CategoryItemUpdate): Promise<CategoryItemResponse> {
-        const categoryValidate = await Validation.validate(UseValidation.CATEGORY_UPDATE, Request) as CategoryItemUpdate
+        const categoryValidate = await Validation.validate(UseValidation.CATEGORY_UPDATE, request) as CategoryItemUpdate
         const result = await prisma.item_categories.update({
             where: {
                 id: id
@@ -326,6 +326,11 @@ export class ItemService {
                 description: categoryValidate.description
             }
         })
+        
+        if (!result) {
+            throw new ResponseError(404, "Category Not Found")
+        }
+
 
         return toItemCategoryResponse(result)
     }
