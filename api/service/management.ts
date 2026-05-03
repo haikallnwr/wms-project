@@ -77,7 +77,7 @@ export class ManagementService {
     }
 
     static async supplierRegister(request: SupplierRegister): Promise<SupplierResponse> {
-        const supplierValidate = Validation.validate(UseValidation.WAREHOUSE_REGISTER, request) as SupplierRegister
+        const supplierValidate = Validation.validate(UseValidation.SUPPLIER_REGISTER, request) as SupplierRegister
         const result = await prisma.suppliers.create({
             data: {
                 address: supplierValidate.address,

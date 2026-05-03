@@ -2,6 +2,8 @@ import { Prisma } from "@prisma/client"
 import { prisma } from "./prisma"
 import { ResponseError } from "./error"
 import { createLogger, transports, format } from "winston"
+import { info } from "node:console"
+import { NextFunction, Request, Response } from "express"
 
 export const storeLog = async(uid: number, sid: number, reason: string, module: string) => {
     try {
@@ -24,10 +26,9 @@ export const storeLog = async(uid: number, sid: number, reason: string, module: 
 
 export const Logger = createLogger({
     transports: [
-        new transports.Http(),
+        new transports.Console(),
         new transports.File({
             filename: 'logs/api-error.log',
-            level: 'error'
         }),
     ],
     format: format.combine(
@@ -38,5 +39,18 @@ export const Logger = createLogger({
     ),
     defaultMeta: {
         service: 'REQUEST'
-    }
+    },
+    level: 'info'
 })
+
+export const requestLogger = (req: Request, res: Response, next: NextFunction) => {
+    const start = Date.now()
+
+    res.on("finish", () => {
+        const duration = Date.now() - start
+
+        Logger.info(`${req.method} ${req.originalUrl} ${res.statusCode} - ${duration}ms`)
+    })
+
+    next()
+}

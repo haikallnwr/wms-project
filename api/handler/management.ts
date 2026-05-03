@@ -76,7 +76,7 @@ export class ManagementHandler {
             const result = await ManagementService.warehouseUpdate(id, request)
 
             // Store log activities to database
-            storeLog(token.id, result.id, `Update Warehouse: ${request.name} at field: ${JSON.stringify(request)}`, "WAREHOUSE")
+            storeLog(token.id, result.id, `Update Warehouse at field: ${JSON.stringify(request)}`, "WAREHOUSE")
 
             // Handling log to return console
             Logger.info(`Success update warehouse, with id: ${result.id}, causer by: ${token.id}, request: ${JSON.stringify(request)}`, {
@@ -167,7 +167,7 @@ export class ManagementHandler {
             const result = await ManagementService.supplierUpdate(id, request)
 
             // Store log activities to database
-            storeLog(token.id, result.id, `Update Supplier: ${request.name} at field: ${JSON.stringify(request)}`, "SUPPLIER")
+            storeLog(token.id, result.id, `Update Supplier at field: ${JSON.stringify(request)}`, "SUPPLIER")
 
             // Handling log to return console
             Logger.info(`Success update supplier, with id: ${result.id}, causer by: ${token.id}, request: ${JSON.stringify(request)}`, {
