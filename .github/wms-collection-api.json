@@ -8,6 +8,239 @@
       "name": "Item",
       "item": [
         {
+          "name": "Deactive Item",
+          "event": [],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/items/deactive/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "deactive",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Item",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/items/get",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "get"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Get Detail Item",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/items/find/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "find",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Register Item",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/items/create",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "create"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"Ex-20236220\",\n  \"item_name\": \"Example Item C\",\n  \"item_brand\": \"Branding C\",\n  \"category_id\": 1,\n  \"warehouse_ids\": [2],\n  \"uom\": \"syringe\",\n  \"begin_stock\": 32\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Item",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/items/update/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "update",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "2"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"warehouse_ids\": [3, 4]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Inventory Adjustment",
+          "item": [
+            {
+              "name": "Used Item Get All",
+              "event": [],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/items/used/all",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "items",
+                    "used",
+                    "all"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "Used Item",
+              "event": [],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/items/used",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "items",
+                    "used"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"item_id\": 1,\n  \"remarks\": \"Barang salah qty penggunaan\",\n  \"qty\": 10,\n  \"warehouse_id\": 2,\n  \"reason\": \"PENAMBAHAN\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
           "name": "Category",
           "item": [
             {
@@ -182,47 +415,17 @@
               }
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "Management",
+      "item": [
         {
-          "name": "Inventory Adjustment",
+          "name": "Warehouse",
           "item": [
             {
-              "name": "Used Item",
-              "event": [],
-              "request": {
-                "method": "POST",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/items/used",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "items",
-                    "used"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"item_id\": 1,\n  \"remarks\": \"Barang salah qty penggunaan\",\n  \"qty\": 10,\n  \"warehouse_id\": 2,\n  \"reason\": \"PENAMBAHAN\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              }
-            },
-            {
-              "name": "Used Item Get All",
+              "name": "Get Detail Warehouse",
               "event": [],
               "request": {
                 "method": "GET",
@@ -232,26 +435,221 @@
                 },
                 "description": "",
                 "url": {
-                  "raw": "{{url}}/api/items/used/all",
+                  "raw": "{{url}}/api/management/warehouse/detail/1",
                   "protocol": "",
                   "host": [
                     "{{url}}"
                   ],
                   "path": [
                     "api",
-                    "items",
-                    "used",
-                    "all"
+                    "management",
+                    "warehouse",
+                    "detail",
+                    "1"
                   ],
                   "query": [],
                   "variable": []
+                }
+              }
+            },
+            {
+              "name": "Register Warehouse",
+              "event": [],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/management/warehouse/create",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "management",
+                    "warehouse",
+                    "create"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Warehouse Example D\",\n  \"description\": \"Warehouse untuk menyimpan kategori absolute\",\n  \"city\": \"PULO GADUNG\",\n  \"postal_code\": \"1234242\",\n  \"address\": \"JL. Trenggiling NO. 22\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Warehouse",
+              "event": [],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/management/warehouse/update/1",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "management",
+                    "warehouse",
+                    "update",
+                    "1"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"description\": \"Warehouse untuk menyimpan kategori Berat\",\n  \"postal_code\": \"12111\",\n  \"address\": \"JL. PULO GADUNG, No. 200, Kec. Jatinangor Jawa Barat\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               }
             }
           ]
         },
         {
-          "name": "Register Item",
+          "name": "Supplier",
+          "item": [
+            {
+              "name": "Get Detail Supplier",
+              "event": [],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/management/supplier/detail/:id",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "management",
+                    "supplier",
+                    "detail",
+                    ":id"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Register Supplier",
+              "event": [],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/management/supplier/create",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "management",
+                    "supplier",
+                    "create"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Supplier Example A\",\n  \"city\": \"PULO GADUNG\",\n  \"postal_code\": \"123442\",\n  \"address\": \"JL. Trenggiling NO. 45 A.N WH\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Update Supplier",
+              "event": [],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/management/supplier/update/:id",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "management",
+                    "supplier",
+                    "update",
+                    ":id"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"city\": \"KALIBATA\",\n  \"postal_code\": \"12221\",\n  \"address\": \"JL. Gadjah Mada NO. 500, Kec. Kramat\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Purchase Order",
+      "item": [
+        {
+          "name": "Create Purchase Order",
           "event": [],
           "request": {
             "method": "POST",
@@ -261,14 +659,14 @@
             },
             "description": "",
             "url": {
-              "raw": "{{url}}/api/items/create",
+              "raw": "{{url}}/api/purchase_orders/create",
               "protocol": "",
               "host": [
                 "{{url}}"
               ],
               "path": [
                 "api",
-                "items",
+                "purchase_orders",
                 "create"
               ],
               "query": [],
@@ -276,7 +674,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"sku\": \"Ex-2026220\",\n  \"item_name\": \"Example Item B\",\n  \"item_brand\": \"Branding B\",\n  \"category_id\": 1,\n  \"warehouse_ids\": [3],\n  \"uom\": \"pcs\",\n  \"begin_stock\": 27\n}",
+              "raw": "{\n  \"warehouse_id\": 3,\n  \"supplier_id\": 1,\n  \"remarks\": \"Example create new PO B\",\n  \"order_details\": [\n    {\n      \"item_id\": 2,\n      \"qty\": 11\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -286,7 +684,7 @@
           }
         },
         {
-          "name": "Get Detail Item",
+          "name": "Get All Purchase Order",
           "event": [],
           "request": {
             "method": "GET",
@@ -296,46 +694,14 @@
             },
             "description": "",
             "url": {
-              "raw": "{{url}}/api/items/find/:id",
+              "raw": "{{url}}/api/purchase_orders/get",
               "protocol": "",
               "host": [
                 "{{url}}"
               ],
               "path": [
                 "api",
-                "items",
-                "find",
-                ":id"
-              ],
-              "query": [],
-              "variable": [
-                {
-                  "key": "id",
-                  "value": "2"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Get All Item",
-          "event": [],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/items/get",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "items",
+                "purchase_orders",
                 "get"
               ],
               "query": [],
@@ -344,39 +710,39 @@
           }
         },
         {
-          "name": "Deactive Item",
+          "name": "Get Detail Purchase Order",
           "event": [],
           "request": {
-            "method": "DELETE",
+            "method": "GET",
             "header": [],
             "auth": {
               "type": "noauth"
             },
             "description": "",
             "url": {
-              "raw": "{{url}}/api/items/deactive/:id",
+              "raw": "{{url}}/api/purchase_orders/find/:id",
               "protocol": "",
               "host": [
                 "{{url}}"
               ],
               "path": [
                 "api",
-                "items",
-                "deactive",
+                "purchase_orders",
+                "find",
                 ":id"
               ],
               "query": [],
               "variable": [
                 {
                   "key": "id",
-                  "value": ""
+                  "value": "3"
                 }
               ]
             }
           }
         },
         {
-          "name": "Update Item",
+          "name": "Mark As Closed PO",
           "event": [],
           "request": {
             "method": "PUT",
@@ -386,15 +752,49 @@
             },
             "description": "",
             "url": {
-              "raw": "{{url}}/api/items/update/:id",
+              "raw": "{{url}}/api/purchase_orders/mark/closed/:id",
               "protocol": "",
               "host": [
                 "{{url}}"
               ],
               "path": [
                 "api",
-                "items",
-                "update",
+                "purchase_orders",
+                "mark",
+                "closed",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mark As Processed PO",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/purchase_orders/mark/processed/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase_orders",
+                "mark",
+                "processed",
                 ":id"
               ],
               "query": [],
@@ -404,15 +804,6 @@
                   "value": "2"
                 }
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"warehouse_ids\": [3, 4]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
             }
           }
         }
@@ -578,231 +969,8 @@
       ]
     },
     {
-      "name": "Management",
-      "item": [
-        {
-          "name": "Supplier",
-          "item": [
-            {
-              "name": "Get Detail Supplier",
-              "event": [],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/management/supplier/detail/:id",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "management",
-                    "supplier",
-                    "detail",
-                    ":id"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": ""
-                    }
-                  ]
-                }
-              }
-            },
-            {
-              "name": "Register Supplier",
-              "event": [],
-              "request": {
-                "method": "POST",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/management/supplier/create",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "management",
-                    "supplier",
-                    "create"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"Supplier Example A\",\n  \"city\": \"PULO GADUNG\",\n  \"postal_code\": \"123442\",\n  \"address\": \"JL. Trenggiling NO. 45 A.N WH\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              }
-            },
-            {
-              "name": "Update Supplier",
-              "event": [],
-              "request": {
-                "method": "PUT",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/management/supplier/update/:id",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "management",
-                    "supplier",
-                    "update",
-                    ":id"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": ""
-                    }
-                  ]
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"city\": \"KALIBATA\",\n  \"postal_code\": \"12221\",\n  \"address\": \"JL. Gadjah Mada NO. 500, Kec. Kramat\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "Warehouse",
-          "item": [
-            {
-              "name": "Get Detail Warehouse",
-              "event": [],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/management/warehouse/detail/1",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "management",
-                    "warehouse",
-                    "detail",
-                    "1"
-                  ],
-                  "query": [],
-                  "variable": []
-                }
-              }
-            },
-            {
-              "name": "Register Warehouse",
-              "event": [],
-              "request": {
-                "method": "POST",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/management/warehouse/create",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "management",
-                    "warehouse",
-                    "create"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"Warehouse Example D\",\n  \"description\": \"Warehouse untuk menyimpan kategori absolute\",\n  \"city\": \"PULO GADUNG\",\n  \"postal_code\": \"1234242\",\n  \"address\": \"JL. Trenggiling NO. 22\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              }
-            },
-            {
-              "name": "Update Warehouse",
-              "event": [],
-              "request": {
-                "method": "PUT",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/management/warehouse/update/1",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "management",
-                    "warehouse",
-                    "update",
-                    "1"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"description\": \"Warehouse untuk menyimpan kategori Berat\",\n  \"postal_code\": \"12111\",\n  \"address\": \"JL. PULO GADUNG, No. 200, Kec. Jatinangor Jawa Barat\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      ]
+      "name": "Receive Item",
+      "item": []
     }
   ],
   "variable": [
