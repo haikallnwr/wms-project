@@ -3,16 +3,18 @@
 import Link from "next/link";
 import ToggleTheme from "./ToggleTheme";
 import { usePathname } from "next/navigation";
-import { IconRollercoasterFilled, IconBell, IconMoon, IconHome, IconForklift, IconSettingsSpark, IconCashRegister, IconReportAnalytics, IconUserShield, IconPackageImport, IconChevronDown, IconMenu2Filled, IconXFilled } from "@tabler/icons-react";
+import { IconRollercoasterFilled, IconBell, IconHome, IconForklift, IconSettingsSpark, IconCashRegister, IconReportAnalytics, IconUserShield, IconPackageImport, IconChevronDown, IconMenu2Filled, IconXFilled, IconLogout } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
-import { useAuth } from "@/hooks/useAuth";
-import capitalize from "@/lib/utils";
+import { useSession, signOut } from "next-auth/react";
+import { capitalize, firstTwoName } from "@/lib/utils";
 
 export default function Navbar() {
   const [isDropDown, setIsDropDown] = useState(false);
+  const [profileDropDown, setProfileDropDown] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const { user } = useAuth();
+  const { data: session } = useSession();
+  const user = session?.user;
 
   const pathname = usePathname();
 
@@ -50,16 +52,40 @@ export default function Navbar() {
               <IconBell stroke={1.5} />
             </button>
           </li>
-          <li>
-            <div className="flex items-center gap-2">
+          <li className="relative">
+            <button onClick={() => setProfileDropDown(!profileDropDown)} className="flex items-center gap-2 cursor-pointer">
               <div className="p-2 bg-emerald-700 rounded-lg text-white">
                 <IconUserShield size={20} />
               </div>
-              <div className="hidden md:block">
-                <h2 className="text-sm font-medium">{user?.full_name}</h2>
+              <div className="hidden md:flex flex-col items-start hover:text-zinc-800 hover:dark:text-zinc-100 transition-all duration-300">
+                <h2 className="text-sm font-medium">{firstTwoName(user?.name)}</h2>
                 <p className="text-[13px]">{capitalize(user?.role)}</p>
               </div>
-            </div>
+            </button>
+
+            <ul className={`hidden md:block md:absolute w-full rounded-md md:mt-3 border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm  transition-all duration-300 origin-top ${profileDropDown ? "opacity-100 scale-100 translate-y-0 visible" : "opacity-0 scale-95 -translate-y-2 invisible"}`}>
+              <li className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                <Link onClick={() => setIsDropDown(false)} href="" className="block w-full">
+                  Profile
+                </Link>
+              </li>
+              <hr className="my-2 mx-2 border-zinc-400/25" />
+              <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                <Link
+                  onClick={() => {
+                    setIsDropDown(false);
+                    signOut();
+                  }}
+                  href=""
+                  className="flex items-center gap-2 justify-between w-full"
+                >
+                  Logout
+                  <span>
+                    <IconLogout size={18} />
+                  </span>
+                </Link>
+              </li>
+            </ul>
           </li>
         </ul>
       </div>
@@ -67,15 +93,15 @@ export default function Navbar() {
       {/* Second Row Navbar*/}
       <div
         className={`text-sm md:text-md md:px-12 xl:px-16 
-    md:static absolute left-0 top-full w-full
-    bg-white dark:bg-zinc-800
-    border-b border-gray-200 dark:border-zinc-700
-    transition-all duration-300 ease-out
+        md:static absolute left-0 top-full w-full
+        bg-white dark:bg-zinc-800
+        border-b border-gray-200 dark:border-zinc-700
+        transition-all duration-300 ease-out
 
-    ${isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"}
-    
-    md:opacity-100 md:translate-y-0 md:pointer-events-auto
-  `}
+        ${isMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"}
+        
+        md:opacity-100 md:translate-y-0 md:pointer-events-auto
+      `}
       >
         <ul className="flex flex-col md:flex-row md:items-center md:gap-2 xl:gap-4">
           <li className={` md:py-2 md:border-b-2 ${pathname === "/home" ? "md:border-b-emerald-700" : "md:border-b-transparent"}`}>
@@ -104,25 +130,29 @@ export default function Navbar() {
                 <IconChevronDown size={12} />
               </span>
             </button>
-            {isDropDown && (
-              <ul className="md:absolute w-full rounded-md md:mt-4.5 bg-white dark:bg-zinc-800 overflow-hidden ">
-                <li className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                  <Link onClick={() => setIsDropDown(false)} href="/warehouse" className="block w-full">
-                    Warehouse
-                  </Link>
-                </li>
-                <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                  <Link onClick={() => setIsDropDown(false)} href="/supplier" className="block w-full">
-                    Supplier
-                  </Link>
-                </li>
-                <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                  <Link href="" className="block w-full">
-                    Setting
-                  </Link>
-                </li>
-              </ul>
-            )}
+
+            <ul className={`fmd:block md:absolute w-full rounded-md md:mt-3 md:border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm  transition-all duration-300  ease-in-out origin-top ${isDropDown ? "opacity-100 scale-100 translate-y-0 visible max-h-100" : "opacity-0 scale-95 -translate-y-2 invisible max-h-0"}`}>
+              <li className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                <Link onClick={() => setIsDropDown(false)} href="/user" className="block w-full">
+                  User
+                </Link>
+              </li>
+              <li className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                <Link onClick={() => setIsDropDown(false)} href="/warehouse" className="block w-full">
+                  Warehouse
+                </Link>
+              </li>
+              <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                <Link onClick={() => setIsDropDown(false)} href="/supplier" className="block w-full">
+                  Supplier
+                </Link>
+              </li>
+              <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                <Link href="" className="block w-full">
+                  Setting
+                </Link>
+              </li>
+            </ul>
           </li>
           <li className={` md:py-2 md:border-b-2 ${pathname === "/receive-items" ? "md:border-b-emerald-700" : "md:border-b-transparent"}`}>
             <Link href="/receive-items" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/receive-items" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>

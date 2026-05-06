@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { IconUser, IconEyeOff, IconEye, IconLock, IconLoader, IconKey } from "@tabler/icons-react";
-import { useAuth } from "@/hooks/useAuth";
+import { signIn } from "next-auth/react";
+import parsedError from "@/lib/parseZodError";
 import { toast } from "sonner";
 
 export default function LoginForm({ openModal }) {
@@ -11,22 +12,36 @@ export default function LoginForm({ openModal }) {
   const [uname, setUname] = useState("");
   const [password, setPassword] = useState("");
 
-  const { login, isLoading, errorMsg, clearError } = useAuth();
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState(null);
+
   const router = useRouter();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const success = await login(uname, password);
-    if (success) {
+    setIsLoading(true);
+    setErrorMsg(null);
+
+    const result = await signIn("credentials", {
+      uname,
+      password,
+      redirect: false,
+    });
+
+    if (result?.error) {
+      setErrorMsg(parsedError(result.error));
+      setIsLoading(false);
+    } else {
       toast.success("Login successful", {
         description: "Welcome to the Warehouse Management System.",
         position: "top-center",
       });
       router.push("/home");
-    } else {
-      (setPassword(""), setUname(""));
+      router.refresh();
     }
   };
+
+  const clearError = () => setErrorMsg(null);
 
   const errMsgPassword = errorMsg === "Password Not Matched" ? "Password not matched" : errorMsg === "Too small: expected string to have >=8 characters" ? "Password must be at least 8 characters" : "";
   const errMsgUname = errorMsg === "Uname not found" ? "Username not found" : "";
