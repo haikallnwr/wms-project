@@ -13,12 +13,13 @@ web.use(cors());
 web.use(express.json());
 
 web.use(requestLogger);
-web.use(errorMiddleware);
 
 web.use("/api/users", userRouter);
 web.use("/api/management", verifyJsonWebToken, managementRouter);
 web.use("/api/items", verifyJsonWebToken, itemRouter);
 web.use("/api/purchase_orders", verifyJsonWebToken, purchaseOrderRouter)
+
+web.use(errorMiddleware);
 
 const PORT: number = parseInt(process.env.APP_PORT as string, 10);
 web.listen(PORT, () => {

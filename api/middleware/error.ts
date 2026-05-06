@@ -50,33 +50,22 @@ export const errorMiddleware = async (err: Error, req: Request, res: Response, n
     }
 }
 
-export const verifyJsonWebToken = async (req: Request, res: Response, next: NextFunction) => {
-    const header = req.headers.authorization
-    if (header === null) {
-        // Handling error to return console
-        Logger.error(`Header Token is Null`, {
-            service: 'VerifyToken'
-        })
-        
-        // return status into json
+export const verifyJsonWebToken = (req: Request, res: Response, next: NextFunction) => {
+    const header = req.headers.authorization;
+
+    if (!header) {
         return res.status(401).json({
             msg: "Unauthorized Access"
         })
     }
 
-    jwt.verify(header ?? "", process.env.APP_SECRET ?? "", (err) => {
+    jwt.verify(header, process.env.APP_SECRET ?? "", (err, decoded) => {
         if (err) {
-            // Handling error to return console
-            Logger.error(`Secret or header is invalid: ${err.message}`, {
-                service: 'VerifyToken'
-            })
-            
-            // return status into json
             return res.status(403).json({
                 msg: "Forbidden access"
             })
         }
-    })
 
-    next()
+        next()
+    })
 }
