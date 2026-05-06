@@ -16,6 +16,12 @@ enum RoleUser {
   LOGISTIK
 }
 
+enum PurchaseOrderStatus {
+  CLOSED
+  CREATED
+  PROCESSED
+}
+
 enum ReasonUsed {
   HUMAN_ERROR_PLUS
   HUMAN_ERROR_MINUS
@@ -35,6 +41,7 @@ model users {
   updated_at DateTime @updatedAt @db.Timestamp(6)
 
   logActivities log_activities[]
+  receiveItems  receive_items[]
 }
 
 model log_activities {
@@ -49,19 +56,21 @@ model log_activities {
 }
 
 model items {
-  id          Int               @id @default(autoincrement())
-  sku         String            @unique @db.Char(50)
-  item_name   String            @db.VarChar(100)
-  item_brand  String            @db.VarChar(100)
-  category_id Int
-  uom         String            @db.VarChar(65)
-  begin_stock Int               @db.Int
-  isActive    Boolean?          @default(true)
-  created_at  DateTime          @default(now()) @db.Timestamp(6)
-  updated_at  DateTime          @updatedAt @db.Timestamp(6)
-  category    item_categories   @relation(fields: [category_id], references: [id])
-  warehouses  item_warehouses[]
-  logItems    log_items[]
+  id                   Int                      @id @default(autoincrement())
+  sku                  String                   @unique @db.Char(50)
+  item_name            String                   @db.VarChar(100)
+  item_brand           String                   @db.VarChar(100)
+  category_id          Int
+  uom                  String                   @db.VarChar(65)
+  begin_stock          Int                      @db.Int
+  isActive             Boolean?                 @default(true)
+  created_at           DateTime                 @default(now()) @db.Timestamp(6)
+  updated_at           DateTime                 @updatedAt @db.Timestamp(6)
+  category             item_categories          @relation(fields: [category_id], references: [id])
+  warehouses           item_warehouses[]
+  logItems             log_items[]
+  purchaseOrderDetails purchase_order_details[]
+  receiveItemDetails   receive_item_details[]
 }
 
 model item_warehouses {
@@ -86,28 +95,30 @@ model item_categories {
 }
 
 model warehouses {
-  id          Int               @id @default(autoincrement())
-  name        String            @db.VarChar(45)
-  description String            @db.Text
-  city        String            @db.VarChar(50)
-  address     String            @db.Text
-  postal_code String            @db.Char(8)
-  isActive    Boolean?          @default(true)
-  created_at  DateTime          @default(now()) @db.Timestamp(6)
-  updated_at  DateTime          @updatedAt @db.Timestamp(6)
-  items       item_warehouses[]
-  logItems    log_items[]
+  id             Int               @id @default(autoincrement())
+  name           String            @db.VarChar(45)
+  description    String            @db.Text
+  city           String            @db.VarChar(50)
+  address        String            @db.Text
+  postal_code    String            @db.Char(8)
+  isActive       Boolean?          @default(true)
+  created_at     DateTime          @default(now()) @db.Timestamp(6)
+  updated_at     DateTime          @updatedAt @db.Timestamp(6)
+  items          item_warehouses[]
+  logItems       log_items[]
+  purchaseOrders purchase_orders[]
 }
 
 model suppliers {
-  id          Int      @id @default(autoincrement())
-  name        String   @db.VarChar(45)
-  city        String   @db.VarChar(50)
-  address     String   @db.Text
-  postal_code String   @db.Char(8)
-  isActive    Boolean? @default(true)
-  created_at  DateTime @default(now()) @db.Timestamp(6)
-  updated_at  DateTime @updatedAt @db.Timestamp(6)
+  id             Int               @id @default(autoincrement())
+  name           String            @db.VarChar(45)
+  city           String            @db.VarChar(50)
+  address        String            @db.Text
+  postal_code    String            @db.Char(8)
+  isActive       Boolean?          @default(true)
+  created_at     DateTime          @default(now()) @db.Timestamp(6)
+  updated_at     DateTime          @updatedAt @db.Timestamp(6)
+  purchaseOrders purchase_orders[]
 }
 
 model log_items {
@@ -121,4 +132,58 @@ model log_items {
   updated_at   DateTime   @updatedAt @db.Timestamp(6)
   warehouse    warehouses @relation(fields: [warehouse_id], references: [id])
   item         items      @relation(fields: [item_id], references: [id])
+}
+
+model purchase_orders {
+  id                   Int                      @id @default(autoincrement())
+  code                 String                   @unique @db.Char(25)
+  warehouse_id         Int                      @db.Int
+  supplier_id          Int                      @db.Int
+  remarks              String                   @db.Text()
+  created_at           DateTime                 @default(now()) @db.Timestamp(6)
+  updated_at           DateTime                 @updatedAt @db.Timestamp(6)
+  warehouse            warehouses               @relation(fields: [warehouse_id], references: [id])
+  supplier             suppliers                @relation(fields: [supplier_id], references: [id])
+  status               PurchaseOrderStatus      @default(CREATED)
+  purchaseOrderDetails purchase_order_details[]
+  receiveItems         receive_items[]
+}
+
+model purchase_order_details {
+  id                Int             @id @default(autoincrement())
+  purchase_order_id Int             @db.Int
+  item_id           Int             @db.Int
+  qty               Int             @db.Int
+  created_at        DateTime        @default(now()) @db.Timestamp(6)
+  updated_at        DateTime        @updatedAt @db.Timestamp(6)
+  item              items           @relation(fields: [item_id], references: [id])
+  purchaseOrder     purchase_orders @relation(fields: [purchase_order_id], references: [id])
+}
+
+model receive_items {
+  id                 Int                    @id @default(autoincrement())
+  code               String                 @unique @db.Char(25)
+  purchase_code_id   Int                    @db.Int
+  remarks            String                 @db.Text
+  receive_date       DateTime
+  received_by        Int                    @db.Int
+  created_at         DateTime               @default(now()) @db.Timestamp(6)
+  updated_at         DateTime               @updatedAt @db.Timestamp(6)
+  receive            users                  @relation(fields: [received_by], references: [id])
+  purchaseOrder      purchase_orders        @relation(fields: [purchase_code_id], references: [id])
+  receiveItemDetails receive_item_details[]
+}
+
+model receive_item_details {
+  id              Int           @id @default(autoincrement())
+  receive_id      Int           @db.Int
+  item_id         Int           @db.Int
+  receive_qty     Int           @db.Int
+  order_qty       Int           @db.Int
+  outstanding_qty Int           @db.Int
+  remarks         String        @db.Text
+  created_at      DateTime      @default(now()) @db.Timestamp(6)
+  updated_at      DateTime      @updatedAt @db.Timestamp(6)
+  item            items         @relation(fields: [item_id], references: [id])
+  receive_item    receive_items @relation(fields: [receive_id], references: [id])
 }

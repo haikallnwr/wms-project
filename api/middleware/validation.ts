@@ -93,4 +93,30 @@ export class UseValidation {
         category_name: z.string().optional(),
         description: z.string().optional()
     })
+
+    static readonly PURCHASE_ORDER_REGISTER: ZodType = z.object({
+        warehouse_id: z.number().int().positive().min(1),
+        supplier_id: z.number().int().positive().min(1),
+        remarks: z.string(),
+        order_details: z.array(
+            z.object({
+                item_id: z.number().int().positive().min(1),
+                qty: z.number().int().positive().min(1)
+            })
+        ).min(1, 'At least one item to create PO')
+    })
+
+    static readonly RECEIVE_ITEM_REGISTER: ZodType = z.object({
+        purchase_order_id: z.number().min(1),
+        receive_date: z.coerce.date(),
+        received_by: z.number().int().positive().min(1),
+        remarks: z.string(),
+        items: z.array(
+            z.object({
+                item_id: z.number().int().positive().min(1),
+                receive_qty: z.number().int().positive().min(1),
+                remarks: z.string()
+            })
+        ).min(1, 'At least one item to create PO')
+    })
 }
