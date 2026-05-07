@@ -352,4 +352,30 @@ export class ItemHandler {
             next(e)
         }
     }
+
+    static async itemGetByWarehouse(req: Request, res: Response, next: NextFunction) {
+        try {
+            // catch id from parameter
+            const id = Number(req.params.id)
+
+            // Handling request parameter into service layer
+            const result = await ItemService.itemGetByWaehouse(id)
+
+            // Handling log to return console
+            Logger.info(`Success get item by warehouse, with id: ${id}`, {
+                service: 'ItemService'
+            })
+
+            // Response Result into JSON
+            res.status(200).json({
+                metadata: {
+                    code: 200,
+                    msg: "Success item by warehouse"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
 }

@@ -19,6 +19,13 @@ type itemUsedPayload = Prisma.log_itemsGetPayload<{
     }
 }>
 
+type itemWarehousePayload = Prisma.item_warehousesGetPayload<{
+    include: {
+        item: true,
+        warehouse: true
+    }
+}>
+
 export type CategoryItemRegister = {
     category_name: string
     description: string
@@ -94,6 +101,15 @@ export type ItemUsedResponse = {
     reason: ReasonUsed
     created_at: Date
     updated_at: Date
+}
+
+export type ItemWarehouseListResponse = {
+    id: number
+    warehouse_name: string
+    item_name: string
+    current_stock: number
+    item_brand: string
+    isActive: boolean
 }
 
 export function toItemResponse(item: itemPayload, logs?: LogResponse[]): ItemResponse {
@@ -181,5 +197,16 @@ export function toItemCategoryResponseAll(categories: item_categories[]): Catego
         created_at: category.created_at,
         updated_at: category.updated_at,
         isActive: category.isActive as boolean,
+    }))
+}
+
+export function toItemWarehouseResponseGetAll(payloads: itemWarehousePayload[]): ItemWarehouseListResponse[] {
+    return payloads.map((payload) => ({
+        item_name: payload.item.item_name,
+        id: payload.item_id,
+        item_brand: payload.item.item_brand,
+        current_stock: payload.current_stock,
+        isActive: payload.item.isActive as boolean,
+        warehouse_name: payload.warehouse.name,
     }))
 }

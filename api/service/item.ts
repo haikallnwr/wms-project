@@ -2,7 +2,7 @@ import { ResponseError } from "../lib/error";
 import { prisma } from "../lib/prisma";
 import { Validation } from "../lib/validation";
 import { UseValidation } from "../middleware/validation";
-import { CategoryItemRegister, CategoryItemResponse, CategoryItemUpdate, ItemRegister, ItemResponse, ItemUpdate, ItemUsed, ItemUsedResponse, toItemCategoryResponse, toItemCategoryResponseAll, toItemResponse, toItemResponseGetAll, toItemUsed, toItemUsedGetAll } from "../model/item";
+import { CategoryItemRegister, CategoryItemResponse, CategoryItemUpdate, ItemRegister, ItemResponse, ItemUpdate, ItemUsed, ItemUsedResponse, ItemWarehouseListResponse, toItemCategoryResponse, toItemCategoryResponseAll, toItemResponse, toItemResponseGetAll, toItemUsed, toItemUsedGetAll, toItemWarehouseResponseGetAll } from "../model/item";
 import { LogResponse } from "../model/management";
 
 export class ItemService {
@@ -333,5 +333,26 @@ export class ItemService {
 
 
         return toItemCategoryResponse(result)
+    }
+
+    static async itemGetByWaehouse(warehouse_id: number): Promise<ItemWarehouseListResponse[]> {
+        const result = await prisma.item_warehouses.findMany({
+            where: {
+                warehouse_id: warehouse_id,
+                item: {
+                    isActive: true
+                }
+            },
+            include: {
+                item: true,
+                warehouse: true
+            }
+        })
+
+        if (!result) {
+            throw new ResponseError(404, "Item with this warehouse not found")
+        }
+
+        return toItemWarehouseResponseGetAll(result)
     }
 }
