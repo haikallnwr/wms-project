@@ -166,7 +166,7 @@ export class ItemHandler {
             storeLog(token.id, result.id, `Used item: ${result.item_name}`, "LOG_ITEM")
 
             // Handling log to return console
-            Logger.info(`Success create inventory adj, with id: ${result.id}, causer by: ${token.id}`, {
+            Logger.info(`Success create inventory adj, with id: ${result.id}, causer by: ${token.id}, and request: ${JSON.stringify(request)}`, {
                 service: 'ItemUsedService'
             })
 

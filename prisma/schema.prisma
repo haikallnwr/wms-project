@@ -27,6 +27,7 @@ enum ReasonUsed {
   HUMAN_ERROR_MINUS
   PENGGUNAAN
   PENAMBAHAN
+  RECEIVED_ITEM
 }
 
 model users {

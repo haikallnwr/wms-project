@@ -7,6 +7,7 @@ import { managementRouter } from "./route/management";
 import { itemRouter } from "./route/item";
 import { requestLogger } from "./lib/log";
 import { purchaseOrderRouter } from "./route/order";
+import { receiveItemRouter } from "./route/receive";
 
 const web = express();
 web.use(cors());
@@ -18,6 +19,7 @@ web.use("/api/users", userRouter);
 web.use("/api/management", verifyJsonWebToken, managementRouter);
 web.use("/api/items", verifyJsonWebToken, itemRouter);
 web.use("/api/purchase_orders", verifyJsonWebToken, purchaseOrderRouter)
+web.use("/api/receive_items", verifyJsonWebToken, receiveItemRouter)
 
 web.use(errorMiddleware);
 

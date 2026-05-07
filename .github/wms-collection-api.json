@@ -66,6 +66,38 @@
           }
         },
         {
+          "name": "Get By Warehouse ID",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/items/warehouse/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "warehouse",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        },
+        {
           "name": "Get Detail Item",
           "event": [],
           "request": {
@@ -91,7 +123,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "3"
+                  "value": "1"
                 }
               ]
             }
@@ -172,6 +204,73 @@
               }
             }
           }
+        },
+        {
+          "name": "Inventory Adjustment",
+          "item": [
+            {
+              "name": "Used Item Get All",
+              "event": [],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/items/used/all",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "items",
+                    "used",
+                    "all"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "Used Item",
+              "event": [],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/items/used",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "items",
+                    "used"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"item_id\": 1,\n  \"remarks\": \"Barang salah qty penggunaan\",\n  \"qty\": 10,\n  \"warehouse_id\": 2,\n  \"reason\": \"PENAMBAHAN\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
         },
         {
           "name": "Category",
@@ -348,76 +447,49 @@
               }
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "name": "Purchase Order",
+      "item": [
         {
-          "name": "Inventory Adjustment",
-          "item": [
-            {
-              "name": "Used Item Get All",
-              "event": [],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/items/used/all",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "items",
-                    "used",
-                    "all"
-                  ],
-                  "query": [],
-                  "variable": []
-                }
-              }
+          "name": "Create Purchase Order",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
             },
-            {
-              "name": "Used Item",
-              "event": [],
-              "request": {
-                "method": "POST",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/items/used",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "items",
-                    "used"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"item_id\": 1,\n  \"remarks\": \"Barang salah qty penggunaan\",\n  \"qty\": 10,\n  \"warehouse_id\": 2,\n  \"reason\": \"PENAMBAHAN\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/purchase_orders/create",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase_orders",
+                "create"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"warehouse_id\": 2,\n  \"supplier_id\": 1,\n  \"remarks\": \"Example create new PO Warehouse B\",\n  \"order_details\": [\n    {\n      \"item_id\": 1,\n      \"qty\": 10\n    },\n    {\n      \"item_id\": 3,\n      \"qty\": 3\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
                 }
               }
             }
-          ]
+          }
         },
         {
-          "name": "Get By Warehouse ID",
+          "name": "Get All Purchase Order",
           "event": [],
           "request": {
             "method": "GET",
@@ -427,15 +499,41 @@
             },
             "description": "",
             "url": {
-              "raw": "{{url}}/api/items/warehouse/:id",
+              "raw": "{{url}}/api/purchase_orders/get",
               "protocol": "",
               "host": [
                 "{{url}}"
               ],
               "path": [
                 "api",
-                "items",
-                "warehouse",
+                "purchase_orders",
+                "get"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Get Detail Purchase Order",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/purchase_orders/find/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase_orders",
+                "find",
                 ":id"
               ],
               "query": [],
@@ -443,6 +541,72 @@
                 {
                   "key": "id",
                   "value": "3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mark As Closed PO",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/purchase_orders/mark/closed/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase_orders",
+                "mark",
+                "closed",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mark As Processed PO",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/purchase_orders/mark/processed/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase_orders",
+                "mark",
+                "processed",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "2"
                 }
               ]
             }
@@ -678,6 +842,104 @@
       ]
     },
     {
+      "name": "Receive Item",
+      "item": [
+        {
+          "name": "Create Receive Item",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/receive_items/create",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "receive_items",
+                "create"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"purchase_order_id\": 3,\n  \"receive_date\": \"2026-05-07\",\n  \"remarks\": \"Example Receive Item\",\n  \"items\": [\n    {\n      \"item_id\": 1,\n      \"receive_qty\": 10,\n      \"remarks\": \"Receive 10 qty\"\n    },\n    {\n      \"item_id\": 3,\n      \"receive_qty\": 3,\n      \"remarks\": \"Receive 3 qty\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Detail Receive Item",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/receive_items/find/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "receive_items",
+                "find",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Receive Item",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/receive_items/get",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "receive_items",
+                "get"
+              ],
+              "query": [],
+              "variable": []
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "User",
       "item": [
         {
@@ -835,174 +1097,6 @@
           }
         }
       ]
-    },
-    {
-      "name": "Purchase Order",
-      "item": [
-        {
-          "name": "Create Purchase Order",
-          "event": [],
-          "request": {
-            "method": "POST",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/purchase_orders/create",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "purchase_orders",
-                "create"
-              ],
-              "query": [],
-              "variable": []
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"warehouse_id\": 3,\n  \"supplier_id\": 1,\n  \"remarks\": \"Example create new PO B\",\n  \"order_details\": [\n    {\n      \"item_id\": 2,\n      \"qty\": 11\n    }\n  ]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Get All Purchase Order",
-          "event": [],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/purchase_orders/get",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "purchase_orders",
-                "get"
-              ],
-              "query": [],
-              "variable": []
-            }
-          }
-        },
-        {
-          "name": "Get Detail Purchase Order",
-          "event": [],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/purchase_orders/find/:id",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "purchase_orders",
-                "find",
-                ":id"
-              ],
-              "query": [],
-              "variable": [
-                {
-                  "key": "id",
-                  "value": "3"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Mark As Closed PO",
-          "event": [],
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/purchase_orders/mark/closed/:id",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "purchase_orders",
-                "mark",
-                "closed",
-                ":id"
-              ],
-              "query": [],
-              "variable": [
-                {
-                  "key": "id",
-                  "value": "1"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Mark As Processed PO",
-          "event": [],
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/purchase_orders/mark/processed/:id",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "purchase_orders",
-                "mark",
-                "processed",
-                ":id"
-              ],
-              "query": [],
-              "variable": [
-                {
-                  "key": "id",
-                  "value": "2"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Receive Item",
-      "item": []
     }
   ],
   "variable": [

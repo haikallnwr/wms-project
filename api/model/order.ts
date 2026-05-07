@@ -28,11 +28,29 @@ type purchaseOrderPayload = Prisma.purchase_ordersGetPayload<{
 
 type receiveItemPayload = Prisma.receive_itemsGetPayload<{
     include: {
-        purchaseOrder: true,
-        receive: true,
+        purchaseOrder: {
+            select: {
+                code: true,
+                warehouse_id: true
+            }
+        },
+        receive: {
+            select: {
+                full_name: true
+            }
+        },
         receiveItemDetails: {
-            include: {
-                item: true,
+            select: {
+                order_qty: true,
+                outstanding_qty: true,
+                receive_qty: true,
+                remarks: true
+                item: {
+                    select: {
+                        item_name: true,
+                        id: true
+                    }
+                }
             }
         }
     }

@@ -10,7 +10,6 @@ export class OrderService {
 
         const result = await prisma.$transaction(async (tx) => {
             const newCode = await generatePurchaseOrderCode(tx)
-
             const stored = await tx.purchase_orders.create({
                 data: {
                     warehouse_id: requestValidate.warehouse_id,

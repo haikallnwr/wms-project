@@ -1,0 +1,206 @@
+import { ResponseError } from "../lib/error";
+import { prisma } from "../lib/prisma";
+import { Validation } from "../lib/validation";
+import { UseValidation } from "../middleware/validation";
+import { generateReceiveItemCode, ReceiveItemDetailRequest, ReceiveItemRequest, ReceiveItemResponse, toReceiveItemResponse, toReceiveItemResponseGetAll } from "../model/order";
+
+export class ReceiveService {
+    static async receiveItemRegister(request: ReceiveItemRequest, uname_create: number): Promise<ReceiveItemResponse> {
+        const requestValidate = await Validation.validate(UseValidation.RECEIVE_ITEM_REGISTER, request) as ReceiveItemRequest
+
+        const result = await prisma.$transaction(async (tx) => {
+
+            const newCode = await generateReceiveItemCode(tx)
+            const checkPurchaseOrder = await prisma.purchase_orders.findUnique({
+                where: {
+                    id: requestValidate.purchase_order_id,
+                },
+                include: {
+                    purchaseOrderDetails: {
+                        include: {
+                            item: true
+                        }
+                    }
+                }
+            })
+
+            if (!checkPurchaseOrder) {
+                throw new ResponseError(404, "Sorry this PO Not Found")
+            }
+
+            const responseReceiveItem = await tx.receive_items.create({
+                data: {
+                    code: newCode,
+                    purchase_code_id: requestValidate.purchase_order_id,
+                    receive_date: requestValidate.receive_date,
+                    received_by: uname_create,
+                    remarks: requestValidate.remarks,
+                    receiveItemDetails: {
+                        create: checkPurchaseOrder.purchaseOrderDetails.map((poItem) => {
+                            const receivedItem = requestValidate.items.find(
+                                (item) => item.item_id === poItem.item_id
+                            )
+
+                            return {
+                                item: {
+                                    connect: {
+                                        id: poItem.item_id
+                                    }
+                                },
+                                order_qty: poItem.qty,
+                                outstanding_qty: poItem.qty as number - (receivedItem?.receive_qty ?? 0),
+                                remarks: receivedItem?.remarks ?? "",
+                                receive_qty: receivedItem?.receive_qty ?? 0
+                            }
+                        })
+                    }
+                },
+                include: {
+                    purchaseOrder: {
+                        select: {
+                            code: true,
+                            warehouse_id: true
+                        }
+                    },
+                    receive: {
+                        select: {
+                            full_name: true
+                        }
+                    },
+                    receiveItemDetails: {
+                        select: {
+                            order_qty: true,
+                            outstanding_qty: true,
+                            receive_qty: true,
+                            remarks: true,
+                            item: {
+                                select: {
+                                    item_name: true,
+                                    id: true
+                                }
+                            }
+                        }
+                    }
+                }
+            })
+
+            for (const detail of responseReceiveItem.receiveItemDetails) {
+                await tx.log_items.create({
+                    data: {
+                        item_id: detail.item.id,
+                        qty: detail.receive_qty,
+                        warehouse_id: responseReceiveItem.purchaseOrder.warehouse_id,
+                        reason: 'RECEIVED_ITEM',
+                        remarks: detail.remarks
+                    }
+                })
+
+                await tx.item_warehouses.update({
+                    where: {
+                        item_id_warehouse_id: {
+                            warehouse_id: responseReceiveItem.purchaseOrder.warehouse_id,
+                            item_id: detail.item.id
+                        }
+                    },
+                    data: {
+                        current_stock: {
+                            increment: detail.receive_qty
+                        }
+                    }
+                })
+
+                await tx.log_activities.create({
+                    data: {
+                        user_id: uname_create,
+                        subject_id: detail.item.id,
+                        module: "ITEM",
+                        reason: `Receive Item: ${newCode} with qty: ${detail.receive_qty}`
+                    }
+                })
+            }
+
+            return responseReceiveItem
+        })
+
+        return toReceiveItemResponse(result)
+    }
+
+    static async receiveItemGetDetail(id: number): Promise<ReceiveItemResponse> {
+        const result = await prisma.receive_items.findUnique({
+            where: {
+                id: id
+            },
+            include: {
+                purchaseOrder: {
+                    select: {
+                        code: true,
+                        warehouse_id: true
+                    }
+                },
+                receive: {
+                    select: {
+                        full_name: true
+                    }
+                },
+                receiveItemDetails: {
+                    select: {
+                        order_qty: true,
+                        outstanding_qty: true,
+                        receive_qty: true,
+                        remarks: true,
+                        item: {
+                            select: {
+                                item_name: true,
+                                id: true
+                            }
+                        }
+                    }
+                }
+            }
+        })
+
+        if (!result) {
+            throw new ResponseError(404, "Sorry, this receive item not found")
+        }
+
+        return toReceiveItemResponse(result)
+    }
+
+    static async receiveItemGetAll(): Promise<ReceiveItemResponse[]> {
+        const result = await prisma.receive_items.findMany({
+            include: {
+                purchaseOrder: {
+                    select: {
+                        code: true,
+                        warehouse_id: true
+                    }
+                },
+                receive: {
+                    select: {
+                        full_name: true
+                    }
+                },
+                receiveItemDetails: {
+                    select: {
+                        order_qty: true,
+                        outstanding_qty: true,
+                        receive_qty: true,
+                        remarks: true,
+                        item: {
+                            select: {
+                                item_name: true,
+                                id: true
+                            }
+                        }
+                    }
+                }
+            }
+        })
+
+        if (!result) {
+            throw new ResponseError(400, "Sorry, receive item not found")
+        }
+
+        return toReceiveItemResponseGetAll(result)
+    }
+}

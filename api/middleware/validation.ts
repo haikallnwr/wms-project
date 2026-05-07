@@ -109,7 +109,6 @@ export class UseValidation {
     static readonly RECEIVE_ITEM_REGISTER: ZodType = z.object({
         purchase_order_id: z.number().min(1),
         receive_date: z.coerce.date(),
-        received_by: z.number().int().positive().min(1),
         remarks: z.string(),
         items: z.array(
             z.object({

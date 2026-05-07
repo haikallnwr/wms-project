@@ -197,7 +197,8 @@ export class ItemService {
                 HUMAN_ERROR_PLUS: "increment",
                 PENAMBAHAN: "increment",
                 HUMAN_ERROR_MINUS: "decrement",
-                PENGGUNAAN: "decrement"
+                PENGGUNAAN: "decrement",
+                RECEIVED_ITEM: "increment"
             } as const
 
             const action = stockActionMap[log.reason]
