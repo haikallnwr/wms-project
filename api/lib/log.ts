@@ -2,19 +2,18 @@ import { Prisma } from "@prisma/client"
 import { prisma } from "./prisma"
 import { ResponseError } from "./error"
 import { createLogger, transports, format } from "winston"
-import { info } from "node:console"
 import { NextFunction, Request, Response } from "express"
 
 export const storeLog = async(uid: number, sid: number, reason: string, module: string) => {
     try {
         await prisma.log_activities.create({
-        data: {
-            user_id: uid,
-            subject_id: sid,
-            module: module,
-            reason: reason
-        }
-    })
+            data: {
+                user_id: uid,
+                subject_id: sid,
+                module: module,
+                reason: reason
+            }
+        })
     } catch (e) {
         if ( e instanceof Prisma.PrismaClientKnownRequestError) {
             throw new ResponseError(400, e.message)
