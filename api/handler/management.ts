@@ -96,6 +96,29 @@ export class ManagementHandler {
         }
     }
 
+    static async warehouseGetAll(req: Request, res: Response, next: NextFunction) {
+        try {
+            // Handling request body into service layer
+            const result = await ManagementService.warehouseGetAll()
+
+            // Handling log to return console
+            Logger.info(`Success get all warehouse`, {
+                service: 'SupplierService'
+            })
+
+            // Response Result into JSON
+            res.status(200).json({
+                metadata: {
+                    code: 200,
+                    msg: "Success get all warehouse"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
+
     static async supplierRegister(req: Request, res: Response, next: NextFunction) {
         try {
             // catch token to get information
@@ -179,6 +202,29 @@ export class ManagementHandler {
                 metadata: {
                     code: 200,
                     msg: "Success update supplier"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
+
+    static async supplierGetAll(req: Request, res: Response, next: NextFunction) {
+        try {
+            // Handling request body into service layer
+            const result = await ManagementService.supplierGetAll()
+
+            // Handling log to return console
+            Logger.info(`Success get all supplier`, {
+                service: 'SupplierService'
+            })
+
+            // Response Result into JSON
+            res.status(200).json({
+                metadata: {
+                    code: 200,
+                    msg: "Success get all supplier"
                 },
                 data: result
             })

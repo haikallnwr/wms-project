@@ -3,7 +3,7 @@ import { ResponseError } from "../lib/error";
 import { prisma } from "../lib/prisma";
 import { Validation } from "../lib/validation";
 import { UseValidation } from "../middleware/validation";
-import { toUserResponse, UserLogin, UserRegister, UserResponse, UserUpdate } from "../model/user";
+import { toUserResponse, toUserResponseAll, UserLogin, UserRegister, UserResponse, UserUpdate } from "../model/user";
 import { RoleUser } from "@prisma/client";
 
 export class UserService {
@@ -89,5 +89,15 @@ export class UserService {
         }
 
         return toUserResponse(response)
+    }
+
+    static async userGetAll(): Promise<UserResponse[]> {
+        const response = await prisma.users.findMany()
+
+        if (!response) {
+            throw new ResponseError(400, 'User has been not created')
+        }
+
+        return toUserResponseAll(response)
     }
 }

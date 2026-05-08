@@ -4,6 +4,13 @@ import { ResponseError } from "../lib/error"
 import jwt from "jsonwebtoken"
 import { Logger } from "../lib/log"
 
+interface resultToken {
+  id: number;
+  uname: string;
+  full_name: string;
+  role: string;
+}
+
 export const errorMiddleware = async (err: Error, req: Request, res: Response, next: NextFunction) => {
     if ( err instanceof ZodError) {
         // Handling error to return console
@@ -54,15 +61,89 @@ export const verifyJsonWebToken = (req: Request, res: Response, next: NextFuncti
     const header = req.headers.authorization;
 
     if (!header) {
+        // Handling error to return console
+        Logger.error(`Unauthorized Access`, {
+            service: 'TokenService'
+        })
+        
         return res.status(401).json({
-            msg: "Unauthorized Access"
+            metadata: {
+                code: 401,
+                msg: 'Unauthorized'  
+            },
+            err: 'Token invalid'
         })
     }
 
     jwt.verify(header, process.env.APP_SECRET ?? "", (err, decoded) => {
         if (err) {
+            // Handling error to return console
+            Logger.error(`Forbidden access, token not verified`, {
+                service: 'TokenService'
+            })
+
             return res.status(403).json({
-                msg: "Forbidden access"
+                metadata: {
+                    code: 403,
+                    msg: 'Forbidden access'  
+                },
+                err: err.message
+            })
+        }
+
+        next()
+    })
+}
+
+export const verifyAdministrator = (req: Request, res: Response, next: NextFunction) => {
+    const header = req.headers.authorization;
+
+    if (!header) {
+        // Handling error to return console
+        Logger.error(`Unauthorized Access`, {
+            service: 'TokenService'
+        })
+
+        return res.status(401).json({
+            metadata: {
+                code: 401,
+                msg: 'Unauthorized'  
+            },
+            err: 'Token invalid'
+        })
+    }
+
+    jwt.verify(header, process.env.APP_SECRET ?? "", (err, decoded) => {
+        if (err) {
+            // Handling error to return console
+            Logger.error(`Forbidden access, token not verified`, {
+                service: 'TokenService'
+            })
+
+            return res.status(403).json({
+                metadata: {
+                    code: 403,
+                    msg: 'Forbidden access'  
+                },
+                err: err.message
+            })
+        }
+
+        const user = decoded as resultToken
+        (req as any).user = user
+
+        if (user.role !== 'ADMINISTRATOR') {
+            // Handling error to return console
+            Logger.error(`Forbidden access path: ${req.path}, only administrator`, {
+                service: 'TokenService'
+            })
+
+            return res.status(403).json({
+                metadata: {
+                    code: 403,
+                    msg: 'Forbidden access'  
+                },
+                err: 'Only administrator'
             })
         }
 

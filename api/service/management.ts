@@ -2,7 +2,7 @@ import { ResponseError } from "../lib/error";
 import { prisma } from "../lib/prisma";
 import { Validation } from "../lib/validation";
 import { UseValidation } from "../middleware/validation";
-import { WarehouseRegister, WarehouseResponse, LogResponse, toWarehouseResponse, WarehouseUpdate, SupplierRegister, SupplierResponse, toSupplierResponse, SupplierUpdate } from "../model/management";
+import { WarehouseRegister, WarehouseResponse, LogResponse, toWarehouseResponse, WarehouseUpdate, SupplierRegister, SupplierResponse, toSupplierResponse, SupplierUpdate, toSupplierResponseAll, toWarehouseResponseAll } from "../model/management";
 
 export class ManagementService {
     static async warehouseRegister(request: WarehouseRegister): Promise<WarehouseResponse> {
@@ -76,6 +76,16 @@ export class ManagementService {
         }
     }
 
+    static async warehouseGetAll(): Promise<WarehouseResponse[]> {
+        const responseWarehouse = await prisma.warehouses.findMany()
+
+        if (!responseWarehouse) {
+            throw new ResponseError(400, "Warehouse has not been created")
+        }
+
+        return toWarehouseResponseAll(responseWarehouse)
+    }
+
     static async supplierRegister(request: SupplierRegister): Promise<SupplierResponse> {
         const supplierValidate = Validation.validate(UseValidation.SUPPLIER_REGISTER, request) as SupplierRegister
         const result = await prisma.suppliers.create({
@@ -141,5 +151,15 @@ export class ManagementService {
             postal_code: result.postal_code,
             city: result.city
         }
+    }
+
+    static async supplierGetAll(): Promise<SupplierResponse[]> {
+        const responseSupplier = await prisma.suppliers.findMany()
+
+        if (!responseSupplier) {
+            throw new ResponseError(400, "Supplier has not been created")
+        }
+
+        return toSupplierResponseAll(responseSupplier)
     }
 }

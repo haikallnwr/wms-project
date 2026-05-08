@@ -118,4 +118,27 @@ export class UserHandler {
             next(e)
         }
     }
+
+    static async userGetAll(req: Request, res: Response, next: NextFunction) {
+        try {
+            // Handling user services
+            const result = await UserService.userGetAll()
+
+            // Handling log to return console
+            Logger.info(`Success get data all user`, {
+                service: 'UserService'
+            })
+
+            // Response result into json
+            res.status(200).json({
+                metadata: {
+                    code: 200,
+                    msg: "Success get data all user"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
 }
