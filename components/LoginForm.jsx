@@ -1,47 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { IconUser, IconEyeOff, IconEye, IconLock, IconLoader, IconKey } from "@tabler/icons-react";
-import { signIn } from "next-auth/react";
-import parsedError from "@/lib/parseZodError";
-import { toast } from "sonner";
+import { useLogin } from "@/hooks/useAuth";
 
 export default function LoginForm({ openModal }) {
   const [showPassword, setShowPassword] = useState(false);
   const [uname, setUname] = useState("");
   const [password, setPassword] = useState("");
 
-  const [isLoading, setIsLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState(null);
-
-  const router = useRouter();
+  const { loginUser, isLoading, errorMsg, clearError } = useLogin();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsLoading(true);
-    setErrorMsg(null);
-
-    const result = await signIn("credentials", {
-      uname,
-      password,
-      redirect: false,
-    });
-
-    if (result?.error) {
-      setErrorMsg(parsedError(result.error));
-      setIsLoading(false);
-    } else {
-      toast.success("Login successful", {
-        description: "Welcome to the Warehouse Management System.",
-        position: "top-center",
-      });
-      router.push("/home");
-      router.refresh();
-    }
+    await loginUser(uname, password);
   };
-
-  const clearError = () => setErrorMsg(null);
 
   const errMsgPassword = errorMsg === "Password Not Matched" ? "Password not matched" : errorMsg === "Too small: expected string to have >=8 characters" ? "Password must be at least 8 characters" : "";
   const errMsgUname = errorMsg === "Uname not found" ? "Username not found" : "";
@@ -96,6 +69,7 @@ export default function LoginForm({ openModal }) {
           </button>
         </div>
       </div>
+
       <div className="mb-5 px-2 text-end">
         <button type="button" className="bg-none border-none text-sm text-zinc-400 dark:text-zinc-500 cursor-pointer no-underline inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-blue-400" onClick={openModal}>
           <IconKey size={16} />

@@ -10,7 +10,7 @@ async function main() {
     update: {},
     create: {
       uname: process.env.APP_UNAME as string,
-      full_name: "ADMINISTRATOR PT.GUNJAYA DUA BERSAUDARA",
+      full_name: "Bagus Ramadhan",
       password: hashPassword,
       role: "ADMINISTRATOR",
       city: "BEKASI",

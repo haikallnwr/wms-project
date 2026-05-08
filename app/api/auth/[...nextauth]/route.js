@@ -12,7 +12,7 @@ export const authOptions = {
 
       async authorize(credentials) {
         try {
-          const res = await fetch(`${process.env.NEXT_API_URL}/api/users/login`, {
+          const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users/login`, {
             method: "POST",
             body: JSON.stringify({
               uname: credentials?.uname,
@@ -23,20 +23,19 @@ export const authOptions = {
 
           const data = await res.json();
 
-      
           if (!res.ok) {
             throw new Error(data.err);
           }
 
           const token = data.data;
 
-          const userRes = await fetch(`${process.env.NEXT_API_URL}/api/users/me`, {
+          const userRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users/me`, {
             method: "GET",
             headers: { Authorization: token },
           });
 
           const getUser = await userRes.json();
-          
+
           if (!userRes.ok) {
             throw new Error(getUser.err);
           }
@@ -52,8 +51,7 @@ export const authOptions = {
           }
           return null;
         } catch (error) {
-
-             throw new Error(error.message);
+          throw new Error(error.message);
         }
       },
     }),

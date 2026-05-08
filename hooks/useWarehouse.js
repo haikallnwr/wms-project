@@ -1,0 +1,49 @@
+import { useWarehouseStore } from "@/store/useWarehouseStore";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
+
+export const useWarehouse = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+
+  const { createWarehouse, updateWarehouse } = useWarehouseStore();
+
+  const handleCreate = async (data) => {
+    setIsLoading(true);
+
+    const result = await createWarehouse(data);
+
+    if (result.success) {
+      toast.success("Successful", { description: "Warehouse successfuly created", position: "top-center" });
+      router.refresh();
+    } else {
+      toast.error("Failed", { description: result.error || "Failed to create warehouse", position: "top-center" });
+    }
+
+    setIsLoading(false);
+  };
+
+  const handleUpdate = async (id, data) => {
+    setIsLoading(true);
+
+    const result = await updateWarehouse(id, data);
+
+    if (result.success) {
+      toast.success("Successful", { description: "Warehouse successfuly updated", position: "top-center" });
+      router.refresh();
+      return true;
+    } else {
+      toast.error("Failed", { description: result.error || "Failed to update warehouse", position: "top-center" });
+      return false;
+    }
+
+    setIsLoading(false);
+  };
+
+  return {
+    handleCreate,
+    handleUpdate,
+    isLoading,
+  };
+};

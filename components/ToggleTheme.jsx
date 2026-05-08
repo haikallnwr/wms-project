@@ -14,7 +14,7 @@ export default function ToggleTheme() {
   }, []);
 
   if (!mounted) {
-    return null;
+    return <div className="w-6 h-auto" />;
   }
 
   return (
