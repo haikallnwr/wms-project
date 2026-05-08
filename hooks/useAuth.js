@@ -1,46 +1,45 @@
-import { create } from "zustand";
-import { authService } from "@/service/authService";
-import { persist } from "zustand/middleware";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
 import parsedError from "@/lib/parseZodError";
+import { toast } from "sonner";
 
-export const useAuth = create(
-  persist(
-    (set) => ({
-      user: null,
-      isLoading: false,
-      errorMsg: null,
+export const useLogin = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState(null);
+  const router = useRouter();
 
-      login: async (uname, password) => {
-        set({ isLoading: true, errorMsg: null });
-        try {
-          const result = await authService.login(uname, password);
+  const loginUser = async (uname, password) => {
+    setIsLoading(true);
+    setErrorMsg(null);
 
-          set({
-            user: result.data,
-            isLoading: false,
-          });
+    const result = await signIn("credentials", {
+      uname,
+      password,
+      redirect: false,
+    });
 
-          return true;
-        } catch (error) {
-          set({
-            errorMsg: parsedError(error?.response?.data?.err),
-            isLoading: false,
-          });
-          return false;
-        }
-      },
+    if (result?.error) {
+      setErrorMsg(parsedError(result.error));
+      setIsLoading(false);
+      return false;
+    } else {
+      toast.success("Login successful", {
+        description: "Welcome to the Warehouse Management System.",
+        position: "top-center",
+      });
+      router.push("/home");
+      router.refresh();
+      return true;
+    }
+  };
 
-      logout: () => {
-        set({ user: null, errorMsg: null });
-      },
+  const clearError = () => setErrorMsg(null);
 
-      clearError: () => {
-        set({ errorMsg: null });
-      },
-    }),
-    {
-      name: "user-storage",
-      partialize: (state) => ({ user: state.user }),
-    },
-  ),
-);
+  return {
+    loginUser,
+    isLoading,
+    errorMsg,
+    clearError,
+  };
+};

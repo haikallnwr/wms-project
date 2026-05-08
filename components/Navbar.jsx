@@ -3,18 +3,18 @@
 import Link from "next/link";
 import ToggleTheme from "./ToggleTheme";
 import { usePathname } from "next/navigation";
-import { IconRollercoasterFilled, IconBell, IconHome, IconForklift, IconSettingsSpark, IconCashRegister, IconReportAnalytics, IconUserShield, IconPackageImport, IconChevronDown, IconMenu2Filled, IconXFilled, IconLogout } from "@tabler/icons-react";
+import { IconRollercoasterFilled, IconBell, IconHome, IconForklift, IconSettingsSpark, IconCashRegister, IconReportAnalytics, IconUserShield, IconPackageImport, IconChevronDown, IconMenu2Filled, IconXFilled, IconLogout, IconPackage } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { useSession, signOut } from "next-auth/react";
-import { capitalize, firstTwoName } from "@/lib/utils";
+import { capitalize, firstTwoName } from "@/lib/helper";
 
-export default function Navbar() {
+export default function Navbar({ serverSession }) {
   const [isDropDown, setIsDropDown] = useState(false);
   const [profileDropDown, setProfileDropDown] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const { data: session } = useSession();
-  const user = session?.user;
+  const { data: clientSession } = useSession();
+  const user = clientSession?.user || serverSession?.user;
 
   const pathname = usePathname();
 
@@ -153,6 +153,12 @@ export default function Navbar() {
                 </Link>
               </li>
             </ul>
+          </li>
+          <li className={` md:py-2 md:border-b-2 ${pathname === "/receive-items" ? "md:border-b-emerald-700" : "md:border-b-transparent"}`}>
+            <Link href="/items" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/receive-items" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
+              <IconPackage size={20} stroke={1.5} />
+              <span>Items</span>
+            </Link>
           </li>
           <li className={` md:py-2 md:border-b-2 ${pathname === "/receive-items" ? "md:border-b-emerald-700" : "md:border-b-transparent"}`}>
             <Link href="/receive-items" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/receive-items" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>

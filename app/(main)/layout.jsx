@@ -1,14 +1,17 @@
 import Navbar from "@/components/Navbar";
+import { getServerSession } from "next-auth";
+import { authOptions } from "../api/auth/[...nextauth]/route";
 
 export const metadata = {
   title: "WMS Project",
   description: "Warehouse Management System App PT. Gunjaya Dua Bersaudara",
 };
 
-export default function MainLayout({ children }) {
+export default async function MainLayout({ children }) {
+  const session = await getServerSession(authOptions);
   return (
     <>
-      <Navbar />
+      <Navbar serverSession={session} />
       <main className="px-16">{children}</main>
     </>
   );
