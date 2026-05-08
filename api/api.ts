@@ -8,6 +8,7 @@ import { itemRouter } from "./route/item";
 import { requestLogger } from "./lib/log";
 import { purchaseOrderRouter } from "./route/order";
 import { receiveItemRouter } from "./route/receive";
+import { reportRouter } from "./route/report";
 
 const web = express();
 web.use(cors());
@@ -20,6 +21,7 @@ web.use("/api/management", verifyJsonWebToken, managementRouter);
 web.use("/api/items", verifyJsonWebToken, itemRouter);
 web.use("/api/purchase_orders", verifyJsonWebToken, purchaseOrderRouter)
 web.use("/api/receive_items", verifyJsonWebToken, receiveItemRouter)
+web.use("/api/reports", verifyJsonWebToken, reportRouter)
 
 web.use(errorMiddleware);
 

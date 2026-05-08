@@ -1,4 +1,4 @@
-import { ReasonUsed, RoleUser } from "@prisma/client";
+import { PurchaseOrderStatus, ReasonUsed, RoleUser } from "@prisma/client";
 import z, { ZodType } from "zod";
 
 export class UseValidation {
@@ -117,5 +117,20 @@ export class UseValidation {
                 remarks: z.string()
             })
         ).min(1, 'At least one item to create PO')
+    })
+
+    static readonly REPORT_PO_QUERY: ZodType = z.object({
+        from_date: z.coerce.date(),
+        to_date: z.coerce.date(),
+        warehouse_ids: z.array(
+            z.number().int().min(1)
+        ).optional(),
+        item_ids: z.array(
+            z.number().int().min(1)
+        ).optional(),
+        status: z.array(
+            z.enum(Object.values(PurchaseOrderStatus) as [PurchaseOrderStatus, ...PurchaseOrderStatus[]])
+        ).optional(),
+        
     })
 }

@@ -1,0 +1,195 @@
+import { ResponseError } from "../lib/error";
+import { prisma } from "../lib/prisma";
+import { Validation } from "../lib/validation";
+import { UseValidation } from "../middleware/validation";
+import { ReportPurchaseOrderQuery, ReportPurchaseOrderResponse, toReportPurchaseOrderResponse } from "../model/report";
+
+export class ReportService {
+    static async validateQueryReport(query: ReportPurchaseOrderQuery) {
+        return await Validation.validate(UseValidation.REPORT_PO_QUERY, query) as ReportPurchaseOrderQuery
+
+    }
+
+    static whereClausePurchaseOrderBuilder(validateQuery: ReportPurchaseOrderQuery) {
+        return {
+            created_at: {
+                gte: validateQuery.from_date,
+                lte: validateQuery.to_date
+            },
+
+            ...(validateQuery.warehouse_ids?.length && {
+                warehouse_id: {
+                    in: validateQuery.warehouse_ids
+                }
+            }),
+
+            ...(validateQuery.status?.length && {
+                status: {
+                    in: validateQuery.status
+                }
+            }),
+
+            ...(validateQuery.item_ids?.length && {
+                purchaseOrderDetails: {
+                    some: {
+                        item_id: {
+                            in: validateQuery.item_ids
+                        }
+                    }
+                }
+            })
+        }
+    }
+
+    static async reportPurchaseOrderDetail(query: ReportPurchaseOrderQuery): Promise<ReportPurchaseOrderResponse[]> {
+        const validateQuery = await this.validateQueryReport(query)
+        const clause = this.whereClausePurchaseOrderBuilder(validateQuery)
+        const result = await prisma.purchase_orders.findMany({
+            where: clause,
+            select: {
+                id: true,
+                code: true,
+                remarks: true,
+                updated_at: true,
+                created_at: true,
+                status: true,
+                warehouse: {
+                    select: {
+                        name: true
+                    }
+                },
+                supplier: {
+                    select: {
+                        name: true
+                    }
+                },
+                purchaseOrderDetails: {
+                    select: {
+                        item: {
+                            select: {
+                                item_brand: true,
+                                item_name: true,
+                                sku: true
+                            }
+                        },
+                        qty: true,
+                    },
+                }
+            }
+        })
+
+        if (!result) {
+            throw new ResponseError(400, "Data hasn't been report po ")
+        }
+
+        return toReportPurchaseOrderResponse(result)
+    }
+
+    static async reportPurchaseOrderSummaryStatus(query: ReportPurchaseOrderQuery): Promise<any> {
+        const validateQuery = await this.validateQueryReport(query)
+        const clause = this.whereClausePurchaseOrderBuilder(validateQuery)
+
+        const result = await prisma.purchase_orders.groupBy({
+            where: clause,
+            by: ['status'],
+            _count: {
+                _all: true
+            },
+        })
+
+        if ( result.length === 0 ) {
+            throw new ResponseError(400, "Data hasn't been report po")
+        }
+
+        const formattedSummary = result.map((item) => ({
+            status: item.status,
+            count: item._count._all
+        }))
+
+        return formattedSummary
+    }
+    
+    static async reportPurchaseOrderSummaryWarehouse(query: ReportPurchaseOrderQuery): Promise<any> {
+        const validateQuery = await this.validateQueryReport(query)
+        const clause = this.whereClausePurchaseOrderBuilder(validateQuery)
+
+        const result = await prisma.purchase_orders.groupBy({
+            where: clause,
+            by: ['warehouse_id'],
+            _count: {
+                _all: true
+            },
+        })
+
+        if ( result.length === 0 ) {
+            throw new ResponseError(400, "Data hasn't been report po")
+        }
+
+        const warehouse_ids = result.map((item) => item.warehouse_id)
+
+        const warehouseResponse = await prisma.warehouses.findMany({
+            where: {
+                id: {
+                    in: warehouse_ids
+                }
+            },
+            select: {
+                id: true,
+                name: true
+            }
+        })
+
+        const formattedSummary = result.map((item) => {
+            const warehouse = warehouseResponse.find((w) => w.id === item.warehouse_id)
+            return {
+                warehouse_name: warehouse?.name,
+                total: item._count._all
+            }
+        })
+
+        return formattedSummary
+    }
+
+    static async reportPurchaseOrderSummaryItem(query: ReportPurchaseOrderQuery): Promise<any> {
+        const validateQuery = await this.validateQueryReport(query)
+        const clause = this.whereClausePurchaseOrderBuilder(validateQuery)
+
+        const result = await prisma.purchase_order_details.groupBy({
+            where: {
+                purchaseOrder: clause
+            },
+            by: ['item_id'],
+            _sum: {
+                qty: true
+            },
+        })
+
+        if ( result.length === 0 ) {
+            throw new ResponseError(400, "Data hasn't been report po")
+        }
+
+        const item_ids = result.map((item) => item.item_id)
+
+        const itemReponse = await prisma.items.findMany({
+            where: {
+                id: {
+                    in: item_ids
+                }
+            },
+            select: {
+                id: true,
+                item_name: true
+            }
+        })
+
+        const formattedSummary = result.map((item) => {
+            const countedItem = itemReponse.find((t) => t.id === item.item_id)
+            return {
+                warehouse_name: countedItem?.item_name,
+                total: item._sum.qty
+            }
+        })
+
+        return formattedSummary
+    }
+}
