@@ -12,7 +12,7 @@ export default async function MainLayout({ children }) {
   return (
     <>
       <Navbar serverSession={session} />
-      <main className="px-16">{children}</main>
+      <main className="px-4 md:px-12 lg:px-16">{children}</main>
     </>
   );
 }

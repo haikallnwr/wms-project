@@ -5,7 +5,7 @@ import Select from "react-select";
 export default function SelectCustom({ options = [], label, name, value, onChange, placeholder, error }) {
   return (
     <div className="flex flex-col gap-2">
-      <label className="text-sm font-medium text-zinc-700">{label}</label>
+      <label className="text-sm font-medium text-zinc-700 dark:text-zinc-200">{label}</label>
       <Select
         instanceId={name}
         options={options}
@@ -23,7 +23,7 @@ export default function SelectCustom({ options = [], label, name, value, onChang
               !shadow-none
               !outline-none
               !px-1
-              ${error ? "!border-red-500" : state.isFocused ? "!border-emerald-700" : "!border-zinc-400"}
+              ${error ? "!border-red-500" : state.isFocused ? "!border-sky-700" : "!border-zinc-400 dark:!border-zinc-500"}
             `,
 
           menu: () =>
@@ -31,6 +31,9 @@ export default function SelectCustom({ options = [], label, name, value, onChang
               !rounded-lg
               !border
               !border-zinc-300
+              dark:!border-zinc-600
+              !bg-zinc-100
+              dark:!bg-zinc-800
               !overflow-hidden
             `,
 
@@ -40,12 +43,12 @@ export default function SelectCustom({ options = [], label, name, value, onChang
               !px-3
               !py-2
               !text-sm
-              ${state.isSelected ? "!bg-zinc-400/25 !text-black" : state.isFocused ? "!bg-zinc-100 !text-black" : "!bg-white !text-zinc-700"}
+              ${state.isSelected ? "!bg-zinc-200 dark:!bg-zinc-700 !text-zinc-700 dark:!text-zinc-400" : state.isFocused ? "!bg-zinc-200 dark:!bg-zinc-700 !text-zinc-700 dark:!text-zinc-200" : "!bg-white dark:!bg-zinc-800 !text-zinc-700 dark:!text-zinc-400"}
             `,
 
-          placeholder: () => "!text-zinc-400 !text-sm",
+          placeholder: () => "!text-zinc-400 dark:!text-zinc-500 !text-sm",
 
-          singleValue: () => "!text-sm",
+          singleValue: () => "!text-sm !text-zinc-700 dark:!text-zinc-400",
 
           indicatorSeparator: () => "!hidden",
 

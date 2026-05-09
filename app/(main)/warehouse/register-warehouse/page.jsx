@@ -1,8 +1,8 @@
-import RegisterFormWarehouse from "@/components/RegisterFormWarehouse";
+import RegisterFormWarehouse from "@/components/form/RegisterFormWarehouse";
 
 export default function RegisterWarehouse() {
   return (
-    <div className="flex flex-col h-screen">
+    <div className="flex flex-col">
       <RegisterFormWarehouse />
     </div>
   );
