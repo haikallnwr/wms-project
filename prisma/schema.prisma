@@ -20,6 +20,8 @@ enum PurchaseOrderStatus {
   CLOSED
   CREATED
   PROCESSED
+  PARTIAL_RECEIVED
+  COMPLETED
 }
 
 enum ReasonUsed {
@@ -155,6 +157,7 @@ model purchase_order_details {
   purchase_order_id Int             @db.Int
   item_id           Int             @db.Int
   qty               Int             @db.Int
+  outstanding_qty   Int             @default(0) @db.Int
   created_at        DateTime        @default(now()) @db.Timestamp(6)
   updated_at        DateTime        @updatedAt @db.Timestamp(6)
   item              items           @relation(fields: [item_id], references: [id])

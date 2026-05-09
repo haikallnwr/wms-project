@@ -41,7 +41,8 @@ export class OrderService {
                                 select: {
                                     item_name: true
                                 }
-                            }
+                            },
+                            outstanding_qty: true
                         }
                     }
                 }
@@ -76,7 +77,8 @@ export class OrderService {
                             select: {
                                 item_name: true
                             }
-                        }
+                        },
+                        outstanding_qty: true
                     }
                 }
             }
@@ -109,7 +111,47 @@ export class OrderService {
                             select: {
                                 item_name: true
                             }
-                        }
+                        },
+                        outstanding_qty: true
+                    }
+                }
+            }
+        })
+
+        if (!result) {
+            throw new ResponseError(404, "Purchase Code trouble get Data")
+        }
+
+        return toPurchaseOrderResponseGetAll(result)
+    }
+
+    static async purchaseOrderGetStatusProcessAndPartial(): Promise<PurchaseOrderResponse[]> {
+        const result = await prisma.purchase_orders.findMany({
+            where: {
+                status: {
+                    in: ['PARTIAL_RECEIVED', 'PROCESSED']
+                }
+            },
+            include: {
+                warehouse: {
+                    select: {
+                        name: true
+                    }
+                },
+                supplier: {
+                    select: {
+                        name: true
+                    }
+                },
+                purchaseOrderDetails: {
+                    select: {
+                        qty: true,
+                        item: {
+                            select: {
+                                item_name: true
+                            }
+                        },
+                        outstanding_qty: true
                     }
                 }
             }
@@ -148,7 +190,8 @@ export class OrderService {
                             select: {
                                 item_name: true
                             }
-                        }
+                        },
+                        outstanding_qty: true
                     }
                 }
             }
@@ -187,7 +230,8 @@ export class OrderService {
                             select: {
                                 item_name: true
                             }
-                        }
+                        },
+                        outstanding_qty: true
                     }
                 }
             }

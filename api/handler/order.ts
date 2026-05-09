@@ -85,6 +85,29 @@ export class OrderHandler {
         }
     }
 
+    static async purchaseOrderGetStatusProcessAndPartial(req: Request, res: Response, next: NextFunction) {
+        try {
+            // Handling request parameter into service layer
+            const result = await OrderService.purchaseOrderGetStatusProcessAndPartial()
+
+            // Handling log to return console
+            Logger.info(`Success get all PO Status Process and Partial`, {
+                service: 'PurchaseOrderService'
+            })
+
+            // Response Result into JSON
+            res.status(200).json({
+                metadata: {
+                    code: 200,
+                    msg: "Success get all PO Status Process and Partial"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
+
     static async purchaseOrderMarkAsClosed(req: Request, res: Response, next: NextFunction) {
         try {
             // catch id from parameter

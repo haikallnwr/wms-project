@@ -7,11 +7,9 @@ import { generateReceiveItemCode, ReceiveItemDetailRequest, ReceiveItemRequest, 
 export class ReceiveService {
     static async receiveItemRegister(request: ReceiveItemRequest, uname_create: number): Promise<ReceiveItemResponse> {
         const requestValidate = await Validation.validate(UseValidation.RECEIVE_ITEM_REGISTER, request) as ReceiveItemRequest
-
         const result = await prisma.$transaction(async (tx) => {
-
             const newCode = await generateReceiveItemCode(tx)
-            const checkPurchaseOrder = await prisma.purchase_orders.findUnique({
+            const checkPurchaseOrder = await tx.purchase_orders.findUnique({
                 where: {
                     id: requestValidate.purchase_order_id,
                 },
@@ -28,6 +26,39 @@ export class ReceiveService {
                 throw new ResponseError(404, "Sorry this PO Not Found")
             }
 
+            const stillHasOutstanding = checkPurchaseOrder.purchaseOrderDetails.some((detail) => detail.outstanding_qty > 0)
+
+            if (!stillHasOutstanding) {
+                throw new ResponseError(
+                    400,
+                    "All items already fully received"
+                )
+            }
+
+            for (const poItem of checkPurchaseOrder.purchaseOrderDetails) {
+                const receivedItem = requestValidate.items.find(
+                        (item) =>
+                            item.item_id === poItem.item_id
+                    )
+
+                if (!receivedItem) continue
+
+                if (receivedItem.receive_qty <= 0) {
+                    throw new ResponseError(400, `${poItem.item.item_name} receive qty must be greater than 0`
+                    )
+                }
+
+                if (
+                    receivedItem.receive_qty >
+                    poItem.outstanding_qty
+                ) {
+                    throw new ResponseError(
+                        400,
+                        `Receive qty for ${poItem.item.item_name} exceeds outstanding qty`
+                    )
+                }
+            }
+
             const responseReceiveItem = await tx.receive_items.create({
                 data: {
                     code: newCode,
@@ -35,26 +66,33 @@ export class ReceiveService {
                     receive_date: requestValidate.receive_date,
                     received_by: uname_create,
                     remarks: requestValidate.remarks,
-                    receiveItemDetails: {
-                        create: checkPurchaseOrder.purchaseOrderDetails.map((poItem) => {
-                            const receivedItem = requestValidate.items.find(
-                                (item) => item.item_id === poItem.item_id
-                            )
 
-                            return {
-                                item: {
-                                    connect: {
-                                        id: poItem.item_id
+                    receiveItemDetails: {
+                        create:
+                            checkPurchaseOrder.purchaseOrderDetails.map((poItem) => {
+                                    const receivedItem =  requestValidate.items.find(
+                                            (item) =>
+                                                item.item_id === poItem.item_id
+                                        )
+
+                                    const receiveQty = receivedItem?.receive_qty ?? 0
+
+                                    return {
+                                        item: {
+                                            connect: {
+                                                id: poItem.item_id
+                                            }
+                                        },
+
+                                        order_qty: poItem.qty,
+                                        receive_qty: receiveQty,
+                                        outstanding_qty: poItem.outstanding_qty - receiveQty,
+                                        remarks: receivedItem?.remarks ?? ""
                                     }
-                                },
-                                order_qty: poItem.qty,
-                                outstanding_qty: poItem.qty as number - (receivedItem?.receive_qty ?? 0),
-                                remarks: receivedItem?.remarks ?? "",
-                                receive_qty: receivedItem?.receive_qty ?? 0
-                            }
-                        })
+                                })
                     }
                 },
+
                 include: {
                     purchaseOrder: {
                         select: {
@@ -62,17 +100,20 @@ export class ReceiveService {
                             warehouse_id: true
                         }
                     },
+
                     receive: {
                         select: {
                             full_name: true
                         }
                     },
+
                     receiveItemDetails: {
                         select: {
                             order_qty: true,
                             outstanding_qty: true,
                             receive_qty: true,
                             remarks: true,
+
                             item: {
                                 select: {
                                     item_name: true,
@@ -85,6 +126,10 @@ export class ReceiveService {
             })
 
             for (const detail of responseReceiveItem.receiveItemDetails) {
+                if (detail.receive_qty <= 0) {
+                    continue
+                }
+
                 await tx.log_items.create({
                     data: {
                         item_id: detail.item.id,
@@ -109,15 +154,52 @@ export class ReceiveService {
                     }
                 })
 
+                await tx.purchase_order_details.updateMany({
+                    where: {
+                        purchase_order_id: request.purchase_order_id,
+                        item_id: detail.item.id
+                    },
+                    data: {
+                        outstanding_qty:
+                            detail.outstanding_qty
+                    }
+                })
+
                 await tx.log_activities.create({
                     data: {
                         user_id: uname_create,
                         subject_id: detail.item.id,
                         module: "ITEM",
-                        reason: `Receive Item: ${newCode} with qty: ${detail.receive_qty}`
+                        reason:
+                            `Receive Item: ${newCode} with qty: ${detail.receive_qty}`
                     }
                 })
             }
+
+            const remainingOutstanding =
+                await tx.purchase_order_details.count({
+                    where: {
+                        purchase_order_id:
+                            request.purchase_order_id,
+
+                        outstanding_qty: {
+                            gt: 0
+                        }
+                    }
+                })
+
+            await tx.purchase_orders.update({
+                where: {
+                    id: request.purchase_order_id
+                },
+
+                data: {
+                    status:
+                        remainingOutstanding > 0
+                            ? 'PARTIAL_RECEIVED'
+                            : 'COMPLETED'
+                }
+            })
 
             return responseReceiveItem
         })
