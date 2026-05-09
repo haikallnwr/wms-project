@@ -1,38 +1,78 @@
 import { useState, useEffect, useCallback } from "react";
-import { useCategoryStore } from "@/store/useItemStore";
+import { useRouter } from "next/navigation";
+import { useCategoryStore } from "@/store/useCategoryStore";
+import { toast } from "sonner";
 
-export const useItemFetch = (id = null) => {
-  const [isLoading, setIsLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState(null);
+export const useCategoryFetch = (id = null) => {
+  const { category, categoryDetail, getAllCategory, getCategoryDetail, isFetching, fetchError } = useCategoryStore();
 
-  const { category, categoryDetail, getAllCategory, getCategoryDetail } = useCategoryStore();
-
-  const fetchData = useCallback(async () => {
-    setIsLoading(true);
-    setErrorMsg(null);
-
-    try {
-      const result = id ? await getCategoryDetail(id) : await getAllCategory();
-
-      if (!result.success) {
-        setErrorMsg(result.error);
-      }
-    } catch (err) {
-      setErrorMsg(err.message || "Terjadi kesalahan");
-    } finally {
-      setIsLoading(false);
+  useEffect(() => {
+    if (id) {
+      getCategoryDetail(id);
+    } else {
+      getAllCategory();
     }
   }, [id, getAllCategory, getCategoryDetail]);
 
-  useEffect(() => {
-    fetchData();
-  }, [fetchData]);
-
   return {
-    isLoading,
-    errorMsg,
+    isLoading: isFetching,
+    errorMsg: fetchError,
     category,
     categoryDetail,
-    refetch: fetchData,
+    refetch: () => (id ? getCategoryDetail(id) : getAllCategory()),
+  };
+};
+
+export const useCategory = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const router = useRouter();
+
+  const { createCategory, updateCategory } = useCategoryStore();
+
+  const openForm = () => {
+    setIsFormOpen(!isFormOpen);
+  };
+
+  const handleCreate = async (data) => {
+    setIsLoading(true);
+
+    const result = await createCategory(data);
+
+    if (result.success) {
+      toast.success("Successful", { description: "Category successfuly created", position: "top-center" });
+      router.refresh();
+    } else {
+      toast.error("Failed", { description: result.error || "Failed to create category", position: "top-center" });
+    }
+
+    setIsLoading(false);
+
+    return result.success;
+  };
+
+  const handleUpdate = async (id, data) => {
+    setIsLoading(true);
+
+    const result = await updateCategory(id, data);
+
+    if (result.success) {
+      toast.success("Successful", { description: "Category successfuly updated", position: "top-center" });
+      router.refresh();
+    } else {
+      toast.error("Failed", { description: result.error || "Failed to update category", position: "top-center" });
+    }
+
+    setIsLoading(false);
+
+    return result.success;
+  };
+
+  return {
+    handleCreate,
+    handleUpdate,
+    openForm,
+    isFormOpen,
+    isLoading,
   };
 };

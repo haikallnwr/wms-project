@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { IconPlus } from "@tabler/icons-react";
 import { useItem } from "@/hooks/useItem";
+import { useCategory, useCategoryFetch } from "@/hooks/useCategory";
 import CreateItemForm from "@/components/form/CreateItemForm";
 
 export default function Items() {
   const { openForm, isFormOpen } = useItem();
+  const { handleCreate, handleUpdate } = useCategory();
+  const { isLoading, errorMsg, category, categoryDetail } = useCategoryFetch();
 
   const onClickCreate = () => {
     openForm();
@@ -23,6 +26,8 @@ export default function Items() {
           Create Item
         </Link>
       </div>
+
+      <div className="flex items-center gap-2">{category.length > 0 ? category.map((cat) => <p key={cat.id}>{cat.category_name}</p>) : <p className="text-zinc-400">No category available</p>}</div>
 
       {/* Form modal */}
       <div>

@@ -3,6 +3,43 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
+export const useItemFetch = (id = null) => {
+  const { items, itemDetail, getAllItem, getItemDetail, isFetching, fetchError } = useItemStore();
+
+  useEffect(() => {
+    if (id) {
+      getItemDetail(id);
+    } else {
+      getAllItem();
+    }
+  }, [id, getAllItem, getItemDetail]);
+
+  return {
+    isLoading: isFetching,
+    errorMsg: fetchError,
+    items,
+    itemDetail,
+    refetch: () => (id ? getItemDetail(id) : getAllItem()),
+  };
+};
+
+export const useItemByWarehouse = (warehouseId) => {
+  const { itemByWarehouse, getItemByWarehouse, isFetching, fetchError } = useItemStore();
+
+  useEffect(() => {
+    if (warehouseId) {
+      getItemByWarehouse(warehouseId);
+    }
+  }, [warehouseId, getItemByWarehouse]);
+
+  return {
+    isLoading: isFetching,
+    errorMsg: fetchError,
+    itemByWarehouse,
+    refetch: () => getItemByWarehouse(warehouseId),
+  };
+};
+
 export const useItem = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);

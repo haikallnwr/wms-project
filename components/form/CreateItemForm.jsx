@@ -9,9 +9,11 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UseValidation } from "@/api/middleware/validation";
 import { useItem } from "@/hooks/useItem";
+import { useCategoryFetch } from "@/hooks/useCategory";
 
 export default function CreateItemForm({ className, onClick }) {
   const { handleCreate, isLoading } = useItem();
+  const { category } = useCategoryFetch();
 
   const {
     register,
@@ -25,8 +27,8 @@ export default function CreateItemForm({ className, onClick }) {
       item_name: "",
       item_brand: "",
       sku: "",
-      category_id: "",
-      warehouse_ids: "",
+      category_id: [],
+      warehouse_ids: [],
       uom: "",
       begin_stock: 0,
     },
@@ -48,8 +50,8 @@ export default function CreateItemForm({ className, onClick }) {
       <h1 className="text-zinc-700 dark:text-zinc-200 font-medium">Create New Item</h1>
       <hr className="my-4 border-zinc-400/50" />
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
-        <Input type="text" label="Item Name" placeholder="Input item name" required error={errors.name?.message} {...register("item_name")} />
-        <Input type="text" label="Item Brand" placeholder="Input item brand" required error={errors.name?.message} {...register("item_brand")} />
+        <Input type="text" label="Item Name" placeholder="Input item name" required error={errors.item_name?.message} {...register("item_name")} />
+        <Input type="text" label="Item Brand" placeholder="Input item brand" required error={errors.item_brand?.message} {...register("item_brand")} />
         <div className="flex items-center gap-6">
           <div className="w-full">
             <Controller
@@ -61,20 +63,10 @@ export default function CreateItemForm({ className, onClick }) {
                   name="category_id"
                   placeholder="Select category"
                   required
-                  options={[
-                    {
-                      label: "Bekasi",
-                      value: "Bekasi",
-                    },
-                    {
-                      label: "Jakarta",
-                      value: "Jakarta",
-                    },
-                    {
-                      label: "Bandung",
-                      value: "Bandung",
-                    },
-                  ]}
+                  options={category.map((cat) => ({
+                    label: cat.category_name,
+                    value: cat.id,
+                  }))}
                   value={field.value}
                   onChange={field.onChange}
                   error={errors.category_id}
@@ -83,16 +75,16 @@ export default function CreateItemForm({ className, onClick }) {
             />
           </div>
           <div className="w-full">
-            <Input type="text" label="Stock Keeping Unit" placeholder="Input item SKU" required error={errors.name?.message} {...register("sku")} />
+            <Input type="text" label="Stock Keeping Unit" placeholder="Input item SKU" required error={errors.sku?.message} {...register("sku")} />
           </div>
         </div>
 
         <div className="flex items-center gap-6">
           <div className="w-full">
-            <Input type="text" label="UOM" placeholder="Input item UOM" required error={errors.name?.message} {...register("uom")} />
+            <Input type="text" label="UOM" placeholder="Input item UOM" required error={errors.uom?.message} {...register("uom")} />
           </div>
           <div className="w-full">
-            <Input type="number" label="Begin Stock" placeholder="Input item Begin Stock" min={0} required error={errors.name?.message} {...register("begin_stock")} />
+            <Input type="number" label="Begin Stock" placeholder="Input item Begin Stock" min={0} required error={errors.begin_stock?.message} {...register("begin_stock", { valueAsNumber: true })} />
           </div>
         </div>
 
@@ -113,7 +105,7 @@ export default function CreateItemForm({ className, onClick }) {
               value={field.value}
               onChange={field.onChange}
               placeholder="Assign warehouse for item"
-              error={errors.warehouse}
+              error={errors.warehouse_ids}
             />
           )}
         />

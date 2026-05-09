@@ -18,6 +18,11 @@ export const itemService = {
     return response.data;
   },
 
+  getByWarehouse: async (id) => {
+    const response = await api.get(`${url}warehouse/${id}`);
+    return response.data;
+  },
+
   deactivate: async (id) => {
     const response = await api.delete(`${url}deactive/${id}`);
     return response.data;
