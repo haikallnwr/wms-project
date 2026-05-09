@@ -9,8 +9,14 @@ import { requestLogger } from "./lib/log";
 import { purchaseOrderRouter } from "./route/order";
 import { receiveItemRouter } from "./route/receive";
 import { reportRouter } from "./route/report";
+import { initNotification } from "./lib/notification";
+import { initSocket } from "./socket";
+import http from "http"
 
 const web = express();
+const server = http.createServer(web)
+const io = initSocket(server)
+
 web.use(cors());
 web.use(express.json());
 
@@ -25,7 +31,10 @@ web.use("/api/reports", verifyJsonWebToken, reportRouter)
 
 web.use(errorMiddleware);
 
+
 const PORT: number = parseInt(process.env.APP_PORT as string, 10);
-web.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`Listening on port: ${PORT}`);
+
+  initNotification(io)
 });

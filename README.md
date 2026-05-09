@@ -35,5 +35,26 @@ If u have been seed data u can run API for development with this command
 npm run dev:api
 ```
 
+If u want connect to socket.io about feature reorder-notification, u can connect like example code below
+```js
+socket.on(
+    'reorder-notification',
+    (data) => {
+
+        console.log(data)
+    }
+)
+```
+
+Model of response reorder-point socket
+```ts
+type response = {
+    item_name: string
+    warehouse: string
+    reorder_point: number
+    need_order: boolean
+}
+```
+
 Collection API, u can read this **[file](.github/wms-collection-api.json)** for get information path url and fully model to request API on Postman
 > Note: Read properly .env.example because that important to set database and for datetime use format ISO-8601 like 2026-01-10T04:34:21Z"
