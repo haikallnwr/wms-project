@@ -2,7 +2,7 @@ import { ResponseError } from "../lib/error";
 import { prisma } from "../lib/prisma";
 import { Validation } from "../lib/validation";
 import { UseValidation } from "../middleware/validation";
-import { ReportPurchaseOrderQuery, ReportPurchaseOrderResponse, toReportPurchaseOrderResponse } from "../model/report";
+import { ReportPurchaseOrderQuery, ReportPurchaseOrderResponse, ReportReceiveItemQuery, ReportReceiveItemResponse, toReportPurchaseOrderResponse, toReportReceiveItemResponse } from "../model/report";
 
 export class ReportService {
     static async validateQueryReport(query: ReportPurchaseOrderQuery) {
@@ -97,7 +97,7 @@ export class ReportService {
             },
         })
 
-        if ( result.length === 0 ) {
+        if (result.length === 0) {
             throw new ResponseError(400, "Data hasn't been report po")
         }
 
@@ -108,7 +108,7 @@ export class ReportService {
 
         return formattedSummary
     }
-    
+
     static async reportPurchaseOrderSummaryWarehouse(query: ReportPurchaseOrderQuery): Promise<any> {
         const validateQuery = await this.validateQueryReport(query)
         const clause = this.whereClausePurchaseOrderBuilder(validateQuery)
@@ -121,7 +121,7 @@ export class ReportService {
             },
         })
 
-        if ( result.length === 0 ) {
+        if (result.length === 0) {
             throw new ResponseError(400, "Data hasn't been report po")
         }
 
@@ -164,7 +164,7 @@ export class ReportService {
             },
         })
 
-        if ( result.length === 0 ) {
+        if (result.length === 0) {
             throw new ResponseError(400, "Data hasn't been report po")
         }
 
@@ -191,5 +191,76 @@ export class ReportService {
         })
 
         return formattedSummary
+    }
+
+    static async reportReceiveItem(query: ReportReceiveItemQuery): Promise<ReportReceiveItemResponse[]> {
+        const validateQuery = await Validation.validate(UseValidation.REPORT_RI_QUERY, query) as ReportReceiveItemQuery
+        const response = await prisma.receive_item_details.findMany({
+            where: {
+                created_at: {
+                    lte: validateQuery.to_date,
+                    gte: validateQuery.from_date
+                },
+                ...(validateQuery.item_ids?.length && {
+                    item_id: {
+                        in: validateQuery.item_ids
+                    }
+                }),
+                receive_item: {
+                    purchaseOrder: {
+                        ...(validateQuery.warehouse_ids?.length && {
+                            warehouse_id: {
+                                in: validateQuery.warehouse_ids
+                            }
+                        }),
+
+                        ...(validateQuery.supplier_id?.length && {
+                            supplier_id: {
+                                in: validateQuery.supplier_id
+                            }
+                        })
+                    }
+                }
+            },
+            select: {
+                order_qty: true,
+                outstanding_qty: true,
+                receive_qty: true,
+                remarks: true,
+                item: {
+                    select: {
+                        item_name: true
+                    }
+                },
+                receive_item: {
+                    select: {
+                        receive_date: true,
+                        code: true,
+                        purchaseOrder: {
+                            select: {
+                                code: true,
+                                supplier: {
+                                    select: {
+                                        name: true
+                                    }
+                                },
+                                warehouse: {
+                                    select: {
+                                        name: true
+                                    }
+                                }
+                            }
+                        },
+                        receive: {
+                            select: {
+                                full_name: true
+                            }
+                        }
+                    }
+                }
+            }
+        })
+
+        return toReportReceiveItemResponse(response)
     }
 }

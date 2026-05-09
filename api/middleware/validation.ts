@@ -131,6 +131,19 @@ export class UseValidation {
         status: z.array(
             z.enum(Object.values(PurchaseOrderStatus) as [PurchaseOrderStatus, ...PurchaseOrderStatus[]])
         ).optional(),
-        
+    })
+
+    static readonly REPORT_RI_QUERY: ZodType = z.object({
+        from_date: z.coerce.date(),
+        to_date: z.coerce.date(),
+        warehouse_ids: z.array(
+            z.number().int().min(1)
+        ).optional(),
+        item_ids: z.array(
+            z.number().int().min(1)
+        ).optional(),
+        supplier_ids: z.array(
+            z.number().int().min(1)
+        ).optional(),
     })
 }

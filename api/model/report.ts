@@ -33,12 +33,59 @@ type reportPurchaseOrderPayload = Prisma.purchase_ordersGetPayload<{
     }
 }>
 
+type reportReceiveItemPayload = Prisma.receive_item_detailsGetPayload<{
+    select: {
+        order_qty: true,
+        outstanding_qty: true,
+        receive_qty: true,
+        remarks: true,
+        item: {
+            select: {
+                item_name: true
+            }
+        },
+        receive_item: {
+            select: {
+                receive_date: true,
+                code: true,
+                purchaseOrder: {
+                    select: {
+                        code: true,
+                        supplier: {
+                            select: {
+                                name: true
+                            }
+                        },
+                        warehouse: {
+                            select: {
+                                name: true
+                            }
+                        }
+                    }
+                },
+                receive: {
+                    select: {
+                        full_name: true
+                    }
+                }
+            }
+        }
+    }
+}>
 export type ReportPurchaseOrderQuery = {
     from_date: Date
     to_date: Date
     item_ids?: number[]
     warehouse_ids?: number[]
     status?: PurchaseOrderStatus[]
+}
+
+export type ReportReceiveItemQuery = {
+    from_date: Date
+    to_date: Date
+    item_ids?: number[]
+    warehouse_ids?: number[]
+    supplier_id?: number[]
 }
 
 export type ItemReportResponse = {
@@ -60,6 +107,20 @@ export type ReportPurchaseOrderResponse = {
     items: ItemReportResponse[]
 }
 
+export type ReportReceiveItemResponse = {
+    receive_code: string
+    purchase_code: string
+    item_name: string
+    order_qty: number
+    receive_qty: number
+    oustanding_qty: number
+    receive_by: string
+    remarks: string
+    supplier_name: string
+    warehouse_name: string
+    receive_date: Date
+}
+
 export function toReportPurchaseOrderResponse(payloads: reportPurchaseOrderPayload[]): ReportPurchaseOrderResponse[] {
     return payloads.map((payload) => ({
         id: payload.id,
@@ -76,5 +137,21 @@ export function toReportPurchaseOrderResponse(payloads: reportPurchaseOrderPaylo
             order_qty: item.qty,
             sku: item.item.sku
         }))
+    }))
+}
+
+export function toReportReceiveItemResponse(payloads: reportReceiveItemPayload[]): ReportReceiveItemResponse[] {
+    return payloads.map((payload) => ({
+        receive_date: payload.receive_item.receive_date,
+        receive_code: payload.receive_item.code,
+        purchase_code: payload.receive_item.purchaseOrder.code,
+        warehouse_name: payload.receive_item.purchaseOrder.warehouse.name,
+        supplier_name: payload.receive_item.purchaseOrder.supplier.name,
+        item_name: payload.item.item_name,
+        order_qty: payload.order_qty,
+        receive_qty: payload.receive_qty,
+        oustanding_qty: payload.outstanding_qty,
+        receive_by: payload.receive_item.receive.full_name,
+        remarks: payload.remarks
     }))
 }
