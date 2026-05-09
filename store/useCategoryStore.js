@@ -6,6 +6,9 @@ export const useCategoryStore = create((set) => ({
   category: [],
   categoryDetail: null,
 
+  isFetching: false,
+  fetchError: null,
+
   createCategory: async (body) => {
     try {
       const response = await categoryService.create(body);
@@ -27,24 +30,24 @@ export const useCategoryStore = create((set) => ({
   },
 
   getCategoryDetail: async (id) => {
+    set({ isFetching: true, fetchError: null, categoryDetail: null });
+
     try {
       const response = await categoryService.getDetail(id);
-      set({ categoryDetail: response.data });
-      return { success: true, data: response.data };
+      set({ isFetching: false, categoryDetail: response.data });
     } catch (error) {
       const message = parsedError(error.response?.err);
-      return { success: false, error: message };
+      set({ fetchError: message, isFetching: false });
     }
   },
 
   getAllCategory: async () => {
     try {
       const response = await categoryService.getAll();
-      set({ category: response.data });
-      return { success: true };
+      set({ category: response.data, isFetching: false });
     } catch (error) {
       const message = parsedError(error.response?.err);
-      return { success: false, error: message };
+      set({ isFetching: false, fetchError: message });
     }
   },
 
