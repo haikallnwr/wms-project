@@ -120,6 +120,35 @@ export type ReportReceiveItemResponse = {
     warehouse_name: string
     receive_date: Date
 }
+export type DSSRestockPriorityResponse = {
+    rank: number
+    item_id: number
+    item_name: string
+    warehouse: string
+    begin_stock: number
+    current_stock: number
+    total_usage: number
+    average_daily_usage: number
+    reorder_point: number
+    stock_gap: number
+    saw_score: number
+    priority: 'HIGH' | 'MEDIUM' | 'LOW'
+}
+
+export type DSSPayload = {
+    rank: number
+    item_id: number
+    item_name: string
+    warehouse: string
+    begin_stock: number
+    current_stock: number
+    total_usage: number
+    average_daily_usage: number
+    reorder_point: number
+    stock_gap: number
+    saw_score: number
+    priority: 'HIGH' | 'MEDIUM' | 'LOW'
+}
 
 export function toReportPurchaseOrderResponse(payloads: reportPurchaseOrderPayload[]): ReportPurchaseOrderResponse[] {
     return payloads.map((payload) => ({
@@ -154,4 +183,21 @@ export function toReportReceiveItemResponse(payloads: reportReceiveItemPayload[]
         receive_by: payload.receive_item.receive.full_name,
         remarks: payload.remarks
     }))
+}
+
+export function toDSSRestockItemResponse(item: DSSPayload): DSSRestockPriorityResponse {
+    return {
+        rank: item.rank,
+        item_id: item.item_id,
+        item_name: item.item_name,
+        warehouse: item.warehouse,
+        current_stock: item.current_stock,
+        reorder_point: Number(item.reorder_point.toFixed(2)),
+        stock_gap: Number(item.stock_gap.toFixed(2)),
+        average_daily_usage: Number(item.average_daily_usage.toFixed(2)),
+        begin_stock: item.begin_stock,
+        total_usage: item.total_usage,
+        saw_score: item.saw_score,
+        priority: item.priority
+    }
 }
