@@ -31,7 +31,7 @@ export default function LoginForm({ openModal }) {
           </span>
           <input
             type="text"
-            className={`w-full text-sm py-3 pr-3.5 pl-11 bg-white dark:bg-zinc-800 border ${errorMsg === "Uname not found" ? "border-red-600" : "border-zinc-300 dark:border-zinc-600"} rounded-lg text-md text-zinc-700 dark:text-zinc-200 outline-none placeholder:text-zinc-500 dark:placeholder:text-zinc-500 transition-all duration-200 ease-in-out placeholder:opacity-60 focus:border-[#3498DB] focus:shadow-[0_0_0_3px_rgba(52,152,219,0.08)]`}
+            className={`w-full text-sm py-3 pr-3.5 pl-11  border ${errorMsg === "Uname not found" ? "border-red-600" : "border-zinc-400 dark:border-zinc-500"} rounded-lg text-md text-zinc-700 dark:text-zinc-400 outline-none placeholder:text-zinc-500 transition-all duration-200 ease-in-out placeholder:opacity-60 focus:border-[#3498DB] focus:shadow-[0_0_0_3px_rgba(52,152,219,0.08)]`}
             placeholder="Enter your username"
             pattern="[a-zA-Z0-9]+"
             required
@@ -54,7 +54,7 @@ export default function LoginForm({ openModal }) {
           </span>
           <input
             type={showPassword ? "text" : "password"}
-            className={`w-full text-sm py-3 pr-3.5 pl-11 bg-white dark:bg-zinc-800 border ${errorMsg === "Password Not Matched" || errorMsg === "Too small: expected string to have >=8 characters" ? "border-red-600" : "border-zinc-300 dark:border-zinc-600"} rounded-lg text-md text-zinc-700 dark:text-zinc-200 outline-none placeholder:text-zinc-500 dark:placeholder:text-zinc-500 transition-all duration-200 ease-in-out placeholder:opacity-60 focus:border-[#3498DB] focus:shadow-[0_0_0_3px_rgba(52,152,219,0.08)]`}
+            className={`w-full text-sm py-3 pr-3.5 pl-11 border ${errorMsg === "Password Not Matched" || errorMsg === "Too small: expected string to have >=8 characters" ? "border-red-600" : "border-zinc-400 dark:border-zinc-500"} rounded-lg text-md text-zinc-700 dark:text-zinc-400 outline-none placeholder:text-zinc-500  transition-all duration-200 ease-in-out placeholder:opacity-60 focus:border-[#3498DB] focus:shadow-[0_0_0_3px_rgba(52,152,219,0.08)]`}
             placeholder="Enter your password"
             required
             value={password}
@@ -80,7 +80,7 @@ export default function LoginForm({ openModal }) {
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full py-3 bg-[#3498DB] border-none rounded-lg  text-md font-medium tracking-[0.06em] text-white cursor-pointer mt-4 transition-all duration-200 ease-in-out shadow-[0_2px_8px_rgba(52,152,219,0.3)] hover:bg-[#2471A3] hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(52,152,219,0.4)] active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed  flex items-center justify-center"
+        className="w-full py-3 bg-sky-700 border-none rounded-lg  text-sm font-medium tracking-[0.06em] text-white cursor-pointer mt-4 transition-all duration-200 ease-in-out shadow-[0_2px_8px_rgba(52,152,219,0.3)] hover:bg-[#2471A3] hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(52,152,219,0.4)] active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed  flex items-center justify-center"
       >
         {isLoading ? <IconLoader className="animate-spin [animation-duration:2s]" /> : "Login"}
       </button>

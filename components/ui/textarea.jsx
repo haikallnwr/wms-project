@@ -1,14 +1,14 @@
 export default function TextArea({ label, error, rows = 3, ...props }) {
   return (
     <div className="flex flex-col gap-2">
-      <label className="text-sm font-medium text-zinc-700">{label}</label>
+      <label className="text-sm font-medium text-zinc-700 dark:text-zinc-200">{label}</label>
 
       <textarea
         rows={rows}
         className={`
-          text-sm text-zinc-700 w-full rounded-lg border px-3 py-2 outline-none
-          focus:border-emerald-700
-          ${error ? "border-red-500" : "border-zinc-400"}
+          text-sm text-zinc-700 dark:text-zinc-400 w-full rounded-lg border px-3 py-2 outline-none
+          focus:border-sky-700 placeholder:text-zinc-400 dark:placeholder:text-zinc-500
+          ${error ? "border-red-500" : "border-zinc-400 dark:border-zinc-500"}
         `}
         {...props}
       />

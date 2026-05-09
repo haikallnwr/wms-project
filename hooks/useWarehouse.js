@@ -5,9 +5,14 @@ import { toast } from "sonner";
 
 export const useWarehouse = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [isFormOpen, setIsFormOpen] = useState(false);
   const router = useRouter();
 
   const { createWarehouse, updateWarehouse } = useWarehouseStore();
+
+  const openForm = () => {
+    setIsFormOpen(!isFormOpen);
+  };
 
   const handleCreate = async (data) => {
     setIsLoading(true);
@@ -22,6 +27,8 @@ export const useWarehouse = () => {
     }
 
     setIsLoading(false);
+
+    return result.success;
   };
 
   const handleUpdate = async (id, data) => {
@@ -32,18 +39,20 @@ export const useWarehouse = () => {
     if (result.success) {
       toast.success("Successful", { description: "Warehouse successfuly updated", position: "top-center" });
       router.refresh();
-      return true;
     } else {
       toast.error("Failed", { description: result.error || "Failed to update warehouse", position: "top-center" });
-      return false;
     }
 
     setIsLoading(false);
+
+    return result.success;
   };
 
   return {
     handleCreate,
     handleUpdate,
+    openForm,
+    isFormOpen,
     isLoading,
   };
 };

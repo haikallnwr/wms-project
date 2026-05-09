@@ -1,20 +1,38 @@
+"use client";
+
 import Link from "next/link";
 import { IconPlus } from "@tabler/icons-react";
-
+import { useWarehouse } from "@/hooks/useWarehouse";
+import RegisterFormWarehouse from "@/components/form/RegisterFormWarehousePopup";
 export default function WarehouseManagement() {
+  const { openForm, isFormOpen } = useWarehouse();
+
+  const onClickCreate = () => {
+    openForm();
+  };
+
   return (
-    <div className="h-screen pt-8">
-      <div className="flex justify-between items-center">
-        <h1 className="font-semibold text-lg text-zinc-700 dark:text-zinc-100">Warehouse Management</h1>
-        <Link href="/warehouse/register-warehouse" className="flex items-center gap-2 bg-emerald-700 text-zinc-50 px-4 py-3 text-sm rounded-lg">
+    <>
+      <div className="flex flex-col md:flex-row justify-between md:items-center gap-2 py-8">
+        <h1 className="font-medium text-lg text-zinc-700 dark:text-zinc-200">Warehouse Management</h1>
+        <Link href="" onClick={onClickCreate} className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm rounded-lg">
           <span>
-            <IconPlus size={20} />
+            <IconPlus size={16} />
           </span>
           Register Warehouse
         </Link>
       </div>
 
-      <h1 className="text-center mt-24">table warehous - soon</h1>
-    </div>
+      <h1 className="text-center mt-24">table/card warehouse - soon</h1>
+
+      {/* Form modal */}
+      <div>
+        {isFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-transparent z-40" />}
+
+        <div className={`absolute top-13.5 md:top-35 xl:top-30 right-0 lg:w-1/2 z-50 transition-all duration-300 ease-in-out origin-top ${isFormOpen ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-100  pointer-events-none"}`}>
+          <RegisterFormWarehouse className="h-screen overflow-y-auto" onClick={onClickCreate} />
+        </div>
+      </div>
+    </>
   );
 }
