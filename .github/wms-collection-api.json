@@ -155,7 +155,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"sku\": \"Ex-20236220\",\n  \"item_name\": \"Example Item C\",\n  \"item_brand\": \"Branding C\",\n  \"category_id\": 1,\n  \"warehouse_ids\": [2],\n  \"uom\": \"syringe\",\n  \"begin_stock\": 32\n}",
+              "raw": "{\n  \"sku\": \"Ex-22236120\",\n  \"item_name\": \"Example Item E\",\n  \"item_brand\": \"Branding E\",\n  \"category_id\": 2,\n  \"warehouse_ids\": [3],\n  \"uom\": \"pcs\",\n  \"begin_stock\": 23\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -204,73 +204,6 @@
               }
             }
           }
-        },
-        {
-          "name": "Inventory Adjustment",
-          "item": [
-            {
-              "name": "Used Item Get All",
-              "event": [],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/items/used/all",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "items",
-                    "used",
-                    "all"
-                  ],
-                  "query": [],
-                  "variable": []
-                }
-              }
-            },
-            {
-              "name": "Used Item",
-              "event": [],
-              "request": {
-                "method": "POST",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/items/used",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "items",
-                    "used"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"item_id\": 1,\n  \"remarks\": \"Barang salah qty penggunaan\",\n  \"qty\": 10,\n  \"warehouse_id\": 2,\n  \"reason\": \"PENAMBAHAN\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              }
-            }
-          ]
         },
         {
           "name": "Category",
@@ -447,6 +380,73 @@
               }
             }
           ]
+        },
+        {
+          "name": "Inventory Adjustment",
+          "item": [
+            {
+              "name": "Used Item Get All",
+              "event": [],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/items/used/all",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "items",
+                    "used",
+                    "all"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "Used Item",
+              "event": [],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/items/used",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "items",
+                    "used"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"item_id\": 1,\n  \"remarks\": \"Barang salah qty penggunaan\",\n  \"qty\": 10,\n  \"warehouse_id\": 2,\n  \"reason\": \"PENAMBAHAN\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -479,7 +479,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"warehouse_id\": 2,\n  \"supplier_id\": 1,\n  \"remarks\": \"Example create new PO Warehouse B\",\n  \"order_details\": [\n    {\n      \"item_id\": 1,\n      \"qty\": 10\n    },\n    {\n      \"item_id\": 3,\n      \"qty\": 3\n    }\n  ]\n}",
+              "raw": "{\n  \"warehouse_id\": 1,\n  \"supplier_id\": 1,\n  \"remarks\": \"Example create new PO Warehouse E\",\n  \"order_details\": [\n    {\n      \"item_id\": 5,\n      \"qty\": 13\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -870,12 +870,38 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"purchase_order_id\": 3,\n  \"receive_date\": \"2026-05-07\",\n  \"remarks\": \"Example Receive Item\",\n  \"items\": [\n    {\n      \"item_id\": 1,\n      \"receive_qty\": 10,\n      \"remarks\": \"Receive 10 qty\"\n    },\n    {\n      \"item_id\": 3,\n      \"receive_qty\": 3,\n      \"remarks\": \"Receive 3 qty\"\n    }\n  ]\n}",
+              "raw": "{\n  \"purchase_order_id\": 4,\n  \"receive_date\": \"2026-05-07\",\n  \"remarks\": \"Example Receive Item\",\n  \"items\": [\n    {\n      \"item_id\": 6,\n      \"receive_qty\": 5,\n      \"remarks\": \"Receive 5 qty\"\n    },\n    {\n      \"item_id\": 3,\n      \"receive_qty\": 1,\n      \"remarks\": \"Receive 1 qty\"\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
+            }
+          }
+        },
+        {
+          "name": "Get All Receive Item",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/receive_items/get",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "receive_items",
+                "get"
+              ],
+              "query": [],
+              "variable": []
             }
           }
         },
@@ -908,32 +934,6 @@
                   "value": "5"
                 }
               ]
-            }
-          }
-        },
-        {
-          "name": "Get All Receive Item",
-          "event": [],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/receive_items/get",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "receive_items",
-                "get"
-              ],
-              "query": [],
-              "variable": []
             }
           }
         }
@@ -1010,7 +1010,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"uname\": \"logosuser_\",\n  \"password\": \"123456789\"\n}",
+              "raw": "{\n  \"uname\": \"pablogavi\",\n  \"password\": \"123456789\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1095,6 +1095,204 @@
               }
             }
           }
+        }
+      ]
+    },
+    {
+      "name": "Report",
+      "item": [
+        {
+          "name": "Purchase Order",
+          "item": [
+            {
+              "name": "Detail Report Purchase Order",
+              "event": [],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/reports/purchase_order/detail",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reports",
+                    "purchase_order",
+                    "detail"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"from_date\": \"2026-05-01\",\n  \"to_date\": \"2026-05-31\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Summary by Status",
+              "event": [],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/reports/purchase_order/summary/status",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reports",
+                    "purchase_order",
+                    "summary",
+                    "status"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"from_date\": \"2026-05-01\",\n  \"to_date\": \"2026-05-31\"\n//   \"status\": [\"CREATED\", \"CLOSED\"]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Summary by Warehouse",
+              "event": [],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/reports/purchase_order/summary/warehouse",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reports",
+                    "purchase_order",
+                    "summary",
+                    "warehouse"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"from_date\": \"2026-05-01\",\n  \"to_date\": \"2026-05-31\"\n//   \"warehouse_ids\": [3, 2, 1]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Summary by Item",
+              "event": [],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/reports/purchase_order/summary/item",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reports",
+                    "purchase_order",
+                    "summary",
+                    "item"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"from_date\": \"2026-05-01\",\n  \"to_date\": \"2026-05-31\"\n//   \"item_ids\": [1, 2, 3]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Receive Item",
+          "item": [
+            {
+              "name": "Receive Item Report",
+              "event": [],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/reports/receive_item/detail",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reports",
+                    "receive_item",
+                    "detail"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"from_date\": \"2026-05-01\",\n  \"to_date\": \"2026-05-31\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
         }
       ]
     }
