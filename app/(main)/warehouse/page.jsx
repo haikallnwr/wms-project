@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { IconPlus } from "@tabler/icons-react";
 import { useWarehouse } from "@/hooks/useWarehouse";
-import RegisterFormWarehouse from "@/components/form/RegisterFormWarehousePopup";
+import RegisterWarehouseForm from "@/components/form/RegisterWarehouseForm";
 export default function WarehouseManagement() {
   const { openForm, isFormOpen } = useWarehouse();
 
@@ -30,7 +30,7 @@ export default function WarehouseManagement() {
         {isFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-transparent z-40" />}
 
         <div className={`absolute top-13.5 md:top-35 xl:top-30 right-0 lg:w-1/2 z-50 transition-all duration-300 ease-in-out origin-top ${isFormOpen ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-100  pointer-events-none"}`}>
-          <RegisterFormWarehouse className="h-screen overflow-y-auto" onClick={onClickCreate} />
+          <RegisterWarehouseForm className="h-screen overflow-y-auto" onClick={onClickCreate} />
         </div>
       </div>
     </>

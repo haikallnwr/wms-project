@@ -10,10 +10,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { UseValidation } from "@/api/middleware/validation";
 import { useItem } from "@/hooks/useItem";
 import { useCategoryFetch } from "@/hooks/useCategory";
+import { useWarehouseFetch } from "@/hooks/useWarehouse";
 
 export default function CreateItemForm({ className, onClick }) {
   const { handleCreate, isLoading } = useItem();
   const { category } = useCategoryFetch();
+  const { warehouses } = useWarehouseFetch();
 
   const {
     register,
@@ -52,7 +54,7 @@ export default function CreateItemForm({ className, onClick }) {
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
         <Input type="text" label="Item Name" placeholder="Input item name" required error={errors.item_name?.message} {...register("item_name")} />
         <Input type="text" label="Item Brand" placeholder="Input item brand" required error={errors.item_brand?.message} {...register("item_brand")} />
-        <div className="flex items-center gap-6">
+        <div className="flex items-start gap-6">
           <div className="w-full">
             <Controller
               control={control}
@@ -79,7 +81,7 @@ export default function CreateItemForm({ className, onClick }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className="flex items-start gap-6">
           <div className="w-full">
             <Input type="text" label="UOM" placeholder="Input item UOM" required error={errors.uom?.message} {...register("uom")} />
           </div>
@@ -93,13 +95,10 @@ export default function CreateItemForm({ className, onClick }) {
           name="warehouse_ids"
           render={({ field }) => (
             <MultiSelect
-              options={[
-                { value: 1, label: "Warehouse 1" },
-                { value: 2, label: "Warehouse 2" },
-                { value: 3, label: "Warehouse 3" },
-                { value: 4, label: "Warehouse 4" },
-                { value: 5, label: "Warehouse 5" },
-              ]}
+              options={warehouses.map((wh) => ({
+                label: wh.name,
+                value: wh.id,
+              }))}
               label="Warehouse"
               name="warehouse_ids"
               value={field.value}

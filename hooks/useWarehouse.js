@@ -1,7 +1,27 @@
 import { useWarehouseStore } from "@/store/useWarehouseStore";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
+
+export const useWarehouseFetch = (id = null) => {
+  const { warehouses, warehouseDetail, getAllWarehouse, getWarehouseDetail, isFetching, fetchError } = useWarehouseStore();
+
+  useEffect(() => {
+    if (id) {
+      getWarehouseDetail(id);
+    } else {
+      getAllWarehouse();
+    }
+  }, [id, getAllWarehouse, getWarehouseDetail]);
+
+  return {
+    isLoading: isFetching,
+    errorMsg: fetchError,
+    warehouses,
+    warehouseDetail,
+    refetch: () => (id ? getWarehouseDetail(id) : getAllWarehouse()),
+  };
+};
 
 export const useWarehouse = () => {
   const [isLoading, setIsLoading] = useState(false);

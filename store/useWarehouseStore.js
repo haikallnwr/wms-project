@@ -6,6 +6,9 @@ export const useWarehouseStore = create((set) => ({
   warehouses: [],
   warehouseDetail: null,
 
+  isFetching: false,
+  fetchError: null,
+
   createWarehouse: async (body) => {
     try {
       const response = await warehouseService.create(body);
@@ -26,14 +29,25 @@ export const useWarehouseStore = create((set) => ({
     }
   },
 
-  getDetailWarehouse: async (id) => {
+  getWarehouseDetail: async (id) => {
+    set({ isFetching: true, fetchError: null, categoryDetail: null });
+
     try {
       const response = await warehouseService.getDetail(id);
-      set({ warehouseDetail: response.data });
-      return { success: true, data: response.data };
+      set({ isFetching: false, warehouseDetail: response.data });
     } catch (error) {
       const message = parsedError(error.response?.err);
-      return { success: false, error: message };
+      set({ fetchError: message, isFetching: false });
+    }
+  },
+
+  getAllWarehouse: async () => {
+    try {
+      const response = await warehouseService.getAll();
+      set({ warehouses: response.data, isFetching: false });
+    } catch (error) {
+      const message = parsedError(error.response?.err);
+      set({ isFetching: false, fetchError: message });
     }
   },
 }));

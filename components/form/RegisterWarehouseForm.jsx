@@ -10,7 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { UseValidation } from "@/api/middleware/validation";
 import { useWarehouse } from "@/hooks/useWarehouse";
 
-export default function RegisterFormWarehouse({ className, onClick }) {
+export default function RegisterWarehouseForm({ className, onClick }) {
   const { handleCreate, isLoading } = useWarehouse();
 
   const {
