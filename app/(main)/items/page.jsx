@@ -9,7 +9,7 @@ import CreateItemForm from "@/components/form/CreateItemForm";
 export default function Items() {
   const { openForm, isFormOpen } = useItem();
   const { handleCreate, handleUpdate } = useCategory();
-  const { isLoading, errorMsg, category, categoryDetail } = useCategoryFetch();
+  const { isLoading, errorMsg, category } = useCategoryFetch();
 
   const onClickCreate = () => {
     openForm();

@@ -1,6 +1,6 @@
 "use client";
 
-import { IconCircleCheck, IconInfoCircle, IconLoader2, IconOctagon, IconAlertTriangle } from "@tabler/icons-react";
+import { IconCircleCheck, IconInfoCircle, IconLoader2, IconAlertTriangle, IconAlertCircle } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 
@@ -14,8 +14,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
       icons={{
         success: <IconCircleCheck className="size-5 text-green-600" />,
         info: <IconInfoCircle className="size-5" />,
-        warning: <IconAlertTriangle className="size-5" />,
-        error: <IconOctagon className="size-5" />,
+        warning: <IconAlertTriangle className="size-5 text-red-600" />,
+        error: <IconAlertCircle className="size-5 text-red-600" />,
         loading: <IconLoader2 className="size-5 animate-spin" />,
       }}
       toastOptions={{
