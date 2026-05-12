@@ -17,6 +17,7 @@
     "@prisma/adapter-mariadb": "^7.7.0",
     "@prisma/client": "^7.3.0",
     "@tabler/icons-react": "^3.41.1",
+    "@tanstack/react-table": "^8.21.3",
     "axios": "^1.15.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
@@ -35,6 +36,8 @@
     "react-select": "^5.10.2",
     "socket.io": "^4.8.3",
     "sonner": "^2.0.7",
+    "swr": "^2.4.1",
+    "use-debounce": "^10.1.1",
     "winston": "^3.19.0",
     "zustand": "^5.0.12"
   },

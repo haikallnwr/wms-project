@@ -87,10 +87,21 @@ export class ReportService {
 
     static async reportPurchaseOrderSummaryStatus(query: ReportPurchaseOrderQuery): Promise<any> {
         const validateQuery = await this.validateQueryReport(query)
-        const clause = this.whereClausePurchaseOrderBuilder(validateQuery)
-
         const result = await prisma.purchase_orders.groupBy({
-            where: clause,
+             where: {
+                ...(validateQuery.status?.length && {
+                    status: {
+                        in: validateQuery.status
+                    }
+                }),
+
+                purchaseOrder: {
+                    created_at: {
+                        gte: validateQuery.from_date,
+                        lte: validateQuery.to_date
+                    }
+                }
+            },
             by: ['status'],
             _count: {
                 _all: true
@@ -111,10 +122,22 @@ export class ReportService {
 
     static async reportPurchaseOrderSummaryWarehouse(query: ReportPurchaseOrderQuery): Promise<any> {
         const validateQuery = await this.validateQueryReport(query)
-        const clause = this.whereClausePurchaseOrderBuilder(validateQuery)
 
         const result = await prisma.purchase_orders.groupBy({
-            where: clause,
+            where: {
+                ...(validateQuery.warehouse_ids?.length && {
+                    warehouse_id: {
+                        in: validateQuery.warehouse_ids
+                    }
+                }),
+
+                purchaseOrder: {
+                    created_at: {
+                        gte: validateQuery.from_date,
+                        lte: validateQuery.to_date
+                    }
+                }
+            },
             by: ['warehouse_id'],
             _count: {
                 _all: true
@@ -152,13 +175,23 @@ export class ReportService {
 
     static async reportPurchaseOrderSummaryItem(query: ReportPurchaseOrderQuery): Promise<any> {
         const validateQuery = await this.validateQueryReport(query)
-        const clause = this.whereClausePurchaseOrderBuilder(validateQuery)
 
         const result = await prisma.purchase_order_details.groupBy({
-            where: {
-                purchaseOrder: clause
-            },
             by: ['item_id'],
+            where: {
+                ...(validateQuery.item_ids?.length && {
+                    item_id: {
+                        in: validateQuery.item_ids
+                    }
+                }),
+
+                purchaseOrder: {
+                    created_at: {
+                        gte: validateQuery.from_date,
+                        lte: validateQuery.to_date
+                    }
+                }
+            },
             _sum: {
                 qty: true
             },
@@ -185,7 +218,7 @@ export class ReportService {
         const formattedSummary = result.map((item) => {
             const countedItem = itemReponse.find((t) => t.id === item.item_id)
             return {
-                warehouse_name: countedItem?.item_name,
+                item_name: countedItem?.item_name,
                 total: item._sum.qty
             }
         })

@@ -11,6 +11,7 @@ import { capitalize, firstTwoName } from "@/lib/helper";
 export default function Navbar({ serverSession }) {
   const [isDropDown, setIsDropDown] = useState(false);
   const [profileDropDown, setProfileDropDown] = useState(false);
+  const [reportDropDown, setReportDropDown] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const { data: clientSession } = useSession();
@@ -166,11 +167,37 @@ export default function Navbar({ serverSession }) {
               <span>Receive Items</span>
             </Link>
           </li>
-          <li className={` md:py-2 md:border-b-2 ${pathname === "/report" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
-            <Link href="/report" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/report" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
-              <IconReportAnalytics size={20} stroke={1.5} />
-              <span>Report</span>
-            </Link>
+          <li className={`md:relative md:py-2 md:border-b-2 ${pathname === "/report/purchase-order/warehouse" || pathname === "/report/purchase-order/item" || pathname === "/report/purchase-order/status" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
+            <button onClick={() => setReportDropDown(!reportDropDown)} className={`flex gap-2 items-center py-3 px-4 ${pathname === "/report/purchase-order/warehouse" || pathname === "/report/purchase-order/item" || pathname === "/report/purchase-order/status" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200 cursor-pointer`}>
+              <IconSettingsSpark size={20} stroke={1.5} />
+              <span className="flex items-center gap-1">
+                <span>Reports</span>
+                <IconChevronDown size={12} />
+              </span>
+            </button>
+
+            <ul className={`md:block md:absolute w-full rounded-md md:mt-3 md:border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm  transition-all duration-300  ease-in-out origin-top ${reportDropDown ? "opacity-100 scale-100 translate-y-0 visible max-h-100" : "opacity-0 scale-95 -translate-y-2 invisible max-h-0"}`}>
+              <li className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                <Link onClick={() => setReportDropDown(false)} href="/report/purchase-order/warehouse" className="block w-full">
+                  Purchase Order by Warehouse
+                </Link>
+              </li>
+              <li className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                <Link onClick={() => setReportDropDown(false)} href="/report/purchase-order/item" className="block w-full">
+                  Purchase Order by Item
+                </Link>
+              </li>
+              <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                <Link onClick={() => setReportDropDown(false)} href="/report/purchase-order/status" className="block w-full">
+                  Purchase Order by Status
+                </Link>
+              </li>
+              <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                <Link href="" className="block w-full">
+                  Receive Items
+                </Link>
+              </li>
+            </ul>
           </li>
         </ul>
       </div>
