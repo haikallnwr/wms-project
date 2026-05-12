@@ -13,9 +13,8 @@ export default function ReportPurchaseOrderByWarehouse() {
         const shouldFetch = Boolean( filters?.from_date && filters?.to_date )
         const { data, isLoading, error } = useSWR( shouldFetch? ["purchase-order-by-warehouse", filters]: null,
             async () => {
-                const [ detail, summary] = await Promise.all([reportService.getPurchaseOrderDetail(filters), reportService.getPurchaseOrderSummaryByWarehouse(filters)])
-                return { detail, summary}
-    
+                const [ detail, summary ] = await Promise.all([reportService.getPurchaseOrderDetail(filters), reportService.getPurchaseOrderSummaryByWarehouse(filters)])
+                return { detail, summary }
             }, {
                 revalidateOnFocus: false,
                 keepPreviousData: true

@@ -141,7 +141,7 @@ export default function ReportFilterPOByWarehouseSidebar({
                         <label className="block text-sm font-medium mb-2">
                             Warehouses
                         </label>
-                        <button type="button" onClick={() => setItemOpen(!itemOpen)} className="w-full border rounded-lg px-3 py-2.5 bg-white text-left min-h-[44px]">
+                        <button type="button" onClick={() => setWarehouseOpen(!warehouseOpen)} className="w-full border rounded-lg px-3 py-2.5 bg-white text-left min-h-[44px]">
                             <div className="flex flex-wrap gap-2">
                                 {selectedWarehouseNames.length > 0 ? (
                                     selectedWarehouseNames.map((name) => (
@@ -159,7 +159,7 @@ export default function ReportFilterPOByWarehouseSidebar({
                         </button>
                         {warehouseOpen && (
                             <div className="mt-2 border rounded-xl bg-white shadow-lg p-3 space-y-3">
-                                <input type="text" placeholder="Search item..." value={itemSearch} onChange={(e) => setItemSearch(e.target.value)} className="w-full border rounded-lg px-3 py-2" />
+                                <input type="text" placeholder="Search item..." value={warehouseSearch} onChange={(e) => setWarehouseSearch(e.target.value)} className="w-full border rounded-lg px-3 py-2" />
                                 <div className="max-h-60 overflow-y-auto space-y-1">
                                     {filteredWarehouses.map((item) => {
                                         const selected =
@@ -171,7 +171,7 @@ export default function ReportFilterPOByWarehouseSidebar({
                                                 type="button"
                                                 key={item.id}
                                                 onClick={() =>
-                                                    toggleItem(item.id)
+                                                    toggleWarehouse(item.id)
                                                 }
                                                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg border transition text-sm ${selected ? "bg-blue-50 border-blue-300 text-blue-700" : "bg-white hover:bg-gray-50 border-gray-200"}`}
                                             >

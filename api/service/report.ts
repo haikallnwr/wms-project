@@ -95,12 +95,10 @@ export class ReportService {
                     }
                 }),
 
-                purchaseOrder: {
-                    created_at: {
-                        gte: validateQuery.from_date,
-                        lte: validateQuery.to_date
-                    }
-                }
+                created_at: {
+                    gte: validateQuery.from_date,
+                    lte: validateQuery.to_date
+                },
             },
             by: ['status'],
             _count: {
@@ -131,12 +129,10 @@ export class ReportService {
                     }
                 }),
 
-                purchaseOrder: {
-                    created_at: {
-                        gte: validateQuery.from_date,
-                        lte: validateQuery.to_date
-                    }
-                }
+                created_at: {
+                    gte: validateQuery.from_date,
+                    lte: validateQuery.to_date
+                },
             },
             by: ['warehouse_id'],
             _count: {
