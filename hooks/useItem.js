@@ -1,6 +1,6 @@
 import { useItemStore } from "@/store/useItemStore";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
 
 export const useItemFetch = (id = null) => {

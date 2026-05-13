@@ -11,11 +11,13 @@ import { UseValidation } from "@/api/middleware/validation";
 import { useItem } from "@/hooks/useItem";
 import { useCategoryFetch } from "@/hooks/useCategory";
 import { useWarehouseFetch } from "@/hooks/useWarehouse";
+import { useRouter } from "next/navigation";
 
 export default function CreateItemForm({ className, onClick }) {
-  const { handleCreate, isLoading } = useItem();
+  const { handleCreate, isLoading, refetch } = useItem();
   const { category } = useCategoryFetch();
   const { warehouses } = useWarehouseFetch();
+  const router = useRouter();
 
   const {
     register,
@@ -42,6 +44,7 @@ export default function CreateItemForm({ className, onClick }) {
 
     if (isSuccess) {
       reset();
+      router.refresh();
     }
   };
   return (
@@ -77,7 +80,7 @@ export default function CreateItemForm({ className, onClick }) {
             />
           </div>
           <div className="w-full">
-            <Input type="text" label="Stock Keeping Unit" placeholder="Input item SKU" required error={errors.sku?.message} {...register("sku")} />
+            <Input type="text" label="Product Code" placeholder="Input product code" required error={errors.sku?.message} {...register("sku")} />
           </div>
         </div>
 
