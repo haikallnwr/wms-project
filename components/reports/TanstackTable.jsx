@@ -64,7 +64,7 @@ export default function TanstackTable({ data, columns, loading }) {
                                     className={`transition-colors ${idx < rows.length - 1 ? "" : ""}`}
                                 >
                                     {row.getVisibleCells().map((cell) => (
-                                        <td key={cell.id} className="px-4 py-3 text-gray-700 align-top leading-relaxed">
+                                        <td key={cell.id} className="px-4 py-3 text-sm text-gray-700 align-top leading-relaxed">
                                             {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                         </td>
                                     ))}

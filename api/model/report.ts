@@ -85,7 +85,7 @@ export type ReportReceiveItemQuery = {
     to_date: Date
     item_ids?: number[]
     warehouse_ids?: number[]
-    supplier_id?: number[]
+    supplier_ids?: number[]
 }
 
 export type ItemReportResponse = {

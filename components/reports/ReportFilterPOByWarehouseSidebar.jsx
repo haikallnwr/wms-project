@@ -67,10 +67,10 @@ export default function ReportFilterPOByWarehouseSidebar({ onProcess }) {
             </button>
 
             {open && (
-                <div onClick={() => setOpen(false)} className="fixed inset-0 bg-black/30 z-40" />
+                <div onClick={() => setOpen(false)} className="fixed inset-0 bg-black/30 z-[99]" />
             )}
 
-            <div className={`fixed top-0 right-0 h-screen w-[380px] pt-42 bg-white z-50 shadow-2xl transition-transform duration-300 flex flex-col ${open ? "translate-x-0" : "translate-x-full"}`}>
+            <div className={`fixed top-0 right-0 h-full w-full sm:sm:w-[380px] bg-white z-[100] bg-white shadow-2xl transition-transform duration-300 flex flex-col ${open ? "translate-x-0" : "translate-x-full"}`}>
                 <div className="px-6 py-5 border-b flex items-center justify-between">
                     <div>
                         <h2 className="text-lg font-semibold">
@@ -80,7 +80,7 @@ export default function ReportFilterPOByWarehouseSidebar({ onProcess }) {
                             Filter purchase order report
                         </p>
                     </div>
-                    <button onClick={() => setOpen(false)} className="text-gray-500 hover:text-black">
+                    <button onClick={() => setOpen(false)} className="w-8 h-8 text-gray-500 hover:text-black">
                         ✕
                     </button>
                 </div>
@@ -146,7 +146,7 @@ export default function ReportFilterPOByWarehouseSidebar({ onProcess }) {
                     />
                 </form>
 
-                <div className="border-t p-6 flex gap-3">
+                <div className="border-t p-6 flex gap-3 shrink-0">
                     <button type="button" onClick={handleReset} className="flex-1 border rounded-lg py-3 text-sm font-medium hover:bg-gray-50">
                         Reset
                     </button>

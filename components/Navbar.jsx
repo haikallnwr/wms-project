@@ -167,8 +167,8 @@ export default function Navbar({ serverSession }) {
               <span>Receive Items</span>
             </Link>
           </li>
-          <li className={`md:relative md:py-2 md:border-b-2 ${pathname === "/report/purchase-order/warehouse" || pathname === "/report/purchase-order/item" || pathname === "/report/purchase-order/status" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
-            <button onClick={() => setReportDropDown(!reportDropDown)} className={`flex gap-2 items-center py-3 px-4 ${pathname === "/report/purchase-order/warehouse" || pathname === "/report/purchase-order/item" || pathname === "/report/purchase-order/status" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200 cursor-pointer`}>
+          <li className={`md:relative md:py-2 md:border-b-2 ${pathname === "/report/purchase-order/warehouse" || pathname === "/report/purchase-order/item" || pathname === "/report/purchase-order/status" || pathname === "/report/receive-item" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
+            <button onClick={() => setReportDropDown(!reportDropDown)} className={`flex gap-2 items-center py-3 px-4 ${pathname === "/report/purchase-order/warehouse" || pathname === "/report/purchase-order/item" || pathname === "/report/purchase-order/status" || pathname === "/report/receive-item" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200 cursor-pointer`}>
               <IconSettingsSpark size={20} stroke={1.5} />
               <span className="flex items-center gap-1">
                 <span>Reports</span>
@@ -193,7 +193,7 @@ export default function Navbar({ serverSession }) {
                 </Link>
               </li>
               <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                <Link href="" className="block w-full">
+                <Link onClick={() => setReportDropDown(false)} href="/report/receive-item" className="block w-full">
                   Receive Items
                 </Link>
               </li>
