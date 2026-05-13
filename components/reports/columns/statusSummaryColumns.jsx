@@ -4,7 +4,7 @@ export const statusSummaryColumn = [
         "header": "Status"
     },
     {
-        "accessorKey": "total",
+        "accessorKey": "count",
         "header": "Total"
     }
 ]

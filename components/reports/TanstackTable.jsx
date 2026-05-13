@@ -1,10 +1,9 @@
-"use client"
-
 import {
     flexRender,
     getCoreRowModel,
     useReactTable
 } from "@tanstack/react-table"
+import { Package, Clock, Hash, Building2, Warehouse, Activity } from "lucide-react"
 
 export default function TanstackTable({ data, columns, loading }) {
     const table = useReactTable({
@@ -16,45 +15,19 @@ export default function TanstackTable({ data, columns, loading }) {
     const rows = table.getRowModel().rows
 
     return (
-        <div style={{
-            background: "var(--color-background-primary)",
-            border: "0.5px solid var(--color-border-tertiary)",
-            borderRadius: "var(--border-radius-lg)",
-            overflow: "hidden"
-        }}>
+        <div className="rounded-xl overflow-hidden  text-[13px]">
+
             <div style={{ overflowX: "auto" }}>
-                <table style={{
-                    width: "100%",
-                    fontSize: "13px",
-                    borderCollapse: "collapse",
-                    tableLayout: "auto"
-                }}>
+                <table className="w-full">
                     <thead>
                         {table.getHeaderGroups().map((headerGroup) => (
-                            <tr key={headerGroup.id} style={{
-                                borderBottom: "0.5px solid var(--color-border-tertiary)"
-                            }}>
+                            <tr key={headerGroup.id} >
                                 {headerGroup.headers.map((header) => (
                                     <th
                                         key={header.id}
-                                        style={{
-                                            padding: "12px 16px",
-                                            textAlign: "left",
-                                            fontWeight: 500,
-                                            fontSize: "12px",
-                                            color: "var(--color-text-secondary)",
-                                            textTransform: "uppercase",
-                                            letterSpacing: "0.05em",
-                                            background: "var(--color-background-secondary)",
-                                            whiteSpace: "nowrap"
-                                        }}
+                                        className="px-4 py-2.5 text-left text-[11px] font-medium text-gray-400 uppercase tracking-wider whitespace-nowrap"
                                     >
-                                        {header.isPlaceholder
-                                            ? null
-                                            : flexRender(
-                                                header.column.columnDef.header,
-                                                header.getContext()
-                                            )}
+                                        {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                                     </th>
                                 ))}
                             </tr>
@@ -63,39 +36,24 @@ export default function TanstackTable({ data, columns, loading }) {
 
                     <tbody>
                         {loading ? (
-                            <>
-                                {[...Array(5)].map((_, i) => (
-                                    <tr key={i} style={{ borderBottom: "0.5px solid var(--color-border-tertiary)" }}>
-                                        {columns.map((_, j) => (
-                                            <td key={j} style={{ padding: "14px 16px" }}>
-                                                <div style={{
-                                                    height: "14px",
-                                                    borderRadius: "4px",
-                                                    background: "var(--color-border-tertiary)",
-                                                    width: j === 0 ? "60%" : j === columns.length - 1 ? "40%" : "80%",
-                                                    animation: "pulse 1.5s ease-in-out infinite",
-                                                    animationDelay: `${i * 0.08}s`
-                                                }} />
-                                            </td>
-                                        ))}
-                                    </tr>
-                                ))}
-                            </>
+                            [...Array(5)].map((_, i) => (
+                                <tr key={i} >
+                                    {columns.map((_, j) => (
+                                        <td key={j} className="px-4 py-3.5">
+                                            <div
+                                                className="h-3.5 rounded bg-gray-100 animate-pulse"
+                                                style={{ width: j === 0 ? "55%" : j === columns.length - 1 ? "40%" : "75%", animationDelay: `${i * 0.08}s` }}
+                                            />
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))
                         ) : rows.length === 0 ? (
                             <tr>
-                                <td
-                                    colSpan={columns.length}
-                                    style={{
-                                        padding: "48px 16px",
-                                        textAlign: "center",
-                                        color: "var(--color-text-secondary)"
-                                    }}
-                                >
-                                    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" }}>
-                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--color-text-secondary)", opacity: 0.5 }} aria-hidden="true">
-                                            <rect x="3" y="3" width="18" height="18" rx="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" />
-                                        </svg>
-                                        <span style={{ fontSize: "13px" }}>No data available</span>
+                                <td colSpan={columns.length} className="px-4 py-16 text-center text-gray-400">
+                                    <div className="flex flex-col items-center gap-2.5">
+                                        <Warehouse size={28} strokeWidth={1.2} className="opacity-40" />
+                                        <span className="text-[13px]">No data available</span>
                                     </div>
                                 </td>
                             </tr>
@@ -103,27 +61,11 @@ export default function TanstackTable({ data, columns, loading }) {
                             rows.map((row, idx) => (
                                 <tr
                                     key={row.id}
-                                    style={{
-                                        borderBottom: idx < rows.length - 1 ? "0.5px solid var(--color-border-tertiary)" : "none",
-                                        transition: "background 0.1s"
-                                    }}
-                                    onMouseEnter={e => e.currentTarget.style.background = "var(--color-background-secondary)"}
-                                    onMouseLeave={e => e.currentTarget.style.background = "transparent"}
+                                    className={`transition-colors ${idx < rows.length - 1 ? "" : ""}`}
                                 >
                                     {row.getVisibleCells().map((cell) => (
-                                        <td
-                                            key={cell.id}
-                                            style={{
-                                                padding: "13px 16px",
-                                                color: "var(--color-text-primary)",
-                                                verticalAlign: "top",
-                                                lineHeight: 1.5
-                                            }}
-                                        >
-                                            {flexRender(
-                                                cell.column.columnDef.cell,
-                                                cell.getContext()
-                                            )}
+                                        <td key={cell.id} className="px-4 py-3 text-gray-700 align-top leading-relaxed">
+                                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                         </td>
                                     ))}
                                 </tr>
@@ -132,26 +74,6 @@ export default function TanstackTable({ data, columns, loading }) {
                     </tbody>
                 </table>
             </div>
-
-            {/* Footer row count */}
-            {!loading && rows.length > 0 && (
-                <div style={{
-                    padding: "10px 16px",
-                    borderTop: "0.5px solid var(--color-border-tertiary)",
-                    fontSize: "12px",
-                    color: "var(--color-text-secondary)",
-                    background: "var(--color-background-secondary)"
-                }}>
-                    {rows.length} {rows.length === 1 ? "row" : "rows"}
-                </div>
-            )}
-
-            <style>{`
-                @keyframes pulse {
-                    0%, 100% { opacity: 1 }
-                    50% { opacity: 0.4 }
-                }
-            `}</style>
         </div>
     )
 }

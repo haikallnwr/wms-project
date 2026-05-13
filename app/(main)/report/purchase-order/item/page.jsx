@@ -14,16 +14,16 @@ import { itemSummaryColumn } from "@/components/reports/columns/itemSummaryColum
 export default function ReportPurchaseOrderByItemPage() {
 
     const [filters, setFilters] = useState(null)
-    const shouldFetch = Boolean( filters?.from_date && filters?.to_date )
-    const { data, isLoading, error } = useSWR( shouldFetch? ["purchase-order-by-item", filters]: null,
+    const shouldFetch = Boolean(filters?.from_date && filters?.to_date)
+    const { data, isLoading, error } = useSWR(shouldFetch ? ["purchase-order-by-item", filters] : null,
         async () => {
-            const [ detail, summary ] = await Promise.all([reportService.getPurchaseOrderDetail(filters), reportService.getPurchaseOrderSummaryByItem(filters)])
+            const [detail, summary] = await Promise.all([reportService.getPurchaseOrderDetail(filters), reportService.getPurchaseOrderSummaryByItem(filters)])
             return { detail, summary }
 
         }, {
-            revalidateOnFocus: false,
-            keepPreviousData: true
-        }
+        revalidateOnFocus: false,
+        keepPreviousData: true
+    }
     )
 
     return (
@@ -57,11 +57,25 @@ export default function ReportPurchaseOrderByItemPage() {
                 )}
 
                 {error && shouldFetch && (
-                    <div className="bg-red-50 border border-red-200 rounded-2xl p-5 text-red-700 mb-6">
-
-                        Failed load report
+                    <div className="bg-red-50 border border-red-200 rounded-xl p-3 mb-6">
+                        <div className="flex items-start gap-3">
+                            <span className="text-red-500 mt-1 shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </span>
+                            <div>
+                                <p className="text-sm font-semibold text-red-700">
+                                    {error?.response?.data?.metadata?.msg ?? "Invalid request"}
+                                </p>
+                                {error?.response?.data?.err && (
+                                    <p className="text-xs text-red-500 mt-0.5">
+                                        {error.response.data.err}
+                                    </p>
+                                )}
+                            </div>
+                        </div>
                     </div>
-
                 )}
                 {shouldFetch && (
                     <div className="space-y-8">
