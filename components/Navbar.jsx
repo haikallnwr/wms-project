@@ -4,7 +4,7 @@ import Link from "next/link";
 import ToggleTheme from "./ToggleTheme";
 import { usePathname } from "next/navigation";
 import { IconRollercoasterFilled, IconBell, IconHome, IconForklift, IconSettingsSpark, IconCashRegister, IconReportAnalytics, IconUserShield, IconPackageImport, IconChevronDown, IconMenu2Filled, IconXFilled, IconLogout, IconPackage } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { capitalize, firstTwoName } from "@/lib/helper";
 
@@ -13,6 +13,10 @@ export default function Navbar({ serverSession }) {
   const [profileDropDown, setProfileDropDown] = useState(false);
   const [reportDropDown, setReportDropDown] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const managementDropDownRef = useRef(null);
+  const profileDropDownRef = useRef(null);
+  const reportDropDownRef = useRef(null);
 
   const { data: clientSession } = useSession();
   const user = clientSession?.user || serverSession?.user;
@@ -23,6 +27,27 @@ export default function Navbar({ serverSession }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsDropDown(false);
   }, [pathname]);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (managementDropDownRef.current && !managementDropDownRef.current.contains(event.target)) {
+        setIsDropDown(false);
+      }
+
+      if (profileDropDownRef.current && !profileDropDownRef.current.contains(event.target)) {
+        setProfileDropDown(false);
+      }
+
+      if (reportDropDownRef.current && !reportDropDownRef.current.contains(event.target)) {
+        setReportDropDown(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
     <nav className="relative flex flex-col justify-between text-md bg-white dark:bg-zinc-800 z-99">
@@ -53,8 +78,8 @@ export default function Navbar({ serverSession }) {
               <IconBell stroke={1.5} />
             </button>
           </li>
-          <li className="relative">
-            <button onClick={() => setProfileDropDown(!profileDropDown)} className="flex items-center gap-2 cursor-pointer">
+          <li ref={profileDropDownRef} className="relative">
+            <button onClick={() => setProfileDropDown((prev) => !prev)} className="flex items-center gap-2 cursor-pointer">
               <div className="p-2 bg-sky-700 rounded-lg text-white">
                 <IconUserShield size={20} />
               </div>
@@ -74,7 +99,6 @@ export default function Navbar({ serverSession }) {
               <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link
                   onClick={() => {
-                    setIsDropDown(false);
                     signOut();
                   }}
                   href=""
@@ -118,12 +142,12 @@ export default function Navbar({ serverSession }) {
             </Link>
           </li>
           <li className={` md:py-2 md:border-b-2 ${pathname === "/purchase-order" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
-            <Link href="purchase-order" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/purchase-order" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
+            <Link href="/purchase-order" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/purchase-order" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
               <IconCashRegister size={20} stroke={1.5} />
               <span>Purchase Order</span>
             </Link>
           </li>
-          <li className={`md:relative md:py-2 md:border-b-2 ${pathname === "/warehouse" || pathname === "/supplier" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
+          <li ref={managementDropDownRef} className={`md:relative md:py-2 md:border-b-2 ${pathname === "/warehouse" || pathname === "/supplier" || pathname === "/user" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
             <button onClick={() => setIsDropDown(!isDropDown)} className={`flex gap-2 items-center py-3 px-4 ${pathname === "/warehouse" || pathname === "/supplier" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200 cursor-pointer`}>
               <IconSettingsSpark size={20} stroke={1.5} />
               <span className="flex items-center gap-1">
@@ -167,28 +191,31 @@ export default function Navbar({ serverSession }) {
               <span>Receive Items</span>
             </Link>
           </li>
-          <li className={`md:relative md:py-2 md:border-b-2 ${pathname === "/report/purchase-order/warehouse" || pathname === "/report/purchase-order/item" || pathname === "/report/purchase-order/status" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
-            <button onClick={() => setReportDropDown(!reportDropDown)} className={`flex gap-2 items-center py-3 px-4 ${pathname === "/report/purchase-order/warehouse" || pathname === "/report/purchase-order/item" || pathname === "/report/purchase-order/status" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200 cursor-pointer`}>
-              <IconSettingsSpark size={20} stroke={1.5} />
+          <li ref={reportDropDownRef} className={`md:relative md:py-2 md:border-b-2 ${pathname === "/report/warehouse" || pathname === "/report/item" || pathname === "/report/status" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
+            <button
+              onClick={() => setReportDropDown(!reportDropDown)}
+              className={`flex gap-2 items-center py-3 px-4 ${pathname === "/report/warehouse" || pathname === "/report/item" || pathname === "/report/status" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200 cursor-pointer`}
+            >
+              <IconReportAnalytics size={20} stroke={1.5} />
               <span className="flex items-center gap-1">
                 <span>Reports</span>
                 <IconChevronDown size={12} />
               </span>
             </button>
 
-            <ul className={`md:block md:absolute w-full rounded-md md:mt-3 md:border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm  transition-all duration-300  ease-in-out origin-top ${reportDropDown ? "opacity-100 scale-100 translate-y-0 visible max-h-100" : "opacity-0 scale-95 -translate-y-2 invisible max-h-0"}`}>
+            <ul className={`md:absolute w-max rounded-md md:mt-3 md:border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm  transition-all duration-300  ease-in-out origin-top ${reportDropDown ? "opacity-100 scale-100 translate-y-0 visible max-h-100" : "opacity-0 scale-95 -translate-y-2 invisible max-h-0"}`}>
               <li className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                <Link onClick={() => setReportDropDown(false)} href="/report/purchase-order/warehouse" className="block w-full">
+                <Link onClick={() => setReportDropDown(false)} href="/report/warehouse" className="block w-full">
                   Purchase Order by Warehouse
                 </Link>
               </li>
               <li className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                <Link onClick={() => setReportDropDown(false)} href="/report/purchase-order/item" className="block w-full">
+                <Link onClick={() => setReportDropDown(false)} href="/report/item" className="block w-full">
                   Purchase Order by Item
                 </Link>
               </li>
               <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                <Link onClick={() => setReportDropDown(false)} href="/report/purchase-order/status" className="block w-full">
+                <Link onClick={() => setReportDropDown(false)} href="/report/status" className="block w-full">
                   Purchase Order by Status
                 </Link>
               </li>

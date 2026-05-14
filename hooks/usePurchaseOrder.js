@@ -1,0 +1,96 @@
+import { usePurchaseOrderStore } from "@/store/usePurchaseOrderStore";
+import { useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
+import { toast } from "sonner";
+
+export const usePurchaseOrderFetch = (id = null) => {
+  const { purchaseOrders, purchaseOrderDetail, getAllPurchaseOrder, getPurchaseOrderDetail, isFetching, fetchError } = usePurchaseOrderStore();
+
+  useEffect(() => {
+    if (id) {
+      getPurchaseOrderDetail(id);
+    } else {
+      getAllPurchaseOrder();
+    }
+  }, [id, getAllPurchaseOrder, getPurchaseOrderDetail]);
+
+  return {
+    isLoading: isFetching,
+    errorMsg: fetchError,
+    items,
+    itemDetail,
+    refetch: () => (id ? getPurchaseOrderDetail(id) : getAllPurchaseOrder()),
+  };
+};
+
+export const usePurchaseOrder = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const router = useRouter();
+
+  const { createPurchaseOrder, markAsClosed, markAsProcessed } = usePurchaseOrderStore();
+
+  const openForm = () => {
+    setIsFormOpen(!isFormOpen);
+  };
+
+  const handleCreate = async (data) => {
+    setIsLoading(true);
+
+    const result = await createPurchaseOrder(data);
+
+    if (result.success) {
+      toast.success("Successful", { description: "Purchase order successfuly created", position: "top-center" });
+      router.refresh();
+    } else {
+      toast.error("Failed", { description: result.error || "Failed to create purchase order", position: "top-center" });
+    }
+
+    setIsLoading(false);
+
+    return result.success;
+  };
+
+  const handleMarkAsClosed = async (id) => {
+    setIsLoading(true);
+
+    const result = await markAsClosed(id);
+
+    if (result.success) {
+      toast.success("Successful", { description: "Purchase order successfuly mark to closed", position: "top-center" });
+      router.refresh();
+    } else {
+      toast.error("Failed", { description: result.error || "Failed to change purchase order status", position: "top-center" });
+    }
+
+    setIsLoading(false);
+
+    return result.success;
+  };
+
+  const handleMarkAsProcessed = async (id) => {
+    setIsLoading(true);
+
+    const result = await markAsProcessed(id);
+
+    if (result.success) {
+      toast.success("Successful", { description: "Purchase order successfuly mark to processed", position: "top-center" });
+      router.refresh();
+    } else {
+      toast.error("Failed", { description: result.error || "Failed to change purchase order status", position: "top-center" });
+    }
+
+    setIsLoading(false);
+
+    return result.success;
+  };
+
+  return {
+    handleCreate,
+    handleMarkAsClosed,
+    handleMarkAsProcessed,
+    openForm,
+    isFormOpen,
+    isLoading,
+  };
+};

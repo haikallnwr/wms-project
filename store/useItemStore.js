@@ -13,6 +13,8 @@ export const useItemStore = create((set) => ({
   createItem: async (body) => {
     try {
       const response = await itemService.create(body);
+      const allItems = await itemService.getAll();
+      set({ items: allItems.data });
       return { success: true, data: response.data };
     } catch (error) {
       const message = parsedError(error.response?.err);
