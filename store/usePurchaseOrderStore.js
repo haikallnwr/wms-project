@@ -1,7 +1,6 @@
 import { create } from "zustand";
 import { purchaseOrderService } from "@/service/purchaseOrderService";
 import parsedError from "@/lib/parseZodError";
-import PurchaseOrder from "@/app/(main)/purchase-order/page";
 
 export const usePurchaseOrderStore = create((set) => ({
   purchaseOrders: [],
@@ -15,9 +14,9 @@ export const usePurchaseOrderStore = create((set) => ({
       const response = await purchaseOrderService.create(body);
       const allPurchaseOrder = await purchaseOrderService.getAll();
       set({ purchaseOrders: allPurchaseOrder.data });
-      return { success: true, data: response.data };
+      return { success: true, data: response.data, message: response.metadata.msg };
     } catch (error) {
-      const message = parsedError(error.response?.err);
+      const message = parsedError(error.response.data?.err);
       return { success: false, error: message };
     }
   },
@@ -29,7 +28,7 @@ export const usePurchaseOrderStore = create((set) => ({
       set({ PurchaseOrders: allPurchaseOrder.data });
       return { success: true, data: response.data };
     } catch (error) {
-      const message = parsedError(error.response?.err);
+      const message = parsedError(error.response.data?.err);
       return { success: false, error: message };
     }
   },
@@ -41,7 +40,7 @@ export const usePurchaseOrderStore = create((set) => ({
       set({ PurchaseOrders: allPurchaseOrder.data });
       return { success: true, data: response.data };
     } catch (error) {
-      const message = parsedError(error.response?.err);
+      const message = parsedError(error.response.data?.err);
       return { success: false, error: message };
     }
   },
@@ -53,7 +52,7 @@ export const usePurchaseOrderStore = create((set) => ({
       const response = await purchaseOrderService.getDetail(id);
       set({ isFetching: false, itemDetail: response.data });
     } catch (error) {
-      const message = parsedError(error.response?.err);
+      const message = parsedError(error.response.data?.err);
       set({ fetchError: message, isFetching: false });
     }
   },
@@ -64,7 +63,7 @@ export const usePurchaseOrderStore = create((set) => ({
       const response = await purchaseOrderService.getAll();
       set({ purchaseOrders: response.data, isFetching: false });
     } catch (error) {
-      const message = parsedError(error.response?.err);
+      const message = parsedError(error.response.data?.err);
       set({ isFetching: false, fetchError: message });
     }
   },

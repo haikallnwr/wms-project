@@ -17,8 +17,8 @@ export const usePurchaseOrderFetch = (id = null) => {
   return {
     isLoading: isFetching,
     errorMsg: fetchError,
-    items,
-    itemDetail,
+    purchaseOrders,
+    purchaseOrderDetail,
     refetch: () => (id ? getPurchaseOrderDetail(id) : getAllPurchaseOrder()),
   };
 };
@@ -40,10 +40,10 @@ export const usePurchaseOrder = () => {
     const result = await createPurchaseOrder(data);
 
     if (result.success) {
-      toast.success("Successful", { description: "Purchase order successfuly created", position: "top-center" });
+      toast.success("Successful", { description: result.message, position: "top-center" });
       router.refresh();
     } else {
-      toast.error("Failed", { description: result.error || "Failed to create purchase order", position: "top-center" });
+      toast.error("Failed", { description: result.error, position: "top-center" });
     }
 
     setIsLoading(false);

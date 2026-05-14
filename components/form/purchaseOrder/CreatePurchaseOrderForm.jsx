@@ -1,7 +1,7 @@
 "use client";
 
-import Input from "../ui/input";
-import SelectCustom from "../ui/select";
+import Input from "../../ui/input";
+import SelectCustom from "../../ui/select";
 import { IconX, IconLoader, IconClipboardListFilled, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useForm, Controller, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,6 +12,7 @@ import { useSupplierFetch } from "@/hooks/useSupplier";
 import { useItemFetch } from "@/hooks/useItem";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import AddOrderDetailForm from "./AddOrderDetailForm";
 
 export default function CreatePurchaseOrderForm({ className, onClick }) {
   const { handleCreate, isLoading } = usePurchaseOrder();
@@ -21,7 +22,7 @@ export default function CreatePurchaseOrderForm({ className, onClick }) {
 
   const router = useRouter();
 
-  const [isOpenModal, setIsOpenModal] = useState(false);
+  const [isDetailFormOpen, setIsDetailFormOpen] = useState(false);
 
   const {
     register,
@@ -114,7 +115,7 @@ export default function CreatePurchaseOrderForm({ className, onClick }) {
 
           <Input type="text" label="Remarks" placeholder="Add remarks for purchase order" required error={errors.remarks?.message} {...register("remarks")} />
 
-          {/* ORDER DETAILS */}
+          {/* Order Details */}
           <div className="flex flex-col gap-2">
             <p className="text-sm font-medium text-zinc-700 dark:text-zinc-200">Order Details</p>
 
@@ -146,7 +147,7 @@ export default function CreatePurchaseOrderForm({ className, onClick }) {
                 </div>
               )}
 
-              <button type="button" onClick={() => setIsOpenModal(true)} className="flex items-center justify-center gap-2 p-2 text-sm  bg-zinc-100 dark:bg-zinc-800 border border-zinc-400 dark:border-zinc-600 rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer">
+              <button type="button" onClick={() => setIsDetailFormOpen(true)} className="flex items-center justify-center gap-2 p-2 text-sm  bg-zinc-100 dark:bg-zinc-800 border border-zinc-400 dark:border-zinc-600 rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer">
                 <IconPlus size={18} />
                 Add Item
               </button>
@@ -159,88 +160,25 @@ export default function CreatePurchaseOrderForm({ className, onClick }) {
         </form>
       </div>
 
-      {/* MODAL */}
-      {isOpenModal && (
-        <AddOrderDetailModal
-          items={items}
-          onClose={() => setIsOpenModal(false)}
-          onSubmit={(data) => {
-            append(data);
-            setIsOpenModal(false);
-          }}
-        />
-      )}
-    </>
-  );
-}
+      {/* Order Detail Form*/}
+      <div>
+        {isDetailFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-zinc-400/20 backdrop-blur-xs z-40" />}
 
-function AddOrderDetailModal({ onClose, onSubmit, items }) {
-  const {
-    control,
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm({
-    defaultValues: {
-      item_id: 0,
-      qty: 1,
-    },
-  });
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4 ">
-      <div className="w-full max-w-md rounded-2xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 p-6 shadow-xl">
-        <div className="flex items-center justify-between mb-5">
-          <h1 className="text-lg font-semibold text-zinc-700 dark:text-zinc-100">Add Order Detail</h1>
-
-          <button type="button" onClick={onClose} className="text-zinc-500 hover:text-zinc-800 dark:hover:text-white">
-            <IconX />
-          </button>
+        <div className={`fixed top-0 right-0 lg:w-1/2 w-full z-50 transition-all duration-300 ease-in-out origin-top ${isDetailFormOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"}`}>
+          <AddOrderDetailForm
+            className="h-screen overflow-y-auto"
+            items={items}
+            onClick={() => setIsDetailFormOpen(false)}
+            onSubmit={(data) => {
+              append(data);
+              setIsDetailFormOpen(false);
+            }}
+            onSubmitAndAdd={(data) => {
+              append(data);
+            }}
+          />
         </div>
-
-        <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
-          <Controller
-            control={control}
-            name="item_id"
-            render={({ field }) => (
-              <SelectCustom
-                label="Item"
-                name="item_id"
-                placeholder="Select item"
-                required
-                options={items.map((item) => ({
-                  label: item.item_name,
-                  value: item.id,
-                }))}
-                value={field.value}
-                onChange={field.onChange}
-                error={errors.item_id}
-              />
-            )}
-          />
-
-          <Input
-            type="number"
-            label="Quantity"
-            placeholder="Input quantity"
-            required
-            error={errors.qty?.message}
-            {...register("qty", {
-              valueAsNumber: true,
-            })}
-          />
-
-          <div className="flex items-center gap-3 mt-2 text-sm">
-            <button type="button" onClick={onClose} className="w-full py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-all cursor-pointer">
-              Cancel
-            </button>
-
-            <button type="submit" className="w-full py-2 rounded-lg bg-sky-700 text-white hover:bg-sky-800 transition-all cursor-pointer">
-              Add Detail
-            </button>
-          </div>
-        </form>
       </div>
-    </div>
+    </>
   );
 }

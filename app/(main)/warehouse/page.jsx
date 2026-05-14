@@ -27,7 +27,7 @@ export default function WarehouseManagement() {
 
       {/* Form modal */}
       <div>
-        {isFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-transparent z-40" />}
+        {isFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-zinc-400/20 backdrop-blur-xs z-40" />}
 
         <div className={`absolute top-13.5 md:top-35 xl:top-30 right-0 lg:w-1/2 z-50 transition-all duration-300 ease-in-out origin-top ${isFormOpen ? "opacity-100 scale-100 translate-x-0" : "opacity-0 scale-100 translate-x-full"}`}>
           <RegisterWarehouseForm className="h-screen overflow-y-auto" onClick={onClickCreate} />

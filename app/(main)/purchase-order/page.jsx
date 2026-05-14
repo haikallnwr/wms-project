@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { IconPlus } from "@tabler/icons-react";
 import { usePurchaseOrder } from "@/hooks/usePurchaseOrder";
-import CreatePurchaseOrderForm from "@/components/form/CreeatePurchaseOrderForm";
+import CreatePurchaseOrderForm from "@/components/form/purchaseOrder/CreatePurchaseOrderForm";
 
 export default function PurchaseOrder() {
   const { openForm, isFormOpen } = usePurchaseOrder();
@@ -28,7 +28,7 @@ export default function PurchaseOrder() {
       <div>
         {isFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-transparent z-40" />}
 
-        <div className={`absolute top-13.5 md:top-35 xl:top-30 right-0 w-full z-50 transition-all duration-300 ease-in-out origin-top ${isFormOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-100 translate-y-full"}`}>
+        <div className={`absolute top-13.5 md:top-35 xl:top-30 right-0 w-full overflow-x-hidden z-50 transition-all duration-300 ease-in-out origin-top ${isFormOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-100 translate-y-full"}`}>
           <CreatePurchaseOrderForm className="h-screen overflow-y-auto" onClick={onClickCreate} />
         </div>
       </div>
