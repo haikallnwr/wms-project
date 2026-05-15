@@ -1,76 +1,38 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { itemService } from "@/service/itemService"
+import MultiSelectCustom from "../ui/multiSelect"
 
 export default function ReportFilterPOByItemSidebar({ onProcess }) {
 
     const [open, setOpen] = useState(false)
     const [items, setItems] = useState([])
-    const [itemOpen, setItemOpen] = useState(false)
-    const [itemSearch, setItemSearch] = useState("")
-    const [selectedItemIds, setSelectedItemIds] = useState([])
-    const itemRef = useRef(null)
 
     const {
         register,
         handleSubmit,
-        reset
+        reset,
+        setValue,
+        watch
     } = useForm({
         defaultValues: {
             from_date: "",
-            to_date: ""
+            to_date: "",
+            item_ids: []
         }
     })
+
+    const selectedItemIds = watch("item_ids") ?? []
+
     useEffect(() => {
         fetchItems()
-    }, [])
-
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (
-                itemRef.current &&
-                !itemRef.current.contains(event.target)
-            ) {
-                setItemOpen(false)
-            }
-
-        }
-        document.addEventListener(
-            "mousedown",
-            handleClickOutside
-        )
-        return () => {
-            document.removeEventListener(
-                "mousedown",
-                handleClickOutside
-            )
-        }
     }, [])
 
     const fetchItems = async () => {
         const response = await itemService.getAll()
         setItems(response.data || [])
-    }
-
-    const filteredItems = useMemo(() => {
-        return items.filter((item) => item.item_name?.toLowerCase().includes(itemSearch.toLowerCase()))
-    }, [
-        items,
-        itemSearch
-    ])
-
-    const selectedItemNames =
-        items.filter((item) => selectedItemIds.includes(item.id)).map((item) => item.item_name)
-
-    const toggleItem = (id) => {
-        setSelectedItemIds((prev) => {
-            if (prev.includes(id)) {
-                return prev.filter((itemId) => itemId !== id)
-            }
-            return [...prev, id]
-        })
     }
 
     const onSubmit = (data) => {
@@ -79,37 +41,36 @@ export default function ReportFilterPOByItemSidebar({ onProcess }) {
             return
         }
 
-        const payload = { from_date: data.from_date, to_date: data.to_date}
+        const payload = { from_date: data.from_date, to_date: data.to_date }
 
-        if (selectedItemIds.length > 0) {
-            payload.item_ids = selectedItemIds
+        if (data.item_ids?.length > 0) {
+            payload.item_ids = data.item_ids
         }
+
         onProcess(payload)
         setOpen(false)
-
     }
 
     const handleReset = () => {
         reset({
             from_date: "",
-            to_date: ""
+            to_date: "",
+            item_ids: []
         })
-        setSelectedItemIds([])
         onProcess(null)
-
     }
 
     return (
         <>
-            <button onClick={() => setOpen(true)} className="px-4 py-2 rounded-lg border bg-white hover:bg-gray-50 transition text-sm font-medium">
+            <button onClick={() => setOpen(true)} className="px-4 py-2 rounded-lg border border-blue-200 bg-blue-600 hover:bg-blue-800 text-white transition text-sm font-medium">
                 Filters
             </button>
 
             {open && (
-                <div onClick={() => setOpen(false)} className="fixed inset-0 bg-black/30 z-40" />
+                <div onClick={() => setOpen(false)} className="fixed inset-0 bg-black/30 z-[99]" />
             )}
 
-            <div className={`fixed top-0 right-0 h-screen w-[380px] pt-42 bg-white z-50 shadow-2xl transition-transform duration-300 flex flex-col ${open ? "translate-x-0" : "translate-x-full"}`}>
+            <div className={`fixed top-0 right-0 h-full w-full sm:sm:w-[380px] bg-white z-[100] shadow-2xl transition-transform duration-300 flex flex-col ${open ? "translate-x-0" : "translate-x-full"}`}>
                 <div className="px-6 py-5 border-b flex items-center justify-between">
                     <div>
                         <h2 className="text-lg font-semibold">
@@ -119,86 +80,73 @@ export default function ReportFilterPOByItemSidebar({ onProcess }) {
                             Filter purchase order report
                         </p>
                     </div>
-                    <button onClick={() => setOpen(false)} className="text-gray-500 hover:text-black">
+                    <button onClick={() => setOpen(false)} className="w-8 h-8 text-gray-500 hover:text-black">
                         ✕
                     </button>
                 </div>
+
                 <form id="filter-form" onSubmit={handleSubmit(onSubmit)} className="flex-1 overflow-y-auto p-6 space-y-5">
                     <div className="grid grid-cols-2 gap-4">
-                        <div>
-                            <label className="block text-sm font-medium mb-2">
+                        <div className="relative group">
+                            <label className="block text-xs font-semibold tracking-wide text-gray-500 uppercase mb-1.5 transition-colors group-focus-within:text-indigo-500">
                                 From Date
                             </label>
-                            <input type="date" {...register("from_date")} className="w-full border rounded-lg px-3 py-2.5 bg-white" />
+                            <div className="relative">
+                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-400 pointer-events-none transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                </span>
+                                <input
+                                    type="date"
+                                    {...register("from_date")}
+                                    onClick={(e) => e.target.showPicker?.()}
+                                    className="w-full pl-9 pr-3 py-2.5 text-sm text-gray-700 border rounded-lg
+                                        transition-all duration-200 outline-none appearance-none cursor-pointer
+                                        hover:border-gray-300 hover:bg-white
+                                        focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100
+                                        [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+                                />
+                            </div>
                         </div>
-                        <div>
-                            <label className="block text-sm font-medium mb-2">
+                        <div className="relative group">
+                            <label className="block text-xs font-semibold tracking-wide text-gray-500 uppercase mb-1.5 transition-colors group-focus-within:text-indigo-500">
                                 To Date
                             </label>
-                            <input type="date" {...register("to_date")} className="w-full border rounded-lg px-3 py-2.5 bg-white" />
+                            <div className="relative">
+                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-400 pointer-events-none transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                </span>
+                                <input
+                                    type="date"
+                                    {...register("to_date")}
+                                    onClick={(e) => e.target.showPicker?.()}
+                                    className="w-full pl-9 pr-3 py-2.5 text-sm text-gray-700  border rounded-lg
+                                        transition-all duration-200 outline-none appearance-none cursor-pointer
+                                        hover:border-gray-300 hover:bg-white
+                                        focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100
+                                        [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+                                />
+                            </div>
                         </div>
                     </div>
-                    <div ref={itemRef}>
-                        <label className="block text-sm font-medium mb-2">
-                            Items
-                        </label>
-                        <button type="button" onClick={() => setItemOpen(!itemOpen)} className="w-full border rounded-lg px-3 py-2.5 bg-white text-left min-h-[44px]">
-                            <div className="flex flex-wrap gap-2">
-                                {selectedItemNames.length > 0 ? (
-                                    selectedItemNames.map((name) => (
-                                        <div key={name} className="px-2.5 py-1 rounded-md bg-blue-100 text-blue-700 text-xs border border-blue-200">
-                                            {name}
-                                        </div>
-                                    ))
-                                ) : (
 
-                                    <span className="text-sm text-gray-500">
-                                        Select items
-                                    </span>
-                                )}
-                            </div>
-                        </button>
-                        {itemOpen && (
-                            <div className="mt-2 border rounded-xl bg-white shadow-lg p-3 space-y-3">
-                                <input type="text" placeholder="Search item..." value={itemSearch} onChange={(e) => setItemSearch(e.target.value)} className="w-full border rounded-lg px-3 py-2" />
-                                <div className="max-h-60 overflow-y-auto space-y-1">
-                                    {filteredItems.map((item) => {
-                                        const selected =
-                                            selectedItemIds.includes(
-                                                item.id
-                                            )
-                                        return (
-                                            <button
-                                                type="button"
-                                                key={item.id}
-                                                onClick={() =>
-                                                    toggleItem(item.id)
-                                                }
-                                                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg border transition text-sm ${selected ? "bg-blue-50 border-blue-300 text-blue-700" : "bg-white hover:bg-gray-50 border-gray-200"}`}
-                                            >
-                                                <span className="truncate">
-                                                    {item.item_name}
-                                                </span>
-
-                                                {selected && (
-                                                    <div className="w-2.5 h-2.5 rounded-full bg-blue-600" />
-                                                )}
-                                            </button>
-                                        )
-
-                                    })}
-                                    {filteredItems.length === 0 && (
-                                        <div className="text-sm text-gray-500 text-center py-4">
-                                            No items found
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-                        )}
-                    </div>
+                    <MultiSelectCustom
+                        label="Items"
+                        name="item_ids"
+                        placeholder="Select items..."
+                        options={items.map((item) => ({
+                            value: item.id,
+                            label: item.item_name,
+                        }))}
+                        value={selectedItemIds}
+                        onChange={(vals) => setValue("item_ids", vals)}
+                    />
                 </form>
 
-                <div className="border-t p-6 flex gap-3">
+                <div className="border-t p-6 flex gap-3 shink-0">
                     <button type="button" onClick={handleReset} className="flex-1 border rounded-lg py-3 text-sm font-medium hover:bg-gray-50">
                         Reset
                     </button>
@@ -209,5 +157,4 @@ export default function ReportFilterPOByItemSidebar({ onProcess }) {
             </div>
         </>
     )
-
 }

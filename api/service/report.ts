@@ -227,8 +227,8 @@ export class ReportService {
         const response = await prisma.receive_item_details.findMany({
             where: {
                 created_at: {
-                    lte: validateQuery.to_date,
-                    gte: validateQuery.from_date
+                    gte: validateQuery.from_date,
+                    lte: validateQuery.to_date
                 },
                 ...(validateQuery.item_ids?.length && {
                     item_id: {
@@ -243,9 +243,9 @@ export class ReportService {
                             }
                         }),
 
-                        ...(validateQuery.supplier_id?.length && {
+                        ...(validateQuery.supplier_ids?.length && {
                             supplier_id: {
-                                in: validateQuery.supplier_id
+                                in: validateQuery.supplier_ids
                             }
                         })
                     }

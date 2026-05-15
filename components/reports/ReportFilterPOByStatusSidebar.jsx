@@ -1,26 +1,27 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
 import { useForm } from "react-hook-form"
+import MultiSelectCustom from "../ui/multiSelect"
+import { useState } from "react"
 
-import { itemService } from "@/service/itemService"
+const STATUS_OPTIONS = [
+    { value: "CREATED", label: "Created" },
+    { value: "PROCESSED", label: "Processed" },
+    { value: "PARTIAL_RECEIVED", label: "Partial Received" },
+    { value: "COMPLETED", label: "Completed" },
+    { value: "CLOSED", label: "Closed" },
+]
 
-export default function ReportFilterPOByStatusSidebar({
-    onProcess
-}) {
+export default function ReportFilterPOByStatusSidebar({ onProcess }) {
 
-    const [statusOpen, setStatusOpen] = useState(false)
-
-    const [open, setOpen] =
-        useState(false)
-
-    const statusRef = useRef(null)
+    const [open, setOpen] = useState(false)
 
     const {
         register,
-        watch,
         handleSubmit,
         reset,
+        setValue,
+        watch
     } = useForm({
         defaultValues: {
             from_date: "",
@@ -29,444 +30,125 @@ export default function ReportFilterPOByStatusSidebar({
         }
     })
 
-    const values = watch()
+    const selectedStatus = watch("status") ?? []
 
-
-    useEffect(() => {
-
-        const handleClickOutside =
-            (event) => {
-
-                if (
-                    statusRef.current &&
-                    !statusRef.current.contains(
-                        event.target
-                    )
-                ) {
-                    setStatusOpen(false)
-                }
-            }
-
-        document.addEventListener(
-            "mousedown",
-            handleClickOutside
-        )
-
-        return () => {
-
-            document.removeEventListener(
-                "mousedown",
-                handleClickOutside
-            )
+    const onSubmit = (data) => {
+        if (!data.from_date || !data.to_date) {
+            alert("From date & to date wajib diisi")
+            return
         }
 
-    }, [])
+        const payload = { from_date: data.from_date, to_date: data.to_date }
 
-    
-
-    const onSubmit =
-        (data) => {
-
-            const payload = {
-
-                from_date:
-                    data.from_date,
-
-                to_date:
-                    data.to_date
-            }
-
-            
-            if (
-                data.status?.length > 0
-            ) {
-
-                payload.status =
-                    data.status
-            }
-
-            onProcess(payload)
-
-            setOpen(false)
+        if (data.status?.length > 0) {
+            payload.status = data.status
         }
 
-    const handleReset =
-        () => {
+        onProcess(payload)
+        setOpen(false)
+    }
 
-            reset({
-                from_date: "",
-                to_date: "",
-                status: []
-            })
-
-            onProcess(null)
-        }
+    const handleReset = () => {
+        reset({
+            from_date: "",
+            to_date: "",
+            status: []
+        })
+        onProcess(null)
+    }
 
     return (
         <>
-
-            <button
-                onClick={() =>
-                    setOpen(true)
-                }
-                className="
-                    px-4
-                    py-2
-                    rounded-xl
-                    border
-                    bg-white
-                    hover:bg-gray-50
-                    transition
-                    text-sm
-                    font-medium
-                "
-            >
+            <button onClick={() => setOpen(true)} className="px-4 py-2 rounded-lg border border-blue-200 bg-blue-600 hover:bg-blue-800 text-white transition text-sm font-medium">
                 Filters
             </button>
 
-            {/* Backdrop */}
-
             {open && (
-
-                <div
-                    onClick={() =>
-                        setOpen(false)
-                    }
-                    className="
-                        fixed
-                        inset-0
-                        bg-black/30
-                        z-40
-                    "
-                />
-
+                <div onClick={() => setOpen(false)} className="fixed inset-0 bg-black/30 z-[99]" />
             )}
 
-
-            <div
-                className={`
-                    fixed
-                    top-0
-                    right-0
-                    pt-40
-                    h-screen
-                    w-[380px]
-                    bg-white
-                    z-50
-                    shadow-2xl
-                    transition-transform
-                    duration-300
-                    flex
-                    flex-col
-                    ${open
-                        ? "translate-x-0"
-                        : "translate-x-full"
-                    }
-                `}
-            >
-
-                {/* Header */}
-
-                <div
-                    className="
-                        px-6
-                        py-5
-                        border-b
-                        flex
-                        items-center
-                        justify-between
-                    "
-                >
-
+            <div className={`fixed top-0 right-0 h-full w-full sm:sm:w-[380px] bg-white z-[100] bg-white shadow-2xl transition-transform duration-300 flex flex-col ${open ? "translate-x-0" : "translate-x-full"}`}>
+                <div className="px-6 py-5 border-b flex items-center justify-between">
                     <div>
-
-                        <h2
-                            className="
-                                text-lg
-                                font-semibold
-                            "
-                        >
+                        <h2 className="text-lg font-semibold">
                             Report Filters
                         </h2>
-
-                        <p
-                            className="
-                                text-sm
-                                text-gray-500
-                                mt-1
-                            "
-                        >
-                            Filter purchase
-                            order report
+                        <p className="text-sm text-gray-500 mt-1">
+                            Filter purchase order report
                         </p>
-
                     </div>
-
-                    <button
-                        onClick={() =>
-                            setOpen(false)
-                        }
-                        className="
-                            text-gray-500
-                            hover:text-black
-                        "
-                    >
+                    <button onClick={() => setOpen(false)} className="w-8 h-8 text-gray-500 hover:text-black">
                         ✕
                     </button>
-
                 </div>
 
-                {/* Body */}
-
-                <form
-                    id="filter-form"
-                    onSubmit={
-                        handleSubmit(
-                            onSubmit
-                        )
-                    }
-                    className="
-                        flex-1
-                        overflow-y-auto
-                        p-6
-                        space-y-6
-                    "
-                >
-
-                    {/* Date */}
-
-                    <div>
-
-                        <label
-                            className="
-                                block
-                                text-sm
-                                font-medium
-                                mb-2
-                            "
-                        >
-                            From Date
-                        </label>
-
-                        <input
-                            type="date"
-                            {...register(
-                                "from_date"
-                            )}
-                            className="
-                                w-full
-                                border
-                                rounded-xl
-                                px-3
-                                py-2.5
-                                bg-white
-                            "
-                        />
-
-                    </div>
-
-                    <div>
-
-                        <label
-                            className="
-                                block
-                                text-sm
-                                font-medium
-                                mb-2
-                            "
-                        >
-                            To Date
-                        </label>
-
-                        <input
-                            type="date"
-                            {...register(
-                                "to_date"
-                            )}
-                            className="
-                                w-full
-                                border
-                                rounded-xl
-                                px-3
-                                py-2.5
-                                bg-white
-                            "
-                        />
-
-                    </div>
-
-
-                    <div ref={statusRef}>
-
-                        <label
-                            className="
-            block
-            text-sm
-            font-medium
-            mb-2
-        "
-                        >
-                            Status
-                        </label>
-
-                        <button
-                            type="button"
-                            onClick={() =>
-                                setStatusOpen(
-                                    !statusOpen
-                                )
-                            }
-                            className="
-            w-full
-            border
-            rounded-xl
-            px-3
-            py-2.5
-            bg-white
-            text-left
-            min-h-[44px]
-        "
-                        >
-
-                            {values.status?.length > 0
-                                ? values.status.join(", ")
-                                : "Select status"}
-
-                        </button>
-
-                        {statusOpen && (
-
-                            <div
-                                className="
-                mt-2
-                border
-                rounded-xl
-                bg-white
-                shadow-lg
-                p-3
-            "
-                            >
-
-                                <div
-                                    className="
-                    max-h-52
-                    overflow-y-auto
-                    space-y-2
-                "
-                                >
-
-                                    {[
-                                        "CREATED",
-                                        "PROCESSED",
-                                        "PARTIAL_RECEIVED",
-                                        "COMPLETED",
-                                        "CLOSED"
-                                    ].map(
-                                        (
-                                            status
-                                        ) => (
-
-                                            <label
-                                                key={
-                                                    status
-                                                }
-                                                className="
-                                flex
-                                items-center
-                                gap-3
-                                px-2
-                                py-2
-                                rounded-lg
-                                hover:bg-gray-50
-                                cursor-pointer
-                            "
-                                            >
-
-                                                <input
-                                                    type="checkbox"
-                                                    value={
-                                                        status
-                                                    }
-                                                    {
-                                                    ...register(
-                                                        "status"
-                                                    )
-                                                    }
-                                                />
-
-                                                <span
-                                                    className="
-                                    text-sm
-                                "
-                                                >
-                                                    {status}
-                                                </span>
-
-                                            </label>
-
-                                        )
-                                    )}
-
-                                </div>
-
+                <form id="filter-form" onSubmit={handleSubmit(onSubmit)} className="flex-1 overflow-y-auto p-6 space-y-5">
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="relative group">
+                            <label className="block text-xs font-semibold tracking-wide text-gray-500 uppercase mb-1.5 transition-colors group-focus-within:text-indigo-500">
+                                From Date
+                            </label>
+                            <div className="relative">
+                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-400 pointer-events-none transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                </span>
+                                <input
+                                    type="date"
+                                    {...register("from_date")}
+                                    onClick={(e) => e.target.showPicker?.()}
+                                    className="w-full pl-9 pr-3 py-2.5 text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-xl
+                                        transition-all duration-200 outline-none appearance-none cursor-pointer
+                                        hover:border-gray-300 hover:bg-white
+                                        focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100
+                                        [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+                                />
                             </div>
-
-                        )}
-
+                        </div>
+                        <div className="relative group">
+                            <label className="block text-xs font-semibold tracking-wide text-gray-500 uppercase mb-1.5 transition-colors group-focus-within:text-indigo-500">
+                                To Date
+                            </label>
+                            <div className="relative">
+                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-400 pointer-events-none transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                </span>
+                                <input
+                                    type="date"
+                                    {...register("to_date")}
+                                    onClick={(e) => e.target.showPicker?.()}
+                                    className="w-full pl-9 pr-3 py-2.5 text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-xl
+                                        transition-all duration-200 outline-none appearance-none cursor-pointer
+                                        hover:border-gray-300 hover:bg-white
+                                        focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100
+                                        [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+                                />
+                            </div>
+                        </div>
                     </div>
 
+                    <MultiSelectCustom
+                        label="Status"
+                        name="status"
+                        placeholder="Select status..."
+                        options={STATUS_OPTIONS}
+                        value={selectedStatus}
+                        onChange={(vals) => setValue("status", vals)}
+                    />
                 </form>
 
-                {/* Footer */}
-
-                <div
-                    className="
-                        border-t
-                        p-6
-                        flex
-                        gap-3
-                    "
-                >
-
-                    <button
-                        type="button"
-                        onClick={
-                            handleReset
-                        }
-                        className="
-                            flex-1
-                            border
-                            rounded-xl
-                            py-3
-                            text-sm
-                            font-medium
-                            hover:bg-gray-50
-                        "
-                    >
+                <div className="border-t p-6 flex gap-3 shink-0">
+                    <button type="button" onClick={handleReset} className="flex-1 border rounded-lg py-3 text-sm font-medium hover:bg-gray-50">
                         Reset
                     </button>
-
-                    <button
-                        type="submit"
-                        form="filter-form"
-                        className="
-                            flex-1
-                            rounded-xl
-                            py-3
-                            bg-blue-600
-                            hover:bg-blue-700
-                            text-white
-                            text-sm
-                            font-medium
-                        "
-                    >
+                    <button type="submit" form="filter-form" className="flex-1 rounded-lg py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium">
                         Process Report
                     </button>
-
                 </div>
-
             </div>
-
         </>
     )
 }

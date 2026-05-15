@@ -220,7 +220,7 @@ export default function Navbar({ serverSession }) {
                 </Link>
               </li>
               <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                <Link href="" className="block w-full">
+                <Link onClick={() => setReportDropDown(false)} href="/report/receive-item" className="block w-full">
                   Receive Items
                 </Link>
               </li>
