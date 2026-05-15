@@ -37,6 +37,7 @@ export class OrderService {
                     },
                     purchaseOrderDetails: {
                         select: {
+                            item_id: true,
                             qty: true,
                             item: {
                                 select: {
@@ -73,6 +74,7 @@ export class OrderService {
                 },
                 purchaseOrderDetails: {
                     select: {
+                        item_id: true,
                         qty: true,
                         item: {
                             select: {
@@ -107,6 +109,7 @@ export class OrderService {
                 },
                 purchaseOrderDetails: {
                     select: {
+                        item_id: true,
                         qty: true,
                         item: {
                             select: {
@@ -146,6 +149,7 @@ export class OrderService {
                 },
                 purchaseOrderDetails: {
                     select: {
+                        item_id: true,
                         qty: true,
                         item: {
                             select: {
@@ -186,6 +190,7 @@ export class OrderService {
                 },
                 purchaseOrderDetails: {
                     select: {
+                        item_id: true,
                         qty: true,
                         item: {
                             select: {
@@ -226,6 +231,7 @@ export class OrderService {
                 },
                 purchaseOrderDetails: {
                     select: {
+                        item_id: true,
                         qty: true,
                         item: {
                             select: {

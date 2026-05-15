@@ -15,6 +15,7 @@ type purchaseOrderPayload = Prisma.purchase_ordersGetPayload<{
         },
         purchaseOrderDetails: {
             select: {
+                item_id: true,
                 qty: true,
                 item: {
                     select: {
@@ -86,6 +87,7 @@ export type ReceiveItemRequest = {
 }
 
 export type PurchaseOrderDetailResponse = {
+    item_id: number
     item_name: string
     qty: number
     outstanding_qty: number
@@ -132,6 +134,7 @@ export function toPurchaseOrderResponse(payload: purchaseOrderPayload): Purchase
         created_at: payload.created_at,
         updated_at: payload.updated_at,
         order_details: payload.purchaseOrderDetails.map((item) => ({
+            item_id: item.item_id,
             item_name: item.item.item_name,
             qty: item.qty,
             outstanding_qty: item.outstanding_qty
@@ -150,6 +153,7 @@ export function toPurchaseOrderResponseGetAll(payloads: purchaseOrderPayload[]):
         created_at: payload.created_at,
         updated_at: payload.updated_at,
         order_details: payload.purchaseOrderDetails.map((item) => ({
+            item_id: item.item_id,
             item_name: item.item.item_name,
             qty: item.qty,
             outstanding_qty: item.outstanding_qty
