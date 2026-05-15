@@ -29,17 +29,14 @@ export class ReceiveService {
             const stillHasOutstanding = checkPurchaseOrder.purchaseOrderDetails.some((detail) => detail.outstanding_qty > 0)
 
             if (!stillHasOutstanding) {
-                throw new ResponseError(
-                    400,
-                    "All items already fully received"
-                )
+                throw new ResponseError(400, "All items already fully received")
             }
 
             for (const poItem of checkPurchaseOrder.purchaseOrderDetails) {
                 const receivedItem = requestValidate.items.find(
-                        (item) =>
-                            item.item_id === poItem.item_id
-                    )
+                    (item) =>
+                        item.item_id === poItem.item_id
+                )
 
                 if (!receivedItem) continue
 
@@ -48,14 +45,8 @@ export class ReceiveService {
                     )
                 }
 
-                if (
-                    receivedItem.receive_qty >
-                    poItem.outstanding_qty
-                ) {
-                    throw new ResponseError(
-                        400,
-                        `Receive qty for ${poItem.item.item_name} exceeds outstanding qty`
-                    )
+                if (receivedItem.receive_qty > poItem.outstanding_qty) {
+                    throw new ResponseError(400, `Receive qty for ${poItem.item.item_name} exceeds outstanding qty`)
                 }
             }
 
@@ -66,30 +57,29 @@ export class ReceiveService {
                     receive_date: requestValidate.receive_date,
                     received_by: uname_create,
                     remarks: requestValidate.remarks,
-
                     receiveItemDetails: {
                         create:
                             checkPurchaseOrder.purchaseOrderDetails.map((poItem) => {
-                                    const receivedItem =  requestValidate.items.find(
-                                            (item) =>
-                                                item.item_id === poItem.item_id
-                                        )
+                                const receivedItem = requestValidate.items.find(
+                                    (item) =>
+                                        item.item_id === poItem.item_id
+                                )
 
-                                    const receiveQty = receivedItem?.receive_qty ?? 0
+                                const receiveQty = receivedItem?.receive_qty ?? 0
 
-                                    return {
-                                        item: {
-                                            connect: {
-                                                id: poItem.item_id
-                                            }
-                                        },
+                                return {
+                                    item: {
+                                        connect: {
+                                            id: poItem.item_id
+                                        }
+                                    },
 
-                                        order_qty: poItem.qty,
-                                        receive_qty: receiveQty,
-                                        outstanding_qty: poItem.outstanding_qty - receiveQty,
-                                        remarks: receivedItem?.remarks ?? ""
-                                    }
-                                })
+                                    order_qty: poItem.qty,
+                                    receive_qty: receiveQty,
+                                    outstanding_qty: poItem.outstanding_qty - receiveQty,
+                                    remarks: receivedItem?.remarks ?? ""
+                                }
+                            })
                     }
                 },
 
@@ -160,8 +150,7 @@ export class ReceiveService {
                         item_id: detail.item.id
                     },
                     data: {
-                        outstanding_qty:
-                            detail.outstanding_qty
+                        outstanding_qty: detail.outstanding_qty
                     }
                 })
 
@@ -170,8 +159,7 @@ export class ReceiveService {
                         user_id: uname_create,
                         subject_id: detail.item.id,
                         module: "ITEM",
-                        reason:
-                            `Receive Item: ${newCode} with qty: ${detail.receive_qty}`
+                        reason: `Receive Item: ${newCode} with qty: ${detail.receive_qty}`
                     }
                 })
             }
