@@ -19,7 +19,8 @@ export class OrderService {
                     purchaseOrderDetails: {
                         create: requestValidate.order_details.map((item) => ({
                             item_id: item.item_id,
-                            qty: item.qty
+                            qty: item.qty,
+                            outstanding_qty: item.qty
                         }))
                     }
                 },
