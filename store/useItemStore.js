@@ -17,7 +17,7 @@ export const useItemStore = create((set) => ({
       set({ items: allItems.data });
       return { success: true, data: response.data };
     } catch (error) {
-      const message = parsedError(error.response?.err);
+      const message = parsedError(error.response.data?.err);
       return { success: false, error: message };
     }
   },
@@ -27,7 +27,7 @@ export const useItemStore = create((set) => ({
       const response = await itemService.update(id, body);
       return { success: true, data: response.data };
     } catch (error) {
-      const message = parsedError(error.response?.err);
+      const message = parsedError(error.response.data?.err);
       return { success: false, error: message };
     }
   },
@@ -39,7 +39,7 @@ export const useItemStore = create((set) => ({
       const response = await itemService.getDetail(id);
       set({ isFetching: false, itemDetail: response.data });
     } catch (error) {
-      const message = parsedError(error.response?.err);
+      const message = parsedError(error.response.data?.err);
       set({ fetchError: message, isFetching: false });
     }
   },
@@ -50,7 +50,7 @@ export const useItemStore = create((set) => ({
       const response = await itemService.getAll();
       set({ items: response.data, isFetching: false });
     } catch (error) {
-      const message = parsedError(error.response?.err);
+      const message = parsedError(error.response.data?.err);
       set({ isFetching: false, fetchError: message });
     }
   },
@@ -60,9 +60,9 @@ export const useItemStore = create((set) => ({
 
     try {
       const response = await itemService.getByWarehouse(id);
-      set({ isFetching: false, itemByWarehouse: response.data });
+      set({ isFetching: false, itemByWarehouse: response.data, message: response.metadata.msg });
     } catch (error) {
-      const message = parsedError(error.response?.err);
+      const message = parsedError(error.response.data?.err);
       set({ fetchError: message, isFetching: false });
     }
   },

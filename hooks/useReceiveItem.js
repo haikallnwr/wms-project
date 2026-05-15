@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { toast } from "sonner";
 
 export const useReceiveItemFetch = (id = null) => {
-  const { purchaseOrders, purchaseOrderDetail, getAllReceiveItem, getReceiveItemDetail, isFetching, fetchError } = useReceiveItemStore();
+  const { receiveItems, receiveItemDetail, getAllReceiveItem, getReceiveItemDetail, isFetching, fetchError } = useReceiveItemStore();
 
   useEffect(() => {
     if (id) {
@@ -17,8 +17,8 @@ export const useReceiveItemFetch = (id = null) => {
   return {
     isLoading: isFetching,
     errorMsg: fetchError,
-    items,
-    itemDetail,
+    receiveItems,
+    receiveItemDetail,
     refetch: () => (id ? getReceiveItemDetail(id) : getAllReceiveItem()),
   };
 };

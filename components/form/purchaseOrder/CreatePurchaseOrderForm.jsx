@@ -2,14 +2,14 @@
 
 import Input from "../../ui/input";
 import SelectCustom from "../../ui/select";
-import { IconX, IconLoader, IconClipboardListFilled, IconPlus, IconTrash } from "@tabler/icons-react";
-import { useForm, Controller, useFieldArray } from "react-hook-form";
+import { IconX, IconLoader, IconClipboardListFilled, IconPlus, IconTrash, IconXFilled } from "@tabler/icons-react";
+import { useForm, Controller, useFieldArray, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UseValidation } from "@/api/middleware/validation";
 import { usePurchaseOrder } from "@/hooks/usePurchaseOrder";
 import { useWarehouseFetch } from "@/hooks/useWarehouse";
 import { useSupplierFetch } from "@/hooks/useSupplier";
-import { useItemFetch } from "@/hooks/useItem";
+import { useItemByWarehouse } from "@/hooks/useItem";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import AddOrderDetailForm from "./AddOrderDetailForm";
@@ -18,7 +18,6 @@ export default function CreatePurchaseOrderForm({ className, onClick }) {
   const { handleCreate, isLoading } = usePurchaseOrder();
   const { warehouses } = useWarehouseFetch();
   const { suppliers } = useSupplierFetch();
-  const { items } = useItemFetch();
 
   const router = useRouter();
 
@@ -46,6 +45,13 @@ export default function CreatePurchaseOrderForm({ className, onClick }) {
     name: "order_details",
   });
 
+  const selectedWarehouseId = useWatch({
+    control,
+    name: "warehouse_id",
+  });
+
+  const { itemByWarehouse } = useItemByWarehouse(selectedWarehouseId);
+
   const onSubmit = async (data) => {
     const isSuccess = await handleCreate(data);
 
@@ -57,14 +63,14 @@ export default function CreatePurchaseOrderForm({ className, onClick }) {
 
   return (
     <>
-      <div className={`relative bg-white dark:bg-zinc-800 mt-4 px-6 lg:px-16 py-12 rounded-lg ${className}`}>
-        <button className="absolute top-4 right-8 cursor-pointer" onClick={onClick}>
-          <IconX />
+      <div className={`relative bg-white dark:bg-zinc-800 px-6 lg:px-16 py-12 rounded-lg ${className}`}>
+        <button className="absolute top-8 right-8 cursor-pointer hover:text-zinc-800" onClick={onClick}>
+          <IconXFilled />
         </button>
 
-        <h1 className="text-zinc-700 dark:text-zinc-200 font-medium">Create New Purchase Oder</h1>
+        <h1 className="text-zinc-700 dark:text-zinc-200 text-xl font-medium">Create New Purchase Oder</h1>
 
-        <hr className="my-4 border-zinc-400/50" />
+        <hr className="my-6 border-zinc-400" />
 
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
           <div className="flex items-start gap-6">
@@ -128,7 +134,7 @@ export default function CreatePurchaseOrderForm({ className, onClick }) {
               ) : (
                 <div className="flex flex-col gap-3">
                   {fields.map((field, index) => {
-                    const item = items.find((itm) => itm.id === field.item_id);
+                    const item = itemByWarehouse.find((itm) => itm.id === field.item_id);
 
                     return (
                       <div key={field.id} className="flex items-center justify-between bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl p-3">
@@ -147,7 +153,7 @@ export default function CreatePurchaseOrderForm({ className, onClick }) {
                 </div>
               )}
 
-              <button type="button" onClick={() => setIsDetailFormOpen(true)} className="flex items-center justify-center gap-2 p-2 text-sm  bg-zinc-100 dark:bg-zinc-800 border border-zinc-400 dark:border-zinc-600 rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer">
+              <button type="button" disabled={!selectedWarehouseId} onClick={() => setIsDetailFormOpen(true)} className="flex items-center justify-center gap-2 p-2 text-sm  bg-zinc-100 dark:bg-zinc-800 border border-zinc-400 dark:border-zinc-600 rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer">
                 <IconPlus size={18} />
                 Add Item
               </button>
@@ -167,7 +173,7 @@ export default function CreatePurchaseOrderForm({ className, onClick }) {
         <div className={`fixed top-0 right-0 lg:w-1/2 w-full z-50 transition-all duration-300 ease-in-out origin-top ${isDetailFormOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"}`}>
           <AddOrderDetailForm
             className="h-screen overflow-y-auto"
-            items={items}
+            items={itemByWarehouse}
             onClick={() => setIsDetailFormOpen(false)}
             onSubmit={(data) => {
               append(data);

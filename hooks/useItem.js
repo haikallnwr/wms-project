@@ -23,7 +23,7 @@ export const useItemFetch = (id = null) => {
   };
 };
 
-export const useItemByWarehouse = (warehouseId) => {
+export const useItemByWarehouse = (warehouseId = null) => {
   const { itemByWarehouse, getItemByWarehouse, isFetching, fetchError } = useItemStore();
 
   useEffect(() => {

@@ -34,6 +34,10 @@ export const usePurchaseOrder = () => {
     setIsFormOpen(!isFormOpen);
   };
 
+  const closeForm = () => {
+    setIsFormOpen(false);
+  };
+
   const handleCreate = async (data) => {
     setIsLoading(true);
 
@@ -90,6 +94,7 @@ export const usePurchaseOrder = () => {
     handleMarkAsClosed,
     handleMarkAsProcessed,
     openForm,
+    closeForm,
     isFormOpen,
     isLoading,
   };

@@ -50,7 +50,7 @@ export const usePurchaseOrderStore = create((set) => ({
 
     try {
       const response = await purchaseOrderService.getDetail(id);
-      set({ isFetching: false, itemDetail: response.data });
+      set({ isFetching: false, purchaseOrderDetail: response.data });
     } catch (error) {
       const message = parsedError(error.response.data?.err);
       set({ fetchError: message, isFetching: false });

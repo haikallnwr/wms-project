@@ -6,7 +6,7 @@ import { IconX } from "@tabler/icons-react";
 import { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 
-export default function AddOrderDetailForm({ className, onClick, onSubmit, onSubmitAndAdd, items }) {
+export default function AddItemForm({ className, onClick, onSubmit, onSubmitAndAdd, items }) {
   const {
     control,
     register,
@@ -17,6 +17,7 @@ export default function AddOrderDetailForm({ className, onClick, onSubmit, onSub
     defaultValues: {
       item_id: 0,
       qty: 0,
+      remarks: "",
     },
   });
 
@@ -61,7 +62,7 @@ export default function AddOrderDetailForm({ className, onClick, onSubmit, onSub
               required
               options={items.map((item) => ({
                 label: item.item_name,
-                value: item.id,
+                value: item.item_id,
               }))}
               value={field.value}
               onChange={field.onChange}
@@ -91,7 +92,14 @@ export default function AddOrderDetailForm({ className, onClick, onSubmit, onSub
         <Input type="text" label="Remarks" placeholder="Add remarks for received items" required error={errors.remarks?.message} {...register("remarks")} />
 
         <div className="flex flex-col md:flex-row items-center gap-3 mt-2 text-sm">
-          <button type="button" onClick={onClick} className="order-3 md:order-1 w-full py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer">
+          <button
+            type="button"
+            onClick={() => {
+              onClick();
+              reset();
+            }}
+            className="order-3 md:order-1 w-full py-2 rounded-lg border border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer"
+          >
             Cancel
           </button>
 

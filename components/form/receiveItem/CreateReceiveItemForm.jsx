@@ -3,7 +3,7 @@
 import Input from "../../ui/input";
 import SelectCustom from "../../ui/select";
 import { IconX, IconLoader, IconClipboardListFilled, IconPlus, IconTrash } from "@tabler/icons-react";
-import { useForm, Controller, useFieldArray } from "react-hook-form";
+import { useForm, Controller, useFieldArray, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UseValidation } from "@/api/middleware/validation";
 import { useReceiveItem } from "@/hooks/useReceiveItem";
@@ -44,6 +44,13 @@ export default function CreateReceiveItemForm({ className, onClick }) {
     name: "items",
   });
 
+  const selectedPoId = useWatch({
+    control,
+    name: "purchase_order_id",
+  });
+
+  const { purchaseOrderDetail } = usePurchaseOrderFetch(selectedPoId);
+
   const onSubmit = async (data) => {
     const payload = {
       ...data,
@@ -59,7 +66,7 @@ export default function CreateReceiveItemForm({ className, onClick }) {
   };
 
   return (
-    <>
+    <div className="overflow-x-hidden">
       <div className={`relative bg-white dark:bg-zinc-800 mt-4 px-6 lg:px-16 py-12 rounded-lg ${className}`}>
         <button className="absolute top-4 right-8 cursor-pointer" onClick={onClick}>
           <IconX />
@@ -109,11 +116,12 @@ export default function CreateReceiveItemForm({ className, onClick }) {
                 <div className="flex flex-col items-center justify-center text-zinc-400 text-sm py-6">
                   <IconClipboardListFilled size={28} />
                   <p>Please add one or more item</p>
+                  <p>Note: select purchase order first before add item</p>
                 </div>
               ) : (
                 <div className="flex flex-col gap-3">
                   {fields.map((field, index) => {
-                    const item = items.find((itm) => itm.id === field.item_id);
+                    const item = purchaseOrderDetail?.order_details?.find((itm) => itm.item_id === field.item_id);
 
                     return (
                       <div key={field.id} className="flex items-center justify-between bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl p-3">
@@ -132,7 +140,7 @@ export default function CreateReceiveItemForm({ className, onClick }) {
                 </div>
               )}
 
-              <button type="button" onClick={() => setIsDetailFormOpen(true)} className="flex items-center justify-center gap-2 p-2 text-sm  bg-zinc-100 dark:bg-zinc-800 border border-zinc-400 dark:border-zinc-600 rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer">
+              <button type="button" disabled={!selectedPoId} onClick={() => setIsDetailFormOpen(true)} className="flex items-center justify-center gap-2 p-2 text-sm  bg-zinc-100 dark:bg-zinc-800 border border-zinc-400 dark:border-zinc-600 rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer">
                 <IconPlus size={18} />
                 Add Item
               </button>
@@ -152,7 +160,7 @@ export default function CreateReceiveItemForm({ className, onClick }) {
         <div className={`fixed top-0 right-0 lg:w-1/2 w-full z-50 transition-all duration-300 ease-in-out origin-top ${isDetailFormOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"}`}>
           <AddItemForm
             className="h-screen overflow-y-auto"
-            items={items}
+            items={purchaseOrderDetail?.order_details || []}
             onClick={() => setIsDetailFormOpen(false)}
             onSubmit={(data) => {
               append(data);
@@ -164,6 +172,6 @@ export default function CreateReceiveItemForm({ className, onClick }) {
           />
         </div>
       </div>
-    </>
+    </div>
   );
 }

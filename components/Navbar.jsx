@@ -129,19 +129,19 @@ export default function Navbar({ serverSession }) {
       `}
       >
         <ul className="flex flex-col md:flex-row md:items-center md:gap-2">
-          <li className={` md:py-2 md:border-b-2 ${pathname === "/home" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
+          <li onClick={() => setIsMenuOpen(false)} className={` md:py-2 md:border-b-2 ${pathname === "/home" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
             <Link href="/home" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/home" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
               <IconHome size={20} stroke={1.5} />
               <span>Home</span>
             </Link>
           </li>
-          <li className={` md:py-2 md:border-b-2 ${pathname === "/inventory" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
+          <li onClick={() => setIsMenuOpen(false)} className={` md:py-2 md:border-b-2 ${pathname === "/inventory" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
             <Link href="/inventory" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/inventory" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
               <IconForklift size={20} stroke={1.5} />
               <span>Inventory</span>
             </Link>
           </li>
-          <li className={` md:py-2 md:border-b-2 ${pathname === "/purchase-order" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
+          <li onClick={() => setIsMenuOpen(false)} className={` md:py-2 md:border-b-2 ${pathname === "/purchase-order" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
             <Link href="/purchase-order" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/purchase-order" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
               <IconCashRegister size={20} stroke={1.5} />
               <span>Purchase Order</span>
@@ -157,35 +157,35 @@ export default function Navbar({ serverSession }) {
             </button>
 
             <ul className={`md:block md:absolute w-full rounded-md md:mt-3 md:border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm  transition-all duration-300  ease-in-out origin-top ${isDropDown ? "opacity-100 scale-100 translate-y-0 visible max-h-100" : "opacity-0 scale-95 -translate-y-2 invisible max-h-0"}`}>
-              <li className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+              <li onClick={() => setIsMenuOpen(false)} className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link onClick={() => setIsDropDown(false)} href="/user" className="block w-full">
                   User
                 </Link>
               </li>
-              <li className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+              <li onClick={() => setIsMenuOpen(false)} className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link onClick={() => setIsDropDown(false)} href="/warehouse" className="block w-full">
                   Warehouse
                 </Link>
               </li>
-              <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+              <li onClick={() => setIsMenuOpen(false)} className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link onClick={() => setIsDropDown(false)} href="/supplier" className="block w-full">
                   Supplier
                 </Link>
               </li>
-              <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+              <li onClick={() => setIsMenuOpen(false)} className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link href="" className="block w-full">
                   Setting
                 </Link>
               </li>
             </ul>
           </li>
-          <li className={` md:py-2 md:border-b-2 ${pathname === "/items" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
+          <li onClick={() => setIsMenuOpen(false)} className={` md:py-2 md:border-b-2 ${pathname === "/items" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
             <Link href="/items" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/items" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
               <IconPackage size={20} stroke={1.5} />
               <span>Items</span>
             </Link>
           </li>
-          <li className={` md:py-2 md:border-b-2 ${pathname === "/receive-items" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
+          <li onClick={() => setIsMenuOpen(false)} className={` md:py-2 md:border-b-2 ${pathname === "/receive-items" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
             <Link href="/receive-items" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/receive-items" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
               <IconPackageImport size={20} stroke={1.5} />
               <span>Receive Items</span>
@@ -204,22 +204,22 @@ export default function Navbar({ serverSession }) {
             </button>
 
             <ul className={`md:absolute w-max rounded-md md:mt-3 md:border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm  transition-all duration-300  ease-in-out origin-top ${reportDropDown ? "opacity-100 scale-100 translate-y-0 visible max-h-100" : "opacity-0 scale-95 -translate-y-2 invisible max-h-0"}`}>
-              <li className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+              <li onClick={() => setIsMenuOpen(false)} className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link onClick={() => setReportDropDown(false)} href="/report/warehouse" className="block w-full">
                   Purchase Order by Warehouse
                 </Link>
               </li>
-              <li className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+              <li onClick={() => setIsMenuOpen(false)} className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link onClick={() => setReportDropDown(false)} href="/report/item" className="block w-full">
                   Purchase Order by Item
                 </Link>
               </li>
-              <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+              <li onClick={() => setIsMenuOpen(false)} className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link onClick={() => setReportDropDown(false)} href="/report/status" className="block w-full">
                   Purchase Order by Status
                 </Link>
               </li>
-              <li className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+              <li onClick={() => setIsMenuOpen(false)} className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link onClick={() => setReportDropDown(false)} href="/report/receive-item" className="block w-full">
                   Receive Items
                 </Link>

@@ -6,7 +6,7 @@ import { usePurchaseOrder } from "@/hooks/usePurchaseOrder";
 import CreatePurchaseOrderForm from "@/components/form/purchaseOrder/CreatePurchaseOrderForm";
 
 export default function PurchaseOrder() {
-  const { openForm, isFormOpen } = usePurchaseOrder();
+  const { openForm, isFormOpen, closeForm } = usePurchaseOrder();
 
   const onClickCreate = () => {
     openForm();
@@ -26,9 +26,7 @@ export default function PurchaseOrder() {
 
       {/* Form modal */}
       <div>
-        {isFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-transparent z-40" />}
-
-        <div className={`absolute top-13.5 md:top-35 xl:top-30 right-0 w-full overflow-x-hidden z-50 transition-all duration-300 ease-in-out origin-top ${isFormOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-100 translate-y-full"}`}>
+        <div className={`fixed top-0 right-0 w-full overflow-x-hidden z-100 transition-all duration-300 ease-in-out origin-bottom ${isFormOpen ? "scale-y-100 pointer-events-auto" : "scale-y-0 pointer-events-none"}`}>
           <CreatePurchaseOrderForm className="h-screen overflow-y-auto" onClick={onClickCreate} />
         </div>
       </div>
