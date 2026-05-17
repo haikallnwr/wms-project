@@ -15,8 +15,8 @@ export const useReceiveItemFetch = (id = null) => {
   }, [id, getAllReceiveItem, getReceiveItemDetail]);
 
   return {
-    isLoading: isFetching,
-    errorMsg: fetchError,
+    isFetching,
+    fetchError,
     receiveItems,
     receiveItemDetail,
     refetch: () => (id ? getReceiveItemDetail(id) : getAllReceiveItem()),
@@ -40,7 +40,7 @@ export const useReceiveItem = () => {
     const result = await createReceiveItem(data);
 
     if (result.success) {
-      toast.success("Successful", { description: "Receive Item successfuly created", position: "top-center" });
+      toast.success("Successful", { description: result.message || "Receive Item successfuly created", position: "top-center" });
       router.refresh();
     } else {
       toast.error("Failed", { description: result.error, position: "top-center" });

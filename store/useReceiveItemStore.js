@@ -14,7 +14,7 @@ export const useReceiveItemStore = create((set) => ({
       const response = await receiveItemService.create(body);
       const allReceiveItem = await receiveItemService.getAll();
       set({ receiveItems: allReceiveItem.data });
-      return { success: true, data: response.data };
+      return { success: true, data: response.data, message: response.metadata.mesg };
     } catch (error) {
       const message = parsedError(error.response.data?.err);
       return { success: false, error: message };

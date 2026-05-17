@@ -11,8 +11,8 @@ export const useInventoryFetch = () => {
   }, [getAllUsedItem]);
 
   return {
-    isLoading: isFetching,
-    errorMsg: fetchError,
+    isFetching,
+    fetchError,
     usedItems,
     refetch: () => getAllUsedItem(),
   };

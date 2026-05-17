@@ -4,6 +4,7 @@ import Link from "next/link";
 import { IconPlus } from "@tabler/icons-react";
 import { useItem } from "@/hooks/useItem";
 import AddUsedItemForm from "@/components/form/AddUsedItemForm";
+import UsedItemTable from "@/components/table/UsedItemTable";
 
 export default function Items() {
   const { openForm, isFormOpen } = useItem();
@@ -24,11 +25,12 @@ export default function Items() {
         </Link>
       </div>
 
+      <UsedItemTable />
+
       {/* Form modal */}
       <div className="">
         {isFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-zinc-400/20 backdrop-blur-xs z-100" />}
 
-       
         <div className={`fixed top-0 right-0 w-full lg:w-1/2 z-100 transition-all duration-300 ease-in-out origin-right ${isFormOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"}`}>
           <AddUsedItemForm className="h-screen overflow-y-auto" onClick={onClickCreate} />
         </div>

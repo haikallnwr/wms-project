@@ -68,7 +68,7 @@ export default function CreateReceiveItemForm({ className, onClick }) {
   return (
     <div className="overflow-x-hidden">
       <div className={`relative bg-white dark:bg-zinc-800 px-6 lg:px-16 py-12 rounded-lg ${className}`}>
-        <button className="absolute top-8 right-8 cursor-pointer hover:text-zinc-800" onClick={onClick}>
+        <button className="absolute top-8 right-8 cursor-pointer hover:text-zinc-800 dark:hover:text-zinc-300" onClick={onClick}>
           <IconX />
         </button>
 

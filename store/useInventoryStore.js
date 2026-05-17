@@ -20,7 +20,7 @@ export const useInventoryStore = create((set) => ({
     }
   },
 
-  getAllUseditem: async () => {
+  getAllUsedItem: async () => {
     set({ isFetching: true, fetchError: null });
     try {
       const response = await inventoryService.getAll();

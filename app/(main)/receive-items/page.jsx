@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { IconPlus } from "@tabler/icons-react";
 import { useReceiveItem } from "@/hooks/useReceiveItem";
+import ReceiveItemTable from "@/components/table/ReceiveItemTable";
 
 import CreateReceiveItemForm from "@/components/form/receiveItem/CreateReceiveItemForm";
 
@@ -24,6 +25,8 @@ export default function PurchaseOrder() {
           Create Receive Item
         </Link>
       </div>
+
+      <ReceiveItemTable />
 
       {/* Form modal */}
 

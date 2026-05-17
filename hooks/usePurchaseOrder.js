@@ -15,8 +15,8 @@ export const usePurchaseOrderFetch = (id = null) => {
   }, [id, getAllPurchaseOrder, getPurchaseOrderDetail]);
 
   return {
-    isLoading: isFetching,
-    errorMsg: fetchError,
+    isFetching,
+    fetchError,
     purchaseOrders,
     purchaseOrderDetail,
     refetch: () => (id ? getPurchaseOrderDetail(id) : getAllPurchaseOrder()),

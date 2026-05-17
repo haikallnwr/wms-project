@@ -5,7 +5,7 @@ import { IconPlus } from "@tabler/icons-react";
 import { useItem } from "@/hooks/useItem";
 import { useCategory, useCategoryFetch } from "@/hooks/useCategory";
 import CreateItemForm from "@/components/form/CreateItemForm";
-import ItemsTable from "@/components/table/itemsTable";
+import ItemsTable from "@/components/table/ItemsTable";
 
 export default function Items() {
   const { isFormOpen, closeForm, openForm, handleCreate, isLoadingItem } = useItem();

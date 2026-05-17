@@ -4,6 +4,7 @@ import Link from "next/link";
 import { IconPlus } from "@tabler/icons-react";
 import { usePurchaseOrder } from "@/hooks/usePurchaseOrder";
 import CreatePurchaseOrderForm from "@/components/form/purchaseOrder/CreatePurchaseOrderForm";
+import PurchaseOrderTable from "@/components/table/PurchaseOrderTable";
 
 export default function PurchaseOrder() {
   const { openForm, isFormOpen, closeForm } = usePurchaseOrder();
@@ -23,6 +24,8 @@ export default function PurchaseOrder() {
           Create Purchasae Order
         </Link>
       </div>
+
+      <PurchaseOrderTable />
 
       {/* Form modal */}
       <div>
