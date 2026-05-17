@@ -32,6 +32,16 @@ export const useItemStore = create((set) => ({
     }
   },
 
+  deactiveItem: async (id) => {
+    try {
+      const response = await itemService.deactivate(id);
+      return { success: true, data: response.data, message: response.metadata.msg };
+    } catch (error) {
+      const message = parsedError(error.response.data?.err);
+      return { success: false, error: message };
+    }
+  },
+
   getItemDetail: async (id) => {
     set({ isFetching: true, fetchError: null, itemDetail: null });
 

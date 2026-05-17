@@ -67,14 +67,14 @@ export default function CreateReceiveItemForm({ className, onClick }) {
 
   return (
     <div className="overflow-x-hidden">
-      <div className={`relative bg-white dark:bg-zinc-800 mt-4 px-6 lg:px-16 py-12 rounded-lg ${className}`}>
-        <button className="absolute top-4 right-8 cursor-pointer" onClick={onClick}>
+      <div className={`relative bg-white dark:bg-zinc-800 px-6 lg:px-16 py-12 rounded-lg ${className}`}>
+        <button className="absolute top-8 right-8 cursor-pointer hover:text-zinc-800" onClick={onClick}>
           <IconX />
         </button>
 
-        <h1 className="text-zinc-700 dark:text-zinc-200 font-medium">Create New Receive Items</h1>
+        <h1 className="text-zinc-700 dark:text-zinc-200 text-xl font-medium">Create New Receive Items</h1>
 
-        <hr className="my-4 border-zinc-400/50" />
+        <hr className="my-6 border-zinc-400" />
 
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
           <div className="flex items-start gap-6">
@@ -116,7 +116,6 @@ export default function CreateReceiveItemForm({ className, onClick }) {
                 <div className="flex flex-col items-center justify-center text-zinc-400 text-sm py-6">
                   <IconClipboardListFilled size={28} />
                   <p>Please add one or more item</p>
-                  <p>Note: select purchase order first before add item</p>
                 </div>
               ) : (
                 <div className="flex flex-col gap-3">

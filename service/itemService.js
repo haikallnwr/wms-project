@@ -28,8 +28,8 @@ export const itemService = {
     return response.data;
   },
 
-  update: async (id) => {
-    const response = await api.put(`${url}update/${id}`);
+  update: async (id, body) => {
+    const response = await api.put(`${url}update/${id}`, body);
     return response.data;
   },
 };

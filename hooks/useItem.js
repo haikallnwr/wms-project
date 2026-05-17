@@ -15,8 +15,8 @@ export const useItemFetch = (id = null) => {
   }, [id, getAllItem, getItemDetail]);
 
   return {
-    isLoading: isFetching,
-    errorMsg: fetchError,
+    isFetching,
+    fetchError,
     items,
     itemDetail,
     refetch: () => (id ? getItemDetail(id) : getAllItem()),
@@ -41,18 +41,36 @@ export const useItemByWarehouse = (warehouseId = null) => {
 };
 
 export const useItem = () => {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingItem, setIsLoadingItem] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isConfirmDeactive, setIsConfirmDeactive] = useState(false);
+  const [selectedItem, setSelectedItem] = useState(null);
   const router = useRouter();
 
-  const { createItem, updateItem } = useItemStore();
+  const { createItem, updateItem, deactiveItem } = useItemStore();
 
-  const openForm = () => {
-    setIsFormOpen(!isFormOpen);
+  const deactivateConfirm = (item) => {
+    setSelectedItem(item);
+    setIsConfirmDeactive(true);
+  };
+
+  const CloseConfirm = (item) => {
+    setSelectedItem(null);
+    setIsConfirmDeactive(false);
+  };
+
+  const openForm = (item = null) => {
+    setSelectedItem(item);
+    setIsFormOpen(true);
+  };
+
+  const closeForm = () => {
+    setSelectedItem();
+    setIsFormOpen(false);
   };
 
   const handleCreate = async (data) => {
-    setIsLoading(true);
+    setIsLoadingItem(true);
 
     const result = await createItem(data);
 
@@ -63,13 +81,13 @@ export const useItem = () => {
       toast.error("Failed", { description: result.error || "Failed to create item", position: "top-center" });
     }
 
-    setIsLoading(false);
+    setIsLoadingItem(false);
 
     return result.success;
   };
 
   const handleUpdate = async (id, data) => {
-    setIsLoading(true);
+    setIsLoadingItem(true);
 
     const result = await updateItem(id, data);
 
@@ -80,16 +98,39 @@ export const useItem = () => {
       toast.error("Failed", { description: result.error || "Failed to update item", position: "top-center" });
     }
 
-    setIsLoading(false);
+    setIsLoadingItem(false);
 
+    return result.success;
+  };
+
+  const handledeactive = async (id) => {
+    setIsLoadingItem(true);
+
+    const result = await deactiveItem(id);
+
+    if (result.success) {
+      toast.success("Successful", { description: result.message, position: "top-center" });
+    } else {
+      toast.error("Failed", { description: result.error || "Failed to deactivate item", position: "top-center" });
+    }
+
+    setIsLoadingItem(false);
+    setIsConfirmDeactive(false);
+    setSelectedItem(null);
     return result.success;
   };
 
   return {
     handleCreate,
     handleUpdate,
+    handledeactive,
+    deactivateConfirm,
+    CloseConfirm,
+    isConfirmDeactive,
+    selectedItem,
+    closeForm,
     openForm,
     isFormOpen,
-    isLoading,
+    isLoadingItem,
   };
 };

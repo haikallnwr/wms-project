@@ -52,7 +52,7 @@ export default function Navbar({ serverSession }) {
   return (
     <nav className="relative flex flex-col justify-between text-md bg-white dark:bg-zinc-800 z-99">
       {/* First Row Navbar*/}
-      <div className="flex justify-between items-center px-4 md:px-12 xl:px-16  py-4 border-b border-gray-200 dark:border-zinc-700">
+      <div className="flex justify-between items-center px-4 md:px-12 xl:px-18  py-4 border-b border-gray-200 dark:border-zinc-700">
         <div>
           <a href="" className="hidden md:flex items-center gap-2">
             <IconRollercoasterFilled size={26} />

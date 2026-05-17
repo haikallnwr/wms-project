@@ -27,7 +27,7 @@ export default function PurchaseOrder() {
 
       {/* Form modal */}
 
-      <div className={`fixed top-13.5 md:top-35 xl:top-30 right-0 w-full z-50 transition-all duration-300 ease-in-out origin-bottom ${isFormOpen ? "opacity-100 scale-100 scale-y-100 pointer-events-auto" : "opacity-0 scale-y-0 pointer-events-none"}`}>
+      <div className={`fixed top-0 right-0 w-full z-100 transition-all duration-300 ease-in-out origin-bottom ${isFormOpen ? "opacity-100 scale-100 scale-y-100 pointer-events-auto" : "opacity-0 scale-y-0 pointer-events-none"}`}>
         <CreateReceiveItemForm className="h-screen overflow-y-auto" onClick={onClickCreate} />
       </div>
     </>

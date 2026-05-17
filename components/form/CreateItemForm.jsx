@@ -3,21 +3,24 @@
 import Input from "../ui/input";
 import SelectCustom from "../ui/select";
 import MultiSelect from "../ui/multiSelect";
-import TextArea from "../ui/textarea";
 import { IconX, IconLoader } from "@tabler/icons-react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UseValidation } from "@/api/middleware/validation";
-import { useItem } from "@/hooks/useItem";
+import { useItem, useItemFetch } from "@/hooks/useItem";
 import { useCategoryFetch } from "@/hooks/useCategory";
 import { useWarehouseFetch } from "@/hooks/useWarehouse";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-export default function CreateItemForm({ className, onClick }) {
-  const { handleCreate, isLoading, refetch } = useItem();
+export default function CreateItemForm({ className, onClick, mode = "create", item = null, handleCreate, handleUpdate, isLoading }) {
   const { category } = useCategoryFetch();
   const { warehouses } = useWarehouseFetch();
   const router = useRouter();
+
+  const isUpdate = mode === "update";
+
+  const { itemDetail } = useItemFetch(isUpdate ? item?.id : null);
 
   const {
     register,
@@ -39,20 +42,35 @@ export default function CreateItemForm({ className, onClick }) {
     mode: "onChange",
   });
 
+  useEffect(() => {
+    if (isUpdate && itemDetail) {
+      reset({
+        item_name: itemDetail.item_name,
+        item_brand: itemDetail.item_brand,
+        sku: itemDetail.sku,
+        uom: itemDetail.uom,
+        begin_stock: itemDetail.begin_stock,
+        category_id: itemDetail.category_id,
+        warehouse_ids: itemDetail.warehouses.map((w) => w.warehouse_id),
+      });
+    }
+  }, [itemDetail, isUpdate, reset]);
+
   const onSubmit = async (data) => {
-    const isSuccess = await handleCreate(data);
+    const isSuccess = isUpdate ? await handleUpdate(item.id, data) : await handleCreate(data);
 
     if (isSuccess) {
       reset();
       router.refresh();
+      onClick();
     }
   };
   return (
     <div className={` bg-white dark:bg-zinc-800 px-6 lg:px-16 py-12 rounded-lg ${className}`}>
-      <button className="absolute top-4 right-8 cursor-pointer" onClick={onClick}>
+      <button className="absolute top-8 right-8 cursor-pointer hover:text-zinc-800" onClick={onClick}>
         <IconX />
       </button>
-      <h1 className="text-zinc-700 dark:text-zinc-200 font-medium">Create New Item</h1>
+      <h1 className="text-zinc-700 dark:text-zinc-200 font-medium"> {isUpdate ? "Update Item" : "Create New Item"}</h1>
       <hr className="my-4 border-zinc-400/50" />
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
         <Input type="text" label="Item Name" placeholder="Input item name" required error={errors.item_name?.message} {...register("item_name")} />

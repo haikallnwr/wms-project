@@ -26,10 +26,10 @@ export default function Items() {
 
       {/* Form modal */}
       <div className="">
-        {isFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-zinc-400/20 backdrop-blur-xs z-40" />}
+        {isFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-zinc-400/20 backdrop-blur-xs z-100" />}
 
-        {/* <div className={`absolute top-17.5 md:top-39 xl:top-34 right-0 w-full lg:w-1/2 z-50 transition-all duration-300 ease-in-out origin-right ${isFormOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"}`}> */}
-        <div className={`absolute top-17.5 md:top-39 xl:top-34 right-0 w-full lg:w-1/2 z-50 transition-all duration-300 ease-in-out origin-right ${isFormOpen ? "opacity-100 scale-x-100 pointer-events-auto" : "opacity-0 scale-x-0  pointer-events-none"}`}>
+       
+        <div className={`fixed top-0 right-0 w-full lg:w-1/2 z-100 transition-all duration-300 ease-in-out origin-right ${isFormOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"}`}>
           <AddUsedItemForm className="h-screen overflow-y-auto" onClick={onClickCreate} />
         </div>
       </div>

@@ -8,9 +8,8 @@ import CreateItemForm from "@/components/form/CreateItemForm";
 import ItemsTable from "@/components/table/itemsTable";
 
 export default function Items() {
-  const { openForm, isFormOpen } = useItem();
-  const { handleCreate, handleUpdate } = useCategory();
-  const { isLoading, errorMsg, category } = useCategoryFetch();
+  const { isFormOpen, closeForm, openForm, handleCreate, isLoadingItem } = useItem();
+  const { category } = useCategoryFetch();
 
   const onClickCreate = () => {
     openForm();
@@ -28,7 +27,7 @@ export default function Items() {
         </Link>
       </div>
 
-      <div className="flex items-center gap-2">
+      {/* <div className="flex items-center gap-2">
         {category.length > 0 ? (
           category.map((cat) => (
             <p className="p-2" key={cat.id}>
@@ -38,16 +37,16 @@ export default function Items() {
         ) : (
           <p className="text-zinc-400">No category available</p>
         )}
-      </div>
+      </div> */}
 
       <ItemsTable />
 
       {/* Form modal */}
 
-      {isFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-zinc-400/20 backdrop-blur-xs z-50" />}
+      {isFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-zinc-400/20 backdrop-blur-xs z-100" />}
 
-      <div className={`absolute top-0 bottom-0 -right-16 w-full lg:w-1/2 z-50 transition-all duration-300 ease-in-out origin-right ${isFormOpen ? "opacity-100 scale-x-100 pointer-events-auto" : "opacity-0 scale-x-0  pointer-events-none"}`}>
-        <CreateItemForm className="h-full overflow-y-auto" onClick={onClickCreate} />
+      <div className={`fixed top-0 bottom-0 right-0 w-full lg:w-1/2 z-100 transition-all duration-300 ease-in-out origin-right ${isFormOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"}`}>
+        <CreateItemForm className="h-full overflow-y-auto" onClick={closeForm} handleCreate={handleCreate} isLoading={isLoadingItem} />
       </div>
     </div>
   );

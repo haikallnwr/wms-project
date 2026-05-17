@@ -38,7 +38,7 @@ export default function RegisterUserForm({ className, onClick }) {
   };
   return (
     <div className={` bg-white dark:bg-zinc-800 px-6 lg:px-16 py-12 rounded-xl ${className}`}>
-      <button className="absolute top-4 right-8 cursor-pointer" onClick={onClick}>
+      <button className="absolute top-8 right-8 cursor-pointer hover:text-zinc-800" onClick={onClick}>
         <IconX />
       </button>
       <h1 className="text-zinc-700 dark:text-zinc-200 font-medium">Register New User</h1>

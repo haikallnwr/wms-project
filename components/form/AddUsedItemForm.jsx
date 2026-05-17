@@ -12,7 +12,7 @@ import { useItemFetch } from "@/hooks/useItem";
 import { useWarehouseFetch } from "@/hooks/useWarehouse";
 import { useRouter } from "next/navigation";
 
-export default function CreateItemForm({ className, onClick }) {
+export default function AddUsedItemForm({ className, onClick }) {
   const { handleCreate, isLoading, refetch } = useInventory();
   const { items } = useItemFetch();
   const { warehouses } = useWarehouseFetch();
@@ -45,8 +45,8 @@ export default function CreateItemForm({ className, onClick }) {
     }
   };
   return (
-    <div className={`relative bg-white dark:bg-zinc-800 px-6 lg:px-16 py-12 rounded-lg ${className}`}>
-      <button className="absolute top-4 right-8 cursor-pointer" onClick={onClick}>
+    <div className={`relative bg-white dark:bg-zinc-800 px-6 lg:px-16 py-12 rounded-xl ${className}`}>
+      <button className="absolute top-4 right-8 cursor-pointer hover:text-zinc-800" onClick={onClick}>
         <IconX />
       </button>
       <h1 className="text-zinc-700 dark:text-zinc-200 font-medium">Create New Item</h1>

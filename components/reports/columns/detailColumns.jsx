@@ -83,9 +83,9 @@ export const detailColumns = [
           </button>
 
           {open && (
-            <div className="mt-2 border border-gray-200 rounded-lg overflow-hidden">
+            <div className="mt-2 border border-gray-200 rounded-lg overflow-hidden w-max">
               {items.map((item, i) => (
-                <div key={i} className={`flex items-center justify-between px-3 py-2 text-[12px] ${i < items.length - 1 ? "border-b border-gray-100" : ""}`}>
+                <div key={i} className={`flex items-center justify-between px-3 py-2 gap-2 text-[12px] ${i < items.length - 1 ? "border-b border-gray-100" : ""}`}>
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[11px] text-gray-400 bg-gray-50 border border-gray-200 px-1.5 py-0.5 rounded">{item.sku}</span>
                     <span className="text-gray-700">{item.item_name}</span>
