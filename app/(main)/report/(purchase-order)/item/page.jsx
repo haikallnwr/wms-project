@@ -72,11 +72,11 @@ export default function ReportPurchaseOrderByItemPage() {
         )}
         {shouldFetch && !error && (
           <div className="space-y-8">
-            <div className="border rounded-2xl overflow-hidden">
-              <div className="px-6 py-5 border-b flex items-center justify-between">
+            <div className="border border-zinc-300 dark:border-zinc-700 rounded-2xl overflow-hidden bg-zinc-50">
+              <div className="px-6 py-5 border-b border-zinc-300 dark:border-zinc-700 flex items-center justify-between">
                 <div>
-                  <h2 className="text-lg font-semibold">Summary</h2>
-                  <p className="text-sm text-gray-500 mt-1">Purchase order summary by item</p>
+                  <h2 className="text-lg font-medium text-zinc-700 dark:text-zinc-200">Summary</h2>
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Purchase order summary by item</p>
                 </div>
 
                 {isLoading && <span className="text-sm text-blue-600">Reloading...</span>}
@@ -86,11 +86,11 @@ export default function ReportPurchaseOrderByItemPage() {
               </div>
             </div>
 
-            <div className="border rounded-2xl overflow-hidden">
-              <div className="px-6 py-5 border-b flex items-center justify-between">
+            <div className="border rounded-2xl border-zinc-300 dark:border-zinc-700 overflow-hidden bg-zinc-50">
+              <div className="px-6 py-5 border-b border-zinc-300 dark:border-zinc-700 flex items-center justify-between">
                 <div>
-                  <h2 className="text-lg font-semibold">Detail</h2>
-                  <p className="text-sm text-gray-500 mt-1">Complete purchase order transaction detail</p>
+                  <h2 className="text-lg font-medium text-zinc-700 dark:text-zinc-200">Detail</h2>
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Complete purchase order transaction detail</p>
                 </div>
                 {isLoading && <span className="text-sm text-blue-600">Reloading...</span>}
               </div>
@@ -101,8 +101,6 @@ export default function ReportPurchaseOrderByItemPage() {
           </div>
         )}
       </div>
-
-      {/* Form modal - same pattern as items page */}
 
       {isFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-zinc-400/20 backdrop-blur-xs z-100" />}
 

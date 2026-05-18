@@ -1,10 +1,19 @@
 import React from "react";
 import { Package } from "lucide-react";
+import StatusBadge from "@/components/ui/StatusBadge";
+import { getStatusConfig } from "@/lib/statusConfig";
 
 export const detailColumns = [
   {
     accessorKey: "code",
     header: "Code",
+    cell: ({ row }) => {
+      return (
+        <span className="font-mono text-xs bg-zinc-100 dark:bg-zinc-700/50 border border-zinc-200 dark:border-zinc-600 text-zinc-500 dark:text-zinc-300 px-2 py-1 rounded">
+          {row.original.code}
+        </span>
+      );
+    },
   },
   {
     accessorKey: "supplier_name",
@@ -19,52 +28,8 @@ export const detailColumns = [
     header: "Status",
     cell: ({ row }) => {
       const status = row.original.status;
-      const config = {
-        CLOSED: {
-          bg: "bg-red-100",
-          text: "text-red-700",
-          border: "border-red-300",
-          dot: "bg-red-400",
-          label: "CLOSED",
-        },
-        CREATED: {
-          bg: "bg-blue-100",
-          text: "text-blue-700",
-          border: "border-blue-300",
-          dot: "bg-blue-400",
-          label: "CREATED",
-        },
-        COMPLETED: {
-          bg: "bg-teal-100",
-          text: "text-teal-700",
-          border: "border-teal-300",
-          dot: "bg-teal-400",
-          label: "COMPLETED",
-        },
-        PROCESSED: {
-          bg: "bg-yellow-100",
-          text: "text-yellow-700",
-          border: "border-yellow-300",
-          dot: "bg-yellow-400",
-          label: "PROCESSED",
-        },
-        PARTIAL_RECEIVED: {
-          bg: "bg-orange-100",
-          text: "text-orange-700",
-          border: "border-orange-300",
-          dot: "bg-orange-400",
-          label: "PARTIAL RECEIVED",
-        },
-      };
 
-      const c = config[status?.toUpperCase()];
-
-      return (
-        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium border ${c.bg} ${c.text} ${c.border}`}>
-          <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
-          {c.label}
-        </span>
-      );
+      return <StatusBadge config={getStatusConfig("purchaseOrder", status?.toUpperCase())} />;
     },
   },
   {
@@ -87,7 +52,7 @@ export const detailColumns = [
               {items.map((item, i) => (
                 <div key={i} className={`flex items-center justify-between px-3 py-2 gap-2 text-[12px] ${i < items.length - 1 ? "border-b border-gray-100" : ""}`}>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[11px] text-gray-400 bg-gray-50 border border-gray-200 px-1.5 py-0.5 rounded">{item.sku}</span>
+                    <span className="font-mono text-xs bg-zinc-100 dark:bg-zinc-700/50 border border-zinc-200 dark:border-zinc-600 text-zinc-500 dark:text-zinc-300 px-2 py-1 rounded">{item.sku}</span>
                     <span className="text-gray-700">{item.item_name}</span>
                   </div>
                   <span className="text-gray-600 bg-gray-50 px-2 py-0.5 rounded font-medium">{item.order_qty}</span>

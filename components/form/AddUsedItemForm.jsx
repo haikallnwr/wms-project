@@ -45,7 +45,7 @@ export default function AddUsedItemForm({ className, onClick }) {
     }
   };
   return (
-    <div className={`relative bg-white dark:bg-zinc-800 px-6 lg:px-16 py-12 rounded-xl ${className}`}>
+    <div className={`relative bg-zinc-50 dark:bg-zinc-800 px-6 lg:px-16 py-12 rounded-xl ${className}`}>
       <button className="absolute top-4 right-8 cursor-pointer hover:text-zinc-800 dark:hover:text-zinc-300" onClick={onClick}>
         <IconX />
       </button>

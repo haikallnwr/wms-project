@@ -71,11 +71,11 @@ export default function ReportReceiveItem() {
         )}
         {shouldFetch && !error && (
           <div className="space-y-8">
-            <div className="border rounded-2xl overflow-hidden">
-              <div className="px-6 py-5 border-b flex items-center justify-between">
+            <div className="border rounded-2xl border-zinc-300 dark:border-zinc-700 overflow-hidden bg-zinc-50">
+              <div className="px-6 py-5 border-b border-zinc-300 dark:border-zinc-700 flex items-center justify-between">
                 <div>
-                  <h2 className="text-lg font-semibold">Detail</h2>
-                  <p className="text-sm text-gray-500 mt-1">Detail receive items have been created</p>
+                  <h2 className="text-lg font-medium text-zinc-700 dark:text-zinc-200">Detail</h2>
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Detail receive items have been created</p>
                 </div>
                 {isLoading && <span className="text-sm text-blue-600">Reloading...</span>}
               </div>

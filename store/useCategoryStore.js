@@ -44,7 +44,8 @@ export const useCategoryStore = create((set) => ({
   getAllCategory: async () => {
     try {
       const response = await categoryService.getAll();
-      set({ category: response.data, isFetching: false });
+      const activeCategory = response.data.filter((category) => category.isActive === true);
+      set({ category: activeCategory, isFetching: false });
     } catch (error) {
       const message = parsedError(error.response?.err);
       set({ isFetching: false, fetchError: message });

@@ -29,7 +29,7 @@ export default function PurchaseOrderTable() {
           <table className="w-full text-sm min-w-250">
             <thead className="border-b border-zinc-300 dark:border-zinc-700 bg-zinc-50 text-zinc-700 dark:text-zinc-200 dark:bg-zinc-800">
               <tr className="text-left uppercase">
-                <th className="py-6 px-6 font-medium">Code</th>
+                <th className="py-6 px-6 font-medium">Purchase Code</th>
                 <th className="py-6 px-4 font-medium">Warehouse Name</th>
                 <th className="py-6 px-4 font-medium">Supplier Name</th>
                 <th className="py-6 px-4 font-medium">Status</th>
@@ -39,7 +39,7 @@ export default function PurchaseOrderTable() {
 
             <tbody>
               {purchaseOrders.map((po, index) => (
-                <tr key={po.id} className={`bg-white dark:bg-zinc-800 hover:bg-zinc-100/50 dark:hover:bg-zinc-600/25 transition-colors text-left border-b border-zinc-200 dark:border-zinc-700/50 `}>
+                <tr key={po.id} className={`bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100/50 dark:hover:bg-zinc-600/25 transition-colors text-left border-b border-zinc-200 dark:border-zinc-700/50 `}>
                   <td className="py-3 px-4 font-medium">
                     <span className="font-mono text-xs bg-zinc-100 dark:bg-zinc-700/50 border border-zinc-200 dark:border-zinc-600 text-zinc-500 dark:text-zinc-300 px-2 py-1 rounded">{po.code}</span>
                   </td>
@@ -103,7 +103,7 @@ export default function PurchaseOrderTable() {
             title={confirmAction === "processed" ? "Mark as Processed" : "Mark as Closed"}
             message={`Are you sure you want to mark "${selectedPO?.code}" as ${confirmAction}?`}
             onCancel={closeConfirm}
-            onConfirm={() => confirmAction === "processed" ? handleMarkAsProcessed(selectedPO?.id) : handleMarkAsClosed(selectedPO?.id)}
+            onConfirm={() => (confirmAction === "processed" ? handleMarkAsProcessed(selectedPO?.id) : handleMarkAsClosed(selectedPO?.id))}
             confirmLabel={confirmAction === "processed" ? "Mark Processed" : "Mark Closed"}
             variant={confirmAction === "processed" ? "amber" : "rose"}
           />

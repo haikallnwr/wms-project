@@ -58,7 +58,8 @@ export const useItemStore = create((set) => ({
     set({ isFetching: true, fetchError: null });
     try {
       const response = await itemService.getAll();
-      set({ items: response.data, isFetching: false });
+      const activeItem = response.data.filter((item) => item.isActive === true);
+      set({ items: activeItem, isFetching: false });
     } catch (error) {
       const message = parsedError(error.response.data?.err);
       set({ isFetching: false, fetchError: message });

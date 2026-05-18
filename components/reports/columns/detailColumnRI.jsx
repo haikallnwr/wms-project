@@ -7,9 +7,9 @@ export const detailColumnsReceiveItem = [
         cell: ({ row }) => {
             const receive_code = row.original.receive_code
             return (
-                <p className="font-semibold  text-blue-600">
+                <span className="font-mono text-xs bg-zinc-100 dark:bg-zinc-700/50 border border-zinc-200 dark:border-zinc-600 text-zinc-500 dark:text-zinc-300 px-2 py-1 rounded">
                     {receive_code}
-                </p >
+                </span>
             )
         }
     },
@@ -19,9 +19,9 @@ export const detailColumnsReceiveItem = [
         cell: ({ row }) => {
             const purchase_code = row.original.purchase_code
             return (
-                <p className="font-semibold text-blue-600" >
+                <span className="font-mono text-xs bg-zinc-100 dark:bg-zinc-700/50 border border-zinc-200 dark:border-zinc-600 text-zinc-500 dark:text-zinc-300 px-2 py-1 rounded">
                     {purchase_code}
-                </p>
+                </span>
             )
         }
     },

@@ -9,6 +9,7 @@ import WarehouseCell from "../ui/warehouseCell";
 import { useInventoryFetch } from "@/hooks/useInventory";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { getStatusConfig } from "@/lib/statusConfig";
+import { formatDate } from "@/lib/helper";
 
 export default function UsedItemTable() {
   const { usedItems, isFetching } = useInventoryFetch();
@@ -41,19 +42,21 @@ export default function UsedItemTable() {
                 <th className="py-6 px-4 font-medium">Warehouse Name</th>
                 <th className="py-6 px-4 font-medium">Quantity</th>
                 <th className="py-6 px-4 font-medium">Reason</th>
+                <th className="py-6 px-4 font-medium">Date</th>
                 <th className="py-6 px-4 font-medium">Remarks</th>
               </tr>
             </thead>
 
             <tbody>
               {usedItems.map((ui) => (
-                <tr key={ui.id} className={`bg-white dark:bg-zinc-800 hover:bg-zinc-100/50 dark:hover:bg-zinc-600/25 transition-colors text-left border-b border-zinc-200 dark:border-zinc-700/50 `}>
+                <tr key={ui.id} className={`bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100/50 dark:hover:bg-zinc-600/25 transition-colors text-left border-b border-zinc-200 dark:border-zinc-700/50 `}>
                   <td className="py-3 px-6">{ui.item_name}</td>
                   <td className="py-3 px-4">{ui.warehouse_name}</td>
                   <td className="py-3 px-4">{ui.qty}</td>
                   <td className="py-3 px-4">
                     <StatusBadge config={getStatusConfig("usedItem", ui.reason)} />
                   </td>
+                  <td className="py-3 px-4">{formatDate(ui.created_at)}</td>
                   <td className="py-3 px-4">{ui.remarks}</td>
                 </tr>
               ))}
