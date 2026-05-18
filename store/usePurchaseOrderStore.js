@@ -25,7 +25,7 @@ export const usePurchaseOrderStore = create((set) => ({
     try {
       const response = await purchaseOrderService.markAsClosed(id);
       const allPurchaseOrder = await purchaseOrderService.getAll();
-      set({ PurchaseOrders: allPurchaseOrder.data });
+      set({ purchaseOrders: allPurchaseOrder.data });
       return { success: true, data: response.data };
     } catch (error) {
       const message = parsedError(error.response.data?.err);
@@ -37,7 +37,7 @@ export const usePurchaseOrderStore = create((set) => ({
     try {
       const response = await purchaseOrderService.markAsProcessed(id);
       const allPurchaseOrder = await purchaseOrderService.getAll();
-      set({ PurchaseOrders: allPurchaseOrder.data });
+      set({ purchaseOrders: allPurchaseOrder.data });
       return { success: true, data: response.data };
     } catch (error) {
       const message = parsedError(error.response.data?.err);

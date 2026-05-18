@@ -7,6 +7,8 @@ import CreateItemForm from "../form/CreateItemForm";
 import DeactivateConfirmation from "../ui/deactiveConfirmation";
 import WarehouseCell from "../ui/warehouseCell";
 import { useInventoryFetch } from "@/hooks/useInventory";
+import StatusBadge from "@/components/ui/StatusBadge";
+import { getStatusConfig } from "@/lib/statusConfig";
 
 export default function UsedItemTable() {
   const { usedItems, isFetching } = useInventoryFetch();
@@ -49,7 +51,9 @@ export default function UsedItemTable() {
                   <td className="py-3 px-6">{ui.item_name}</td>
                   <td className="py-3 px-4">{ui.warehouse_name}</td>
                   <td className="py-3 px-4">{ui.qty}</td>
-                  <td className="py-3 px-4">{ui.reason}</td>
+                  <td className="py-3 px-4">
+                    <StatusBadge config={getStatusConfig("usedItem", ui.reason)} />
+                  </td>
                   <td className="py-3 px-4">{ui.remarks}</td>
                 </tr>
               ))}

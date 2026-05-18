@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { IconPlus } from "@tabler/icons-react";
-import { useItem } from "@/hooks/useItem";
+import { useInventory } from "@/hooks/useInventory";
 import AddUsedItemForm from "@/components/form/AddUsedItemForm";
 import UsedItemTable from "@/components/table/UsedItemTable";
 
 export default function Items() {
-  const { openForm, isFormOpen } = useItem();
+  const { openForm, isFormOpen } = useInventory();
 
   const onClickCreate = () => {
     openForm();

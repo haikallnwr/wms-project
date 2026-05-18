@@ -61,7 +61,7 @@ export default function ReceiveItemTable() {
                   <td className={`py-3 px-4 relative`}>
                     <button onClick={() => setActiveAction(null)} className=" py-1 px-2 text-sm text-zinc-500 bg-zinc-50 dark:bg-zinc-700/50 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-600 transition-colors rounded-lg flex items-center gap-2 cursor-pointer">
                       See Detail
-                      <IconChevronDown size={12} />
+                      <IconEyeSearch size={12} />
                     </button>
                   </td>
                 </tr>

@@ -49,7 +49,7 @@ export default function AddUsedItemForm({ className, onClick }) {
       <button className="absolute top-4 right-8 cursor-pointer hover:text-zinc-800 dark:hover:text-zinc-300" onClick={onClick}>
         <IconX />
       </button>
-      <h1 className="text-zinc-700 dark:text-zinc-200 font-medium">Create New Item</h1>
+      <h1 className="text-zinc-700 dark:text-zinc-200 font-medium">Add Used Item</h1>
       <hr className="my-4 border-zinc-400/50" />
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
         <div className="flex items-start gap-6">

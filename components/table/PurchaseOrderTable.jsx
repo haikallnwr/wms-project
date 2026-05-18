@@ -1,15 +1,14 @@
 "use client";
-import { useItemFetch, useItem } from "@/hooks/useItem";
-import { usePurchaseOrderFetch } from "@/hooks/usePurchaseOrder";
+import { usePurchaseOrderFetch, usePurchaseOrder } from "@/hooks/usePurchaseOrder";
 import { useState, useRef, useEffect } from "react";
-import { IconChevronDown, IconDotsVertical, IconEditCircle, IconEyeSearch, IconLicenseOff, IconTransitionTop } from "@tabler/icons-react";
-import CreateItemForm from "../form/CreateItemForm";
-import DeactivateConfirmation from "../ui/deactiveConfirmation";
-import WarehouseCell from "../ui/warehouseCell";
+import { IconChevronDown, IconEyeSearch, IconProgressCheck, IconSquareRoundedX } from "@tabler/icons-react";
+import MarkStatusConfirmation from "../ui/MarkStatusConfirmation";
+import StatusBadge from "@/components/ui/StatusBadge";
+import { getStatusConfig } from "@/lib/statusConfig";
 
 export default function PurchaseOrderTable() {
   const { purchaseOrders, isFetching } = usePurchaseOrderFetch();
-  //   const { handleUpdate, handledeactive, openForm, closeForm, isFormOpen, selectedItem, deactivateConfirm, CloseConfirm, isConfirmDeactive, isLoadingItem } = useItem();
+  const { handleMarkAsClosed, handleMarkAsProcessed, selectedPO, confirmAction, openConfirm, closeConfirm } = usePurchaseOrder();
   const [activeAction, setActiveAction] = useState(null);
   const dropdownRef = useRef(null);
 
@@ -22,10 +21,6 @@ export default function PurchaseOrderTable() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  const deactivItem = (id) => {
-    handledeactive(selectedItem);
-  };
 
   return (
     <>
@@ -50,7 +45,9 @@ export default function PurchaseOrderTable() {
                   </td>
                   <td className="py-3 px-6">{po.warehouse_name}</td>
                   <td className="py-3 px-4">{po.supplier_name}</td>
-                  <td className="py-3 px-4">{po.status}</td>
+                  <td className="py-3 px-4">
+                    <StatusBadge config={getStatusConfig("purchaseOrder", po.status)} />
+                  </td>
 
                   <td className={`py-3 px-4 relative`} ref={activeAction === po.id ? dropdownRef : null}>
                     <button onClick={() => setActiveAction(activeAction === po.id ? null : po.id)} className=" py-1 px-2 text-sm text-zinc-500 bg-zinc-50 dark:bg-zinc-700/50 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-600 transition-colors rounded-lg flex items-center gap-2 cursor-pointer">
@@ -71,24 +68,24 @@ export default function PurchaseOrderTable() {
                         <button
                           onClick={() => {
                             setActiveAction(null);
-                            openForm(i);
+                            openConfirm(po, "processed");
                           }}
                           className="w-full text-left flex items-center gap-1 cursor-pointer"
                         >
-                          <IconEditCircle size={16} />
-                          Marked Processed
+                          <IconProgressCheck size={16} />
+                          Mark as Processed
                         </button>
                       </li>
                       <li className="px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                         <button
                           onClick={() => {
                             setActiveAction(null);
-                            deactivateConfirm(i);
+                            openConfirm(po, "closed");
                           }}
                           className="w-full text-left flex items-center gap-1 text-red-500 cursor-pointer"
                         >
-                          <IconLicenseOff size={16} />
-                          Marked Closed
+                          <IconSquareRoundedX size={16} />
+                          Mark as Closed
                         </button>
                       </li>
                     </ul>
@@ -99,6 +96,19 @@ export default function PurchaseOrderTable() {
           </table>
         </div>
       </div>
+
+      {confirmAction && (
+        <div className="fixed inset-0 bg-zinc-400/20  z-50 flex items-center justify-center">
+          <MarkStatusConfirmation
+            title={confirmAction === "processed" ? "Mark as Processed" : "Mark as Closed"}
+            message={`Are you sure you want to mark "${selectedPO?.code}" as ${confirmAction}?`}
+            onCancel={closeConfirm}
+            onConfirm={() => confirmAction === "processed" ? handleMarkAsProcessed(selectedPO?.id) : handleMarkAsClosed(selectedPO?.id)}
+            confirmLabel={confirmAction === "processed" ? "Mark Processed" : "Mark Closed"}
+            variant={confirmAction === "processed" ? "amber" : "rose"}
+          />
+        </div>
+      )}
     </>
   );
 }

@@ -26,6 +26,8 @@ export const usePurchaseOrderFetch = (id = null) => {
 export const usePurchaseOrder = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [selectedPO, setSelectedPO] = useState(null);
+  const [confirmAction, setConfirmAction] = useState(null); // "processed" | "closed" | null
   const router = useRouter();
 
   const { createPurchaseOrder, markAsClosed, markAsProcessed } = usePurchaseOrderStore();
@@ -36,6 +38,16 @@ export const usePurchaseOrder = () => {
 
   const closeForm = () => {
     setIsFormOpen(false);
+  };
+
+  const openConfirm = (po, action) => {
+    setSelectedPO(po);
+    setConfirmAction(action);
+  };
+
+  const closeConfirm = () => {
+    setSelectedPO(null);
+    setConfirmAction(null);
   };
 
   const handleCreate = async (data) => {
@@ -68,6 +80,7 @@ export const usePurchaseOrder = () => {
     }
 
     setIsLoading(false);
+    closeConfirm();
 
     return result.success;
   };
@@ -85,6 +98,7 @@ export const usePurchaseOrder = () => {
     }
 
     setIsLoading(false);
+    closeConfirm();
 
     return result.success;
   };
@@ -97,5 +111,10 @@ export const usePurchaseOrder = () => {
     closeForm,
     isFormOpen,
     isLoading,
+    selectedPO,
+    confirmAction,
+    openConfirm,
+    closeConfirm,
   };
 };
+
