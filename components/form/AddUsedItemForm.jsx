@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Input from "../ui/input";
 import SelectCustom from "../ui/select";
 import MultiSelect from "../ui/multiSelect";
@@ -8,13 +9,12 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UseValidation } from "@/api/middleware/validation";
 import { useInventory } from "@/hooks/useInventory";
-import { useItemFetch } from "@/hooks/useItem";
+import { useItemByWarehouse } from "@/hooks/useItem";
 import { useWarehouseFetch } from "@/hooks/useWarehouse";
 import { useRouter } from "next/navigation";
 
 export default function AddUsedItemForm({ className, onClick }) {
   const { handleCreate, isLoading, refetch } = useInventory();
-  const { items } = useItemFetch();
   const { warehouses } = useWarehouseFetch();
   const router = useRouter();
 
@@ -22,6 +22,8 @@ export default function AddUsedItemForm({ className, onClick }) {
     register,
     control,
     reset,
+    watch,
+    setValue,
     handleSubmit,
     formState: { errors },
   } = useForm({
@@ -35,6 +37,14 @@ export default function AddUsedItemForm({ className, onClick }) {
     },
     mode: "onChange",
   });
+
+  const selectedWarehouseId = watch("warehouse_id");
+  const { itemByWarehouse } = useItemByWarehouse(selectedWarehouseId || null);
+
+  // Reset item selection when warehouse changes
+  useEffect(() => {
+    setValue("item_id", 0);
+  }, [selectedWarehouseId, setValue]);
 
   const onSubmit = async (data) => {
     const isSuccess = await handleCreate(data);
@@ -56,27 +66,6 @@ export default function AddUsedItemForm({ className, onClick }) {
           <div className="w-full">
             <Controller
               control={control}
-              name="item_id"
-              render={({ field }) => (
-                <SelectCustom
-                  label="Item"
-                  name="item_id"
-                  placeholder="Select item"
-                  required
-                  options={items.map((i) => ({
-                    label: i.item_name,
-                    value: i.id,
-                  }))}
-                  value={field.value}
-                  onChange={field.onChange}
-                  error={errors.item_id}
-                />
-              )}
-            />
-          </div>
-          <div className="w-full">
-            <Controller
-              control={control}
               name="warehouse_id"
               render={({ field }) => (
                 <SelectCustom
@@ -91,6 +80,28 @@ export default function AddUsedItemForm({ className, onClick }) {
                   value={field.value}
                   onChange={field.onChange}
                   error={errors.warehouse_id}
+                />
+              )}
+            />
+          </div>
+          <div className="w-full">
+            <Controller
+              control={control}
+              name="item_id"
+              render={({ field }) => (
+                <SelectCustom
+                  label="Item"
+                  name="item_id"
+                  placeholder={selectedWarehouseId ? "Select item" : "Select a warehouse first"}
+                  required
+                  disabled={!selectedWarehouseId}
+                  options={(itemByWarehouse || []).map((i) => ({
+                    label: i.item_name,
+                    value: i.id,
+                  }))}
+                  value={field.value}
+                  onChange={field.onChange}
+                  error={errors.item_id}
                 />
               )}
             />

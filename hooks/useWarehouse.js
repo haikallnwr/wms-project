@@ -26,12 +26,19 @@ export const useWarehouseFetch = (id = null) => {
 export const useWarehouse = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [selectedWarehouse, setSelectedWarehouse] = useState(null);
   const router = useRouter();
 
   const { createWarehouse, updateWarehouse } = useWarehouseStore();
 
-  const openForm = () => {
-    setIsFormOpen(!isFormOpen);
+  const openForm = (warehouse = null) => {
+    setSelectedWarehouse(warehouse);
+    setIsFormOpen(true);
+  };
+
+  const closeForm = () => {
+    setSelectedWarehouse(null);
+    setIsFormOpen(false);
   };
 
   const handleCreate = async (data) => {
@@ -72,7 +79,9 @@ export const useWarehouse = () => {
     handleCreate,
     handleUpdate,
     openForm,
+    closeForm,
     isFormOpen,
     isLoading,
+    selectedWarehouse,
   };
 };

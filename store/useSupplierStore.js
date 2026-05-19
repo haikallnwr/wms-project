@@ -12,6 +12,8 @@ export const useSupplierStore = create((set) => ({
   createSupplier: async (body) => {
     try {
       const response = await supplierService.create(body);
+      const allSuppliers = await supplierService.getAll();
+      set({ suppliers: allSuppliers.data });
       return { success: true, data: response.data };
     } catch (error) {
       const message = parsedError(error.response?.err);
@@ -22,6 +24,8 @@ export const useSupplierStore = create((set) => ({
   updateSupplier: async (id, body) => {
     try {
       const response = await supplierService.update(id, body);
+      const allSuppliers = await supplierService.getAll();
+      set({ suppliers: allSuppliers.data });
       return { success: true, data: response.data };
     } catch (error) {
       const message = parsedError(error.response?.err);

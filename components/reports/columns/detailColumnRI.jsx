@@ -54,7 +54,7 @@ export const detailColumnsReceiveItem = [
         header: "Date Receive",
         cell: ({ row }) => {
             const raw = row.original.receive_date
-            if (!raw) return <span className="text-gray-400">-</span>
+            if (!raw) return <span className="text-zinc-400 dark:text-zinc-500">-</span>
 
             const date = new Date(raw)
             const formatted = new Intl.DateTimeFormat("id-ID", {
@@ -64,7 +64,7 @@ export const detailColumnsReceiveItem = [
             }).format(date)
 
             return (
-                <span className="text-gray-700">
+                <span className="text-zinc-700 dark:text-zinc-300">
                     {formatted}
                 </span>
             )

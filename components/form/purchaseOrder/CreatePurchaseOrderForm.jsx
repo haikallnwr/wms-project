@@ -1,5 +1,7 @@
 "use client";
 
+import { toast } from "sonner";
+
 import Input from "../../ui/input";
 import SelectCustom from "../../ui/select";
 import { IconX, IconLoader, IconClipboardListFilled, IconPlus, IconTrash, IconXFilled } from "@tabler/icons-react";
@@ -153,7 +155,13 @@ export default function CreatePurchaseOrderForm({ className, onClick }) {
                 </div>
               )}
 
-              <button type="button" disabled={!selectedWarehouseId} onClick={() => setIsDetailFormOpen(true)} className="flex items-center justify-center gap-2 p-2 text-sm  bg-zinc-100 dark:bg-zinc-800 border border-zinc-400 dark:border-zinc-600 rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer">
+              <button type="button" onClick={() => {
+                if (!selectedWarehouseId) {
+                  toast.error("Alert", { description: "Please select a warehouse first", position: "top-center" });
+                  return;
+                }
+                setIsDetailFormOpen(true);
+              }} className="flex items-center justify-center gap-2 p-2 text-sm  bg-zinc-100 dark:bg-zinc-800 border border-zinc-400 dark:border-zinc-600 rounded-lg text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer">
                 <IconPlus size={18} />
                 Add Item
               </button>

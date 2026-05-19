@@ -41,21 +41,21 @@ export const detailColumns = [
 
       return (
         <div>
-          <button onClick={() => setOpen(!open)} className="inline-flex items-center gap-1.5 text-[12px] text-gray-500 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-md px-2.5 py-1 transition-colors">
+          <button onClick={() => setOpen(!open)} className="inline-flex items-center gap-1.5 text-[12px] text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-700/50 hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-600 rounded-md px-2.5 py-1 transition-colors">
             <Package size={13} />
             <span>{open ? "Hide items" : `${items.length} item${items.length > 1 ? "s" : ""}`}</span>
             <span className={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}>▾</span>
           </button>
 
           {open && (
-            <div className="mt-2 border border-gray-200 rounded-lg overflow-hidden w-max">
+            <div className="mt-2 border border-zinc-200 dark:border-zinc-700 rounded-lg overflow-hidden w-max">
               {items.map((item, i) => (
-                <div key={i} className={`flex items-center justify-between px-3 py-2 gap-2 text-[12px] ${i < items.length - 1 ? "border-b border-gray-100" : ""}`}>
+                <div key={i} className={`flex items-center justify-between px-3 py-2 gap-2 text-[12px] ${i < items.length - 1 ? "border-b border-zinc-100 dark:border-zinc-700/50" : ""}`}>
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs bg-zinc-100 dark:bg-zinc-700/50 border border-zinc-200 dark:border-zinc-600 text-zinc-500 dark:text-zinc-300 px-2 py-1 rounded">{item.sku}</span>
-                    <span className="text-gray-700">{item.item_name}</span>
+                    <span className="text-zinc-700 dark:text-zinc-300">{item.item_name}</span>
                   </div>
-                  <span className="text-gray-600 bg-gray-50 px-2 py-0.5 rounded font-medium">{item.order_qty}</span>
+                  <span className="text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-700/50 px-2 py-0.5 rounded font-medium">{item.order_qty}</span>
                 </div>
               ))}
             </div>

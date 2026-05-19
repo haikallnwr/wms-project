@@ -2,7 +2,7 @@
 
 import Select from "react-select";
 
-export default function SelectCustom({ options = [], label, name, value, onChange, placeholder, error }) {
+export default function SelectCustom({ options = [], label, name, value, onChange, placeholder, error, disabled }) {
   return (
     <div className="flex flex-col gap-2">
       <label className="text-sm font-medium text-zinc-700 dark:text-zinc-200">{label}</label>
@@ -10,6 +10,7 @@ export default function SelectCustom({ options = [], label, name, value, onChang
         instanceId={name}
         options={options}
         placeholder={placeholder}
+        isDisabled={disabled}
         value={options.find((option) => option.value === value) || null}
         onChange={(option) => {
           onChange(option ? option.value : null);

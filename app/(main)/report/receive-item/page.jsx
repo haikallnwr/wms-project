@@ -47,15 +47,15 @@ export default function ReportReceiveItem() {
 
       <div className="py-6">
         {!shouldFetch && (
-          <div className="border border-zinc-300 bg-zinc-50 rounded-2xl p-14 flex flex-col items-center">
-            <IconClipboardData className="text-zinc-300" size={48} />
-            <h2 className="text-lg font-medium text-zinc-700">Generate Report</h2>
-            <p className="text-zinc-400 mt-2">Please select from date and to date first to generate report.</p>
+          <div className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl p-14 flex flex-col items-center">
+            <IconClipboardData className="text-zinc-300 dark:text-zinc-600" size={48} />
+            <h2 className="text-lg font-medium text-zinc-700 dark:text-zinc-200">Generate Report</h2>
+            <p className="text-zinc-400 dark:text-zinc-500 mt-2">Please select from date and to date first to generate report.</p>
           </div>
         )}
 
         {error && shouldFetch && (
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-5 mb-6">
+          <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/50 rounded-2xl p-5 mb-6">
             <div className="flex items-start gap-3">
               <span className="text-red-500 mt-0.5 shrink-0">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -71,7 +71,7 @@ export default function ReportReceiveItem() {
         )}
         {shouldFetch && !error && (
           <div className="space-y-8">
-            <div className="border rounded-2xl border-zinc-300 dark:border-zinc-700 overflow-hidden bg-zinc-50">
+            <div className="border rounded-2xl border-zinc-300 dark:border-zinc-700 overflow-hidden bg-zinc-50 dark:bg-zinc-800">
               <div className="px-6 py-5 border-b border-zinc-300 dark:border-zinc-700 flex items-center justify-between">
                 <div>
                   <h2 className="text-lg font-medium text-zinc-700 dark:text-zinc-200">Detail</h2>

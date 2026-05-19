@@ -6,9 +6,17 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UseValidation } from "@/api/middleware/validation";
 import { useSupplier } from "@/hooks/useSupplier";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
-export default function RegisterSupplierForm({ className, onClick }) {
-  const { handleCreate, isLoading } = useSupplier();
+export default function RegisterSupplierForm({ className, onClick, mode = "create", supplier = null, handleCreate: externalCreate, handleUpdate: externalUpdate, isLoading: externalLoading }) {
+  const { handleCreate: hookCreate, isLoading: hookLoading } = useSupplier();
+  const router = useRouter();
+
+  const isUpdate = mode === "update";
+  const handleCreate = externalCreate || hookCreate;
+  const handleUpdate = externalUpdate;
+  const isLoading = externalLoading !== undefined ? externalLoading : hookLoading;
 
   const {
     register,
@@ -16,7 +24,7 @@ export default function RegisterSupplierForm({ className, onClick }) {
     handleSubmit,
     formState: { errors },
   } = useForm({
-    resolver: zodResolver(UseValidation.SUPPLIER_REGISTER),
+    resolver: zodResolver(isUpdate ? UseValidation.SUPPLIER_UPDATE : UseValidation.SUPPLIER_REGISTER),
     defaultValues: {
       name: "",
       city: "",
@@ -26,11 +34,31 @@ export default function RegisterSupplierForm({ className, onClick }) {
     mode: "onChange",
   });
 
+  useEffect(() => {
+    if (isUpdate && supplier) {
+      reset({
+        name: supplier.name,
+        city: supplier.city,
+        postal_code: supplier.postal_code,
+        address: supplier.address,
+      });
+    } else if (!isUpdate) {
+      reset({
+        name: "",
+        city: "",
+        postal_code: "",
+        address: "",
+      });
+    }
+  }, [supplier, isUpdate, reset]);
+
   const onSubmit = async (data) => {
-    const isSuccess = await handleCreate(data);
+    const isSuccess = isUpdate ? await handleUpdate(supplier.id, data) : await handleCreate(data);
 
     if (isSuccess) {
       reset();
+      router.refresh();
+      onClick();
     }
   };
   return (
@@ -38,7 +66,7 @@ export default function RegisterSupplierForm({ className, onClick }) {
       <button className="absolute top-8 right-8 cursor-pointer hover:text-zinc-800 dark:hover:text-zinc-300" onClick={onClick}>
         <IconX />
       </button>
-      <h1 className="text-zinc-700 dark:text-zinc-200 font-medium">Register New Supplier</h1>
+      <h1 className="text-zinc-700 dark:text-zinc-200 font-medium">{isUpdate ? "Update Supplier" : "Register New Supplier"}</h1>
       <hr className="my-4 border-zinc-400/50" />
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
         <Input type="text" label="Supplier Name" placeholder="Input supplier name" required error={errors.name?.message} {...register("name")} />
@@ -53,7 +81,7 @@ export default function RegisterSupplierForm({ className, onClick }) {
         </div>
 
         <button type="submit" className="w-full py-3 bg-sky-700 border-none rounded-lg  text-sm font-medium  text-white cursor-pointer mt-4 transition-all duration-200 ease-in-out hover:bg-sky-800 disabled:opacity-60 disabled:cursor-not-allowed  flex items-center justify-center">
-          {isLoading ? <IconLoader className="animate-spin [animation-duration:2s]" /> : "Create"}
+          {isLoading ? <IconLoader className="animate-spin [animation-duration:2s]" /> : isUpdate ? "Update" : "Create"}
         </button>
       </form>
     </div>

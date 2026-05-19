@@ -26,12 +26,19 @@ export const useSupplierFetch = (id = null) => {
 export const useSupplier = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [selectedSupplier, setSelectedSupplier] = useState(null);
   const router = useRouter();
 
   const { createSupplier, updateSupplier } = useSupplierStore();
 
-  const openForm = () => {
-    setIsFormOpen(!isFormOpen);
+  const openForm = (supplier = null) => {
+    setSelectedSupplier(supplier);
+    setIsFormOpen(true);
+  };
+
+  const closeForm = () => {
+    setSelectedSupplier(null);
+    setIsFormOpen(false);
   };
 
   const handleCreate = async (data) => {
@@ -72,7 +79,9 @@ export const useSupplier = () => {
     handleCreate,
     handleUpdate,
     openForm,
+    closeForm,
     isFormOpen,
     isLoading,
+    selectedSupplier,
   };
 };
