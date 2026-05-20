@@ -35,11 +35,11 @@ export default function WarehouseCard() {
               </div>
 
               <div className="relative" ref={activeAction === w.id ? dropdownRef : null}>
-                <button onClick={() => setActiveAction(activeAction === w.id ? null : w.id)} className="p-1.5 text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 dark:hover:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-md transition-colors cursor-pointer">
+                <button onClick={() => setActiveAction(activeAction === w.id ? null : w.id)} className="p-1.5 text-zinc-600 dark:text-zinc-500 hover:text-zinc-600 dark:hover:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-md transition-colors cursor-pointer">
                   <IconDotsVertical size={16} />
                 </button>
 
-                <ul className={`absolute right-0 top-9 w-max rounded-md border border-zinc-400/25 bg-white dark:bg-zinc-800 dark:border-zinc-600/25 overflow-hidden z-10 text-sm transition-all duration-200 ease-in-out origin-top-right ${activeAction === w.id ? "opacity-100 scale-100 translate-y-0 visible" : "opacity-0 scale-95 -translate-y-2 invisible"}`}>
+                <ul className={`absolute right-0 top-9 w-max rounded-md border border-zinc-300 bg-white dark:bg-zinc-800 dark:border-zinc-600/25 overflow-hidden z-10 text-sm transition-all duration-200 ease-in-out origin-top-right ${activeAction === w.id ? "opacity-100 scale-100 translate-y-0 visible" : "opacity-0 scale-95 -translate-y-2 invisible"}`}>
                   <li className="px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                     <button onClick={() => setActiveAction(null)} className="w-full text-left flex items-center gap-1 cursor-pointer">
                       <IconEyeSearch size={16} />
@@ -62,7 +62,7 @@ export default function WarehouseCard() {
               </div>
             </div>
 
-            <hr className="border-zinc-200 dark:border-zinc-700/50" />
+            <hr className="border-zinc-300 dark:border-zinc-700/50" />
 
             <div className="px-5 py-4 space-y-3">
               {w.description && <p className="text-sm text-zinc-600 dark:text-zinc-500 line-clamp-2">{w.description}</p>}

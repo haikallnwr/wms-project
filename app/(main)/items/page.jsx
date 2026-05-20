@@ -6,7 +6,7 @@ import { useItem } from "@/hooks/useItem";
 import { useCategory, useCategoryFetch } from "@/hooks/useCategory";
 import CreateItemForm from "@/components/form/CreateItemForm";
 import ItemsTable from "@/components/table/ItemsTable";
-
+import SearchInput from "@/components/ui/searchInput";
 export default function Items() {
   const { isFormOpen, closeForm, openForm, handleCreate, isLoadingItem } = useItem();
   const { category } = useCategoryFetch();
@@ -17,10 +17,10 @@ export default function Items() {
 
   return (
     <div className="relative">
-      <div className="flex flex-col md:flex-row justify-between md:items-center gap-2 py-8">
+      <div className="flex flex-col md:flex-row justify-between md:items-end gap-2 py-8">
         <div className="flex flex-col">
-          <h1 className="font-medium text-lg text-zinc-700 dark:text-zinc-200">Items</h1>
-          <p className="text-sm">Manage all item in warehouse</p>
+          <h1 className="font-medium text-xl text-zinc-700 dark:text-zinc-200">Items</h1>
+          <p className="text-md">Manage all item in warehouse</p>
         </div>
 
         <Link href="" onClick={onClickCreate} className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm rounded-lg">
@@ -31,17 +31,7 @@ export default function Items() {
         </Link>
       </div>
 
-      {/* <div className="flex items-center gap-2">
-        {category.length > 0 ? (
-          category.map((cat) => (
-            <p className="p-2" key={cat.id}>
-              {cat.category_name}
-            </p>
-          ))
-        ) : (
-          <p className="text-zinc-400">No category available</p>
-        )}
-      </div> */}
+      <SearchInput placeholder="Search item..." className="w-full md:w-1/3 mb-4" />
 
       <ItemsTable />
 

@@ -45,9 +45,28 @@ export const useItem = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isConfirmDeactive, setIsConfirmDeactive] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
+  const [seeDetail, setSeeDetail] = useState(false);
   const router = useRouter();
 
+  // Lock parent page scroll when item detail or form is open
+  useEffect(() => {
+    document.body.style.overflow = seeDetail || isFormOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [seeDetail, isFormOpen]);
+
   const { createItem, updateItem, deactiveItem } = useItemStore();
+
+  const openDetailItem = (item) => {
+    setSelectedItem(item);
+    setSeeDetail(true);
+  };
+
+  const closeDetailItem = () => {
+    setSelectedItem(null);
+    setSeeDetail(false);
+  };
 
   const deactivateConfirm = (item) => {
     setSelectedItem(item);
@@ -124,6 +143,9 @@ export const useItem = () => {
     handleCreate,
     handleUpdate,
     handledeactive,
+    seeDetail,
+    openDetailItem,
+    closeDetailItem,
     deactivateConfirm,
     CloseConfirm,
     isConfirmDeactive,

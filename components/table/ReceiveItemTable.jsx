@@ -5,12 +5,13 @@ import { IconChevronDown, IconDotsVertical, IconEditCircle, IconEyeSearch, IconL
 import CreateItemForm from "../form/CreateItemForm";
 import DeactivateConfirmation from "../ui/deactiveConfirmation";
 import WarehouseCell from "../ui/warehouseCell";
-import { useReceiveItemFetch } from "@/hooks/useReceiveItem";
+import { useReceiveItemFetch, useReceiveItem } from "@/hooks/useReceiveItem";
 import { formatDate } from "@/lib/helper";
+import ReceiveItemDetail from "../ReceiveItemDetail";
 
 export default function ReceiveItemTable() {
   const { receiveItems, isFetching } = useReceiveItemFetch();
-  //   const { handleUpdate, handledeactive, openForm, closeForm, isFormOpen, selectedItem, deactivateConfirm, CloseConfirm, isConfirmDeactive, isLoadingItem } = useItem();
+  const { seeDetail, openDetailItem, closeDetailItem, selectedReceiveItem } = useReceiveItem();
   const [activeAction, setActiveAction] = useState(null);
   const dropdownRef = useRef(null);
 
@@ -59,7 +60,7 @@ export default function ReceiveItemTable() {
                   <td className="py-3 px-4">{ri.receive_name}</td>
 
                   <td className={`py-3 px-4 relative`}>
-                    <button onClick={() => setActiveAction(null)} className=" py-1 px-2 text-sm text-zinc-500 bg-zinc-50 dark:bg-zinc-700/50 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-600 transition-colors rounded-lg flex items-center gap-2 cursor-pointer">
+                    <button onClick={() => openDetailItem(ri)} className=" py-1 px-2 text-sm text-zinc-500 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-700/50 dark:text-zinc-300  dark:hover:bg-zinc-700 border border-zinc-300 dark:border-zinc-600 transition-colors rounded-lg flex items-center gap-2 cursor-pointer">
                       See Detail
                       <IconEyeSearch size={12} />
                     </button>
@@ -69,6 +70,10 @@ export default function ReceiveItemTable() {
             </tbody>
           </table>
         </div>
+      </div>
+
+      <div className={`fixed top-0 right-0 w-full overflow-x-hidden z-100 transition-all duration-300 ease-in-out origin-bottom ${seeDetail ? "scale-y-100 pointer-events-auto" : "scale-y-0 pointer-events-none"}`}>
+        <ReceiveItemDetail className="h-screen overflow-y-auto" onClick={closeDetailItem} receiveItem={selectedReceiveItem} />
       </div>
     </>
   );

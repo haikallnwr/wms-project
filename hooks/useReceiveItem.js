@@ -26,12 +26,32 @@ export const useReceiveItemFetch = (id = null) => {
 export const useReceiveItem = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [seeDetail, setSeeDetail] = useState(false);
+  const [selectedReceiveItem, setSelectedReceiveItem] = useState(null);
   const router = useRouter();
 
   const { createReceiveItem } = useReceiveItemStore();
 
+
+  useEffect(() => {
+    document.body.style.overflow = isFormOpen || seeDetail ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isFormOpen, seeDetail]);
+
   const openForm = () => {
     setIsFormOpen(!isFormOpen);
+  };
+
+  const openDetailItem = (item) => {
+    setSelectedReceiveItem(item);
+    setSeeDetail(true);
+  };
+
+  const closeDetailItem = () => {
+    setSelectedReceiveItem(null);
+    setSeeDetail(false);
   };
 
   const handleCreate = async (data) => {
@@ -56,5 +76,9 @@ export const useReceiveItem = () => {
     openForm,
     isFormOpen,
     isLoading,
+    seeDetail,
+    selectedReceiveItem,
+    openDetailItem,
+    closeDetailItem,
   };
 };

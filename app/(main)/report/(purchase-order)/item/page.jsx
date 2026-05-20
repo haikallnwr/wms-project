@@ -35,8 +35,8 @@ export default function ReportPurchaseOrderByItemPage() {
     <div className="relative">
       <div className="flex flex-col md:flex-row justify-between md:items-end gap-2 py-8">
         <div>
-          <h1 className="font-medium text-lg text-zinc-700 dark:text-zinc-200">Purchase Order By Item</h1>
-          <p className="text-sm"> Summary & detail purchase order report</p>
+          <h1 className="font-medium text-xl text-zinc-700 dark:text-zinc-200">Purchase Order By Item</h1>
+          <p className="text-md"> Summary & detail purchase order report</p>
         </div>
         <Link href="" onClick={toggleForm} className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm rounded-lg">
           <span>

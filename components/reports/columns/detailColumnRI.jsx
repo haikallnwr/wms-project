@@ -1,4 +1,5 @@
 import React from "react"
+import { formatDate } from "@/lib/helper"
 
 export const detailColumnsReceiveItem = [
     {
@@ -56,12 +57,7 @@ export const detailColumnsReceiveItem = [
             const raw = row.original.receive_date
             if (!raw) return <span className="text-zinc-400 dark:text-zinc-500">-</span>
 
-            const date = new Date(raw)
-            const formatted = new Intl.DateTimeFormat("id-ID", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric"
-            }).format(date)
+            const formatted = formatDate(raw)
 
             return (
                 <span className="text-zinc-700 dark:text-zinc-300">

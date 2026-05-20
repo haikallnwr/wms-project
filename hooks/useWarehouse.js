@@ -31,6 +31,14 @@ export const useWarehouse = () => {
 
   const { createWarehouse, updateWarehouse } = useWarehouseStore();
 
+  // Lock parent page scroll when form is open
+  useEffect(() => {
+    document.body.style.overflow = isFormOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isFormOpen]);
+
   const openForm = (warehouse = null) => {
     setSelectedWarehouse(warehouse);
     setIsFormOpen(true);

@@ -27,10 +27,19 @@ export const usePurchaseOrder = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedPO, setSelectedPO] = useState(null);
-  const [confirmAction, setConfirmAction] = useState(null); // "processed" | "closed" | null
+  const [seeDetail, setSeeDetail] = useState(false);
+  const [confirmAction, setConfirmAction] = useState(null); 
   const router = useRouter();
 
   const { createPurchaseOrder, markAsClosed, markAsProcessed } = usePurchaseOrderStore();
+
+
+  useEffect(() => {
+    document.body.style.overflow = isFormOpen || seeDetail || confirmAction ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isFormOpen, seeDetail, confirmAction]);
 
   const openForm = () => {
     setIsFormOpen(!isFormOpen);
@@ -38,6 +47,16 @@ export const usePurchaseOrder = () => {
 
   const closeForm = () => {
     setIsFormOpen(false);
+  };
+
+  const openDetailPO = (po) => {
+    setSelectedPO(po);
+    setSeeDetail(true);
+  };
+
+  const closeDetailPO = () => {
+    setSelectedPO(null);
+    setSeeDetail(false);
   };
 
   const openConfirm = (po, action) => {
@@ -115,6 +134,9 @@ export const usePurchaseOrder = () => {
     confirmAction,
     openConfirm,
     closeConfirm,
+    seeDetail,
+    openDetailPO,
+    closeDetailPO,
   };
 };
 

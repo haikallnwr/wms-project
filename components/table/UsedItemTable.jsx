@@ -13,7 +13,6 @@ import { formatDate } from "@/lib/helper";
 
 export default function UsedItemTable() {
   const { usedItems, isFetching } = useInventoryFetch();
-  //   const { handleUpdate, handledeactive, openForm, closeForm, isFormOpen, selectedItem, deactivateConfirm, CloseConfirm, isConfirmDeactive, isLoadingItem } = useItem();
   const [activeAction, setActiveAction] = useState(null);
   const dropdownRef = useRef(null);
 

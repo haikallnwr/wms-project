@@ -26,10 +26,18 @@ export const useSupplierFetch = (id = null) => {
 export const useSupplier = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [seeDetail, setSeeDetail] = useState(false);
   const [selectedSupplier, setSelectedSupplier] = useState(null);
   const router = useRouter();
 
   const { createSupplier, updateSupplier } = useSupplierStore();
+
+  useEffect(() => {
+    document.body.style.overflow = isFormOpen || seeDetail ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isFormOpen, seeDetail]);
 
   const openForm = (supplier = null) => {
     setSelectedSupplier(supplier);
@@ -39,6 +47,16 @@ export const useSupplier = () => {
   const closeForm = () => {
     setSelectedSupplier(null);
     setIsFormOpen(false);
+  };
+
+  const openDetailSupplier = (supplier) => {
+    setSelectedSupplier(supplier);
+    setSeeDetail(true);
+  };
+
+  const closeDetailSupplier = () => {
+    setSelectedSupplier(null);
+    setSeeDetail(false);
   };
 
   const handleCreate = async (data) => {
@@ -83,5 +101,8 @@ export const useSupplier = () => {
     isFormOpen,
     isLoading,
     selectedSupplier,
+    seeDetail,
+    openDetailSupplier,
+    closeDetailSupplier,
   };
 };

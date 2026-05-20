@@ -16,6 +16,14 @@ export const useUser = () => {
 
   const { registerUser } = useUserStore();
 
+  // Lock parent page scroll when form is open
+  useEffect(() => {
+    document.body.style.overflow = isFormOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isFormOpen]);
+
   const openForm = () => {
     setIsFormOpen(!isFormOpen);
   };
