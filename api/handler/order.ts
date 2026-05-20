@@ -65,7 +65,10 @@ export class OrderHandler {
     static async purchaseOrderGetAll(req: Request, res: Response, next: NextFunction) {
         try {
             // Handling request parameter into service layer
-            const result = await OrderService.purchaseOrderGetAll()
+            const page = parseInt(req.query.page as string) || 1
+            const perPage = parseInt(req.query.per_page as string) || 10
+
+            const result = await OrderService.purchaseOrderGetAll(page, perPage)
 
             // Handling log to return console
             Logger.info(`Success get all PO`, {
@@ -78,7 +81,8 @@ export class OrderHandler {
                     code: 200,
                     msg: "Success get all purchase order"
                 },
-                data: result
+                pagination: result.pagination,
+                data: result.orders,
             })
         } catch (e) {
             next(e)

@@ -236,8 +236,20 @@ export class ReceiveService {
         return toReceiveItemResponse(result)
     }
 
-    static async receiveItemGetAll(): Promise<ReceiveItemResponse[]> {
+    static async receiveItemGetAll(page: number = 1, perPage: number = 10) {
+        const currentPage = page < 1 ? 1 : page
+        const take = perPage < 1 ? 10 : perPage
+
+        const skip = (currentPage - 1) * take
+
+        const totalData = await prisma.receive_items.count()
+
         const result = await prisma.receive_items.findMany({
+            skip: skip,
+            take: page,
+            orderBy: {
+                receive_date: 'asc'
+            },
             include: {
                 purchaseOrder: {
                     select: {
@@ -271,6 +283,14 @@ export class ReceiveService {
             throw new ResponseError(400, "Sorry, receive item not found")
         }
 
-        return toReceiveItemResponseGetAll(result)
+        return {
+            receives: toReceiveItemResponseGetAll(result),
+            pagination: {
+                total_data: totalData,
+                total_page: Math.ceil(totalData / take),
+                current_page: currentPage,
+                per_page: take
+            }
+        }
     }
 }

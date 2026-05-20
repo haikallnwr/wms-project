@@ -70,8 +70,20 @@ export class ItemService {
         return toItemResponse(result, logItem)
     }
 
-    static async itemGetAll(): Promise<ItemResponse[]> {
+    static async itemGetAll(page: number, perPage: number) {
+        const currentPage = page < 1 ? 1 : page
+        const take = perPage < 1 ? 10 : perPage
+
+        const skip = (currentPage - 1) * take
+
+        const totalData = await prisma.items.count()
+
         const result = await prisma.items.findMany({
+            skip: skip,
+            take: take,
+            orderBy: {
+                created_at: 'asc'
+            },
             include: {
                 category: true,
                 warehouses: {
@@ -82,7 +94,15 @@ export class ItemService {
             }
         })
 
-        return toItemResponseGetAll(result)
+        return {
+            items: toItemResponseGetAll(result),
+            pagination: {
+                total_data: totalData,
+                total_page: Math.ceil(totalData / take),
+                current_page: currentPage,
+                per_page: take
+            }
+        }
     }
 
     static async itemUpdate(id: number, request: ItemUpdate): Promise<ItemResponse> {
@@ -248,11 +268,34 @@ export class ItemService {
         return toItemUsed(result)
     }
 
-    static async itemUsedGetAll(): Promise<ItemUsedResponse[]> {
+    static async itemUsedGetAll(perPage: number, page: number) {
+        const currentPage = page < 1 ? 1 : page
+        const take = perPage < 1 ? 10 : perPage
+
+        const skip = (currentPage - 1) * take
+
+        const totalData = await prisma.log_items.count({
+            where: {
+                reason: {
+                    not: 'RECEIVED_ITEM'
+                }
+            },
+        })
+
         const result = await prisma.log_items.findMany({
+            skip: skip,
+            take: take,
+            where: {
+                reason: {
+                    not: 'RECEIVED_ITEM'
+                }
+            },
             include: {
                 item: true,
                 warehouse: true
+            },
+            orderBy: {
+                created_at: 'asc'
             }
         })
 
@@ -260,7 +303,16 @@ export class ItemService {
             throw new ResponseError(404, "Not Having Used Item")
         }
 
-        return toItemUsedGetAll(result)
+        return {
+            items: toItemUsedGetAll(result),
+            pagination: {
+                total_data: totalData,
+                total_page: Math.ceil(totalData / take),
+                current_page: currentPage,
+                per_page: take
+
+            }
+        }
     }
 
     static async itemCategoryRegister(request: CategoryItemRegister): Promise<CategoryItemResponse> {
@@ -289,14 +341,36 @@ export class ItemService {
         return toItemCategoryResponse(result)
     }
 
-    static async itemCategoryGetAll(): Promise<CategoryItemResponse[]> {
-        const result = await prisma.item_categories.findMany()
+    static async itemCategoryGetAll(perPage: number, page: number) {
+        const currentPage = page < 1 ? 1 : page
+        const take = perPage < 1 ? 10 : perPage
+
+        const skip = (currentPage - 1) * take
+
+        const totalData = await prisma.item_categories.count()
+
+        const result = await prisma.item_categories.findMany({
+            skip: skip,
+            take: take,
+            orderBy: {
+                created_at: 'asc'
+            }
+        })
 
         if (!result) {
             throw new ResponseError(404, "Category hasn't been create")
         }
 
-        return toItemCategoryResponseAll(result)
+        return {
+            categories: toItemCategoryResponseAll(result),
+            pagination: {
+                total_data: totalData,
+                total_page: Math.ceil(totalData / take),
+                current_page: currentPage,
+                per_page: take
+
+            }
+        }
     }
 
     static async itemCategoryDeactive(id: number): Promise<CategoryItemResponse> {
@@ -327,7 +401,7 @@ export class ItemService {
                 description: categoryValidate.description
             }
         })
-        
+
         if (!result) {
             throw new ResponseError(404, "Category Not Found")
         }

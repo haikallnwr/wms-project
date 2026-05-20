@@ -94,8 +94,20 @@ export class OrderService {
         return toPurchaseOrderResponse(result)
     }
 
-    static async purchaseOrderGetAll(): Promise<PurchaseOrderResponse[]> {
+    static async purchaseOrderGetAll(page: number = 1, perPage: number = 10) {
+        const currentPage = page < 1 ? 1 : page
+        const take = perPage < 1 ? 10 : perPage
+
+        const skip = (currentPage - 1) * take
+
+        const totalData = await prisma.purchase_orders.count()
+
         const result = await prisma.purchase_orders.findMany({
+            skip: skip,
+            take: take,
+            orderBy: {
+                created_at: 'asc'
+            },
             include: {
                 warehouse: {
                     select: {
@@ -126,7 +138,15 @@ export class OrderService {
             throw new ResponseError(404, "Purchase Code trouble get Data")
         }
 
-        return toPurchaseOrderResponseGetAll(result)
+        return {
+            orders: toPurchaseOrderResponseGetAll(result),
+            pagination: {
+                total_data: totalData,
+                total_page: Math.ceil(totalData / take),
+                current_page: currentPage,
+                per_page: take
+            }
+        }
     }
 
     static async purchaseOrderGetStatusProcessAndPartial(): Promise<PurchaseOrderResponse[]> {

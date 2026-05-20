@@ -77,7 +77,11 @@ export class ManagementService {
     }
 
     static async warehouseGetAll(): Promise<WarehouseResponse[]> {
-        const responseWarehouse = await prisma.warehouses.findMany()
+        const responseWarehouse = await prisma.warehouses.findMany({
+            orderBy: {
+                created_at: 'asc'
+            }
+        })
 
         if (!responseWarehouse) {
             throw new ResponseError(400, "Warehouse has not been created")
@@ -154,7 +158,11 @@ export class ManagementService {
     }
 
     static async supplierGetAll(): Promise<SupplierResponse[]> {
-        const responseSupplier = await prisma.suppliers.findMany()
+        const responseSupplier = await prisma.suppliers.findMany({
+            orderBy: {
+                created_at: 'asc'
+            }
+        })
 
         if (!responseSupplier) {
             throw new ResponseError(400, "Supplier has not been created")

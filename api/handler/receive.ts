@@ -65,7 +65,10 @@ export class ReceiveHandler {
     static async receiveItemGetAll(req: Request, res: Response, next: NextFunction) {
         try {
             // Handling into service layer
-            const result = await ReceiveService.receiveItemGetAll()
+            const page = parseInt(req.query.page as string) || 1
+            const perPage = parseInt(req.query.per_page as string) || 10
+
+            const result = await ReceiveService.receiveItemGetAll(page, perPage)
 
             // Handling log to return console
             Logger.info(`Success get all Receive Item`, {
@@ -78,7 +81,8 @@ export class ReceiveHandler {
                     code: 200,
                     msg: `Success get all Receive Item`
                 },
-                data: result
+                pagination: result.pagination,
+                data: result.receives
             })
         } catch (e) {
             next(e)

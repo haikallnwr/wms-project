@@ -65,7 +65,10 @@ export class ItemHandler {
     static async itemGetAll(req: Request, res: Response, next: NextFunction) {
         try {
             // Handling request parameter into service layer
-            const result = await ItemService.itemGetAll()
+            const page = Number(req.params.page as string) || 1
+            const perPage = Number(req.params.per_page as string) || 10
+
+            const result = await ItemService.itemGetAll(page, perPage)
 
             // Handling log to return console
             Logger.info(`Success get all item`, {
@@ -186,7 +189,10 @@ export class ItemHandler {
     static async itemUsedGetAll(req: Request, res: Response, next: NextFunction) {
         try {
             // Handling into service layer
-            const result = await ItemService.itemUsedGetAll()
+            const page = Number(req.params.page as string) || 1
+            const perPage = Number(req.params.per_page as string) || 10
+            
+            const result = await ItemService.itemUsedGetAll(page, perPage)
 
             // Handling log to return console
             Logger.info(`Success get all inv adjustment`, {
@@ -266,7 +272,10 @@ export class ItemHandler {
     static async itemCategoryGetAll(req: Request, res: Response, next: NextFunction) {
         try {
             // Handling into service layer
-            const result = await ItemService.itemCategoryGetAll()
+            const page = Number(req.params.page as string) || 1
+            const perPage = Number(req.params.per_page as string) || 10
+
+            const result = await ItemService.itemCategoryGetAll(page, perPage)
 
             // Handling log to return console
             Logger.info(`Success get all category`, {
