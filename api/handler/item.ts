@@ -81,7 +81,8 @@ export class ItemHandler {
                     code: 200,
                     msg: "Success get all item"
                 },
-                data: result
+                pagination: result.pagination,
+                data: result.items
             })
         } catch (e) {
             next(e)
@@ -205,7 +206,8 @@ export class ItemHandler {
                     code: 201,
                     msg: "Success get all log items"
                 },
-                data: result
+                pagination: result.pagination,
+                data: result.items
             })
         } catch (e) {
             next(e)
@@ -288,7 +290,8 @@ export class ItemHandler {
                     code: 201,
                     msg: "Success get all category"
                 },
-                data: result
+                pagination: result.pagination,
+                data: result.categories
             })
         } catch (e) {
             next(e)
