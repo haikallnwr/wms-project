@@ -94,17 +94,58 @@ export class OrderService {
         return toPurchaseOrderResponse(result)
     }
 
-    static async purchaseOrderGetAll(page: number = 1, perPage: number = 10) {
+    static async purchaseOrderGetAll(page: number, perPage: number, query: string) {
         const currentPage = page < 1 ? 1 : page
         const take = perPage < 1 ? 10 : perPage
 
         const skip = (currentPage - 1) * take
 
         const totalData = await prisma.purchase_orders.count()
+        const search = query?.trim()
 
         const result = await prisma.purchase_orders.findMany({
             skip: skip,
             take: take,
+            where: {
+                OR: [
+                    {
+                        code: {
+                            contains: search
+                        }
+                    },
+                    {
+                        warehouse: {
+                            is: {
+                                name: {
+                                    contains: search
+                                }
+                            }
+                        }
+                    },
+                    {
+                        supplier: {
+                            is: {
+                                name: {
+                                    contains: search
+                                }
+                            }
+                        }
+                    },
+                    {
+                        purchaseOrderDetails: {
+                            some: {
+                                item: {
+                                    is: {
+                                        item_name: {
+                                            contains: query
+                                        },
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
             orderBy: {
                 created_at: 'asc'
             },

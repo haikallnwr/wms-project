@@ -236,17 +236,58 @@ export class ReceiveService {
         return toReceiveItemResponse(result)
     }
 
-    static async receiveItemGetAll(page: number = 1, perPage: number = 10) {
+    static async receiveItemGetAll(page: number, perPage: number, query: string) {
         const currentPage = page < 1 ? 1 : page
         const take = perPage < 1 ? 10 : perPage
 
         const skip = (currentPage - 1) * take
 
         const totalData = await prisma.receive_items.count()
+        const search = query?.trim()
 
         const result = await prisma.receive_items.findMany({
             skip: skip,
             take: page,
+            where: {
+                OR: [
+                    {
+                        code: {
+                            contains: search
+                        }
+                    },
+                    {
+                        warehouse: {
+                            is: {
+                                name: {
+                                    contains: search
+                                }
+                            }
+                        }
+                    },
+                    {
+                        supplier: {
+                            is: {
+                                name: {
+                                    contains: search
+                                }
+                            }
+                        }
+                    },
+                    {
+                        receiveItemDetails: {
+                            some: {
+                                item: {
+                                    is: {
+                                        item_name: {
+                                            contains: query
+                                        },
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
             orderBy: {
                 receive_date: 'asc'
             },

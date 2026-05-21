@@ -45,6 +45,7 @@ model users {
 
   logActivities log_activities[]
   receiveItems  receive_items[]
+
 }
 
 model log_activities {
@@ -74,6 +75,7 @@ model items {
   logItems             log_items[]
   purchaseOrderDetails purchase_order_details[]
   receiveItemDetails   receive_item_details[]
+
 }
 
 model item_warehouses {
@@ -135,6 +137,7 @@ model log_items {
   updated_at   DateTime   @updatedAt @db.Timestamp(6)
   warehouse    warehouses @relation(fields: [warehouse_id], references: [id])
   item         items      @relation(fields: [item_id], references: [id])
+
 }
 
 model purchase_orders {

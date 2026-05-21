@@ -70,7 +70,7 @@ export class ItemService {
         return toItemResponse(result, logItem)
     }
 
-    static async itemGetAll(page: number, perPage: number) {
+    static async itemGetAll(page: number, perPage: number, query: string) {
         const currentPage = page < 1 ? 1 : page
         const take = perPage < 1 ? 10 : perPage
 
@@ -78,9 +78,39 @@ export class ItemService {
 
         const totalData = await prisma.items.count()
 
+        const search = query?.trim()
+
         const result = await prisma.items.findMany({
             skip: skip,
             take: take,
+            where: {
+                OR: [
+                    {
+                        item_name: {
+                            contains: search
+                        }
+                    },
+                    {
+                        item_brand: {
+                            contains: search
+                        }
+                    },
+                    {
+                        sku: {
+                            contains: search
+                        }
+                    },
+                    {
+                        category: {
+                            is: {
+                                category_name: {
+                                    contains: search
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
             orderBy: {
                 created_at: 'asc'
             },
@@ -268,7 +298,7 @@ export class ItemService {
         return toItemUsed(result)
     }
 
-    static async itemUsedGetAll(perPage: number, page: number) {
+    static async itemUsedGetAll(page: number, perPage: number, query: string) {
         const currentPage = page < 1 ? 1 : page
         const take = perPage < 1 ? 10 : perPage
 
@@ -282,13 +312,37 @@ export class ItemService {
             },
         })
 
+        const search = query?.trim()
         const result = await prisma.log_items.findMany({
             skip: skip,
             take: take,
             where: {
                 reason: {
                     not: 'RECEIVED_ITEM'
-                }
+                },
+                ...(search && {
+                    OR: [
+                        {
+
+                            warehouse: {
+                                is: {
+                                    name: {
+                                        contains: query,
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            item: {
+                                is: {
+                                    item_name: {
+                                        contains: query,
+                                    }
+                                }
+                            },
+                        }
+                    ]
+                })
             },
             include: {
                 item: true,
@@ -341,17 +395,32 @@ export class ItemService {
         return toItemCategoryResponse(result)
     }
 
-    static async itemCategoryGetAll(perPage: number, page: number) {
+    static async itemCategoryGetAll(page: number, perPage: number, query: string) {
         const currentPage = page < 1 ? 1 : page
         const take = perPage < 1 ? 10 : perPage
 
         const skip = (currentPage - 1) * take
 
         const totalData = await prisma.item_categories.count()
+        const search = query?.trim()
 
         const result = await prisma.item_categories.findMany({
             skip: skip,
             take: take,
+            where: {
+                OR: [
+                    {
+                        category_name: {
+                            contains: search
+                        }
+                    },
+                    {
+                        description: {
+                            contains: search
+                        }
+                    }
+                ]
+            },
             orderBy: {
                 created_at: 'asc'
             }
@@ -410,7 +479,7 @@ export class ItemService {
         return toItemCategoryResponse(result)
     }
 
-    static async itemGetByWaehouse(warehouse_id: number): Promise<ItemWarehouseListResponse[]> {
+    static async itemGetByWarehouse(warehouse_id: number): Promise<ItemWarehouseListResponse[]> {
         const result = await prisma.item_warehouses.findMany({
             where: {
                 warehouse_id: warehouse_id,
