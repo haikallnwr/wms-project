@@ -39,7 +39,11 @@ export const useCategory = () => {
   }, [isFormOpen]);
 
   const openForm = () => {
-    setIsFormOpen(!isFormOpen);
+    setIsFormOpen(true);
+  };
+
+  const closeForm = () => {
+    setIsFormOpen(false);
   };
 
   const handleCreate = async (data) => {
@@ -80,6 +84,7 @@ export const useCategory = () => {
     handleCreate,
     handleUpdate,
     openForm,
+    closeForm,
     isFormOpen,
     isLoading,
   };

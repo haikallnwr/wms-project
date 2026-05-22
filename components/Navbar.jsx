@@ -147,8 +147,8 @@ export default function Navbar({ serverSession }) {
               <span>Purchase Order</span>
             </Link>
           </li>
-          <li ref={managementDropDownRef} className={`md:relative md:py-2 md:border-b-2 ${pathname === "/warehouse" || pathname === "/supplier" || pathname === "/user" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
-            <button onClick={() => setIsDropDown(!isDropDown)} className={`flex gap-2 items-center py-3 px-4 ${pathname === "/warehouse" || pathname === "/supplier" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200 cursor-pointer`}>
+          <li ref={managementDropDownRef} className={`md:relative md:py-2 md:border-b-2 ${pathname === "/warehouse" || pathname === "/supplier" || pathname === "/user" || pathname === "/category" ? "md:border-b-sky-800" : "md:border-b-transparent"}`}>
+            <button onClick={() => setIsDropDown(!isDropDown)} className={`flex gap-2 items-center py-3 px-4 ${pathname === "/warehouse" || pathname === "/supplier" || pathname === "/user" || pathname === "/category" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200 cursor-pointer`}>
               <IconSettingsSpark size={20} stroke={1.5} />
               <span className="flex items-center gap-1">
                 <span>Management</span>
@@ -170,6 +170,11 @@ export default function Navbar({ serverSession }) {
               <li onClick={() => setIsMenuOpen(false)} className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link onClick={() => setIsDropDown(false)} href="/supplier" className="block w-full">
                   Supplier
+                </Link>
+              </li>
+              <li onClick={() => setIsMenuOpen(false)} className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                <Link onClick={() => setIsDropDown(false)} href="/category" className="block w-full">
+                  Category
                 </Link>
               </li>
               <li onClick={() => setIsMenuOpen(false)} className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
