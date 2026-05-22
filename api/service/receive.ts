@@ -243,11 +243,11 @@ export class ReceiveService {
         const skip = (currentPage - 1) * take
 
         const totalData = await prisma.receive_items.count()
-        const search = query?.trim()
+        const search = query?.trim() || ""
 
         const result = await prisma.receive_items.findMany({
             skip: skip,
-            take: page,
+            take: take,
             where: {
                 OR: [
                     {
@@ -256,19 +256,23 @@ export class ReceiveService {
                         }
                     },
                     {
-                        warehouse: {
-                            is: {
-                                name: {
-                                    contains: search
+                        purchaseOrder: {
+                            warehouse: {
+                                is: {
+                                    name: {
+                                        contains: search
+                                    }
                                 }
                             }
                         }
                     },
                     {
-                        supplier: {
-                            is: {
-                                name: {
-                                    contains: search
+                        purchaseOrder: {
+                            supplier: {
+                                is: {
+                                    name: {
+                                        contains: search
+                                    }
                                 }
                             }
                         }

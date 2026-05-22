@@ -69,7 +69,6 @@ export class ReceiveHandler {
             const perPage = Number(req.query.per_page as string) || 10
             const query = req.query.search as string
 
-
             const result = await ReceiveService.receiveItemGetAll(page, perPage, query)
 
             // Handling log to return console

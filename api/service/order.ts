@@ -101,7 +101,7 @@ export class OrderService {
         const skip = (currentPage - 1) * take
 
         const totalData = await prisma.purchase_orders.count()
-        const search = query?.trim()
+        const search = query?.trim() || ""
 
         const result = await prisma.purchase_orders.findMany({
             skip: skip,
