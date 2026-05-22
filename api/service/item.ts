@@ -402,7 +402,7 @@ export class ItemService {
         const skip = (currentPage - 1) * take
 
         const totalData = await prisma.item_categories.count()
-        const search = query?.trim()
+        const search = query?.trim() || ""
 
         const result = await prisma.item_categories.findMany({
             skip: skip,

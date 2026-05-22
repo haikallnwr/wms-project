@@ -288,9 +288,9 @@ export class ItemHandler {
             })
             
             // Response result into JSON
-            res.status(201).json({
+            res.status(200).json({
                 metadata: {
-                    code: 201,
+                    code: 200,
                     msg: "Success get all category"
                 },
                 pagination: result.pagination,
