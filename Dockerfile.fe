@@ -1,0 +1,41 @@
+# setup image for base docker
+FROM dhi.io/node:22-alpine3.23-sfw-ent-dev AS base
+
+# setup base workdir for save source code
+FROM base as deps
+WORKDIR /app
+
+# copy all source code into workdir exclude api source code
+COPY . .
+
+# run installation depedency
+RUN npm ci
+
+# build source code frontend
+FROM base AS builder
+WORKDIR /app 
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+
+# running build with npm
+RUN npm run build
+
+# conver image to production 
+FROM base as runner
+WORKDIR /app 
+
+ENV NODE_ENV=production
+
+# adding new user to running service
+RUN addgroup --system gid 1001 nodejs
+RUN adduser --system uid 1001 nextjs
+
+# copy source code from builder (public)
+COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+USER nextjs
+
+EXPOSE 3000
+CMD ["node", "server.js"]
