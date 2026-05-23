@@ -1,6 +1,6 @@
-<!-- ![erd](.github/ERD%20-%20Event%20Ticketing%20System.png) -->
+![erd](.github/diagaram%20erd.jpeg)
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" />
 
 ## Getting Started
 

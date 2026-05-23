@@ -11,11 +11,24 @@ datasource db {
   provider = "mysql"
 }
 
+/*
+  Description of RoleUser
+  ADMINISTRATOR: could be access all page to maintain all service in system
+  LOGISTIK: role for user of manage item, warehouse, reporting
+*/
 enum RoleUser {
   ADMINISTRATOR
   LOGISTIK
 }
 
+/*
+  Description of PurchaseOrderStatus
+  CLOSED: status of purchase order if have been receive items, it can update if user request update to endpoint
+  CREATED: the beginning status after create new purchase order 
+  PROCESSED: it can update if update status to PROCESSED, status for information user if PO has been produce
+  PARTIAL_RECEIVED: automatic status update if user receive item have outstanding qty (in any word, it's like half receive or receive with custom qty)
+  COMPLETED: automatic status update if user has been complete receive item
+*/
 enum PurchaseOrderStatus {
   CLOSED
   CREATED
@@ -24,6 +37,14 @@ enum PurchaseOrderStatus {
   COMPLETED
 }
 
+/*
+  Description of ReasonUsed
+  HUMAN_ERROR_PLUS: status if user have miss click while adjustment item (it will decrement qty)
+  HUMAN_ERROR_MINUS: status if user have miss click while adjustment item (it will increment qty)
+  PENGGUNAAN: status adjustment for user used item
+  PENAMBAHAN: status adjustment if user want to increment qty item
+  RECEIVE_ITEM: status while assign automatic if user create receive_item , it seem like PENAMBAHAN and will increment qty item 
+*/
 enum ReasonUsed {
   HUMAN_ERROR_PLUS
   HUMAN_ERROR_MINUS

@@ -5,6 +5,542 @@
   },
   "item": [
     {
+      "name": "Item",
+      "item": [
+        {
+          "name": "Deactive Item",
+          "event": [],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/items/deactive/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "deactive",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "7"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Item",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/items/get?page=1&per_page=10",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "get?page=1&per_page=10"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                },
+                {
+                  "key": "status",
+                  "value": "true"
+                },
+                {
+                  "key": "search",
+                  "value": "example"
+                }
+              ],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Get By Warehouse ID",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/items/warehouse/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "warehouse",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Detail Item",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/items/find/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "find",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Register Item",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/items/create",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "create"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"Ex-22236121\",\n  \"item_name\": \"Example Item F\",\n  \"item_brand\": \"Branding F\",\n  \"category_id\": 1,\n  \"warehouse_ids\": [3],\n  \"uom\": \"begi\",\n  \"begin_stock\": 22\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Item",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/items/update/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "update",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "2"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"warehouse_ids\": [3, 4]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Category",
+          "item": [
+            {
+              "name": "Category Register",
+              "event": [],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/items/category/create",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "items",
+                    "category",
+                    "create"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"category_name\": \"Category Example C\",\n  \"description\": \"It's category example C\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Deactive Category",
+              "event": [],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/items/category/deactive/:id",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "items",
+                    "category",
+                    "deactive",
+                    ":id"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Get All Category",
+              "event": [],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/items/category/get?page=1&per_page=1",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "items",
+                    "category",
+                    "get?page=1&per_page=1"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "per_page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "search",
+                      "value": ""
+                    }
+                  ],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "Get Detail Category",
+              "event": [],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/items/category/find/:id",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "items",
+                    "category",
+                    "find",
+                    ":id"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Update Category",
+              "event": [],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/items/category/update/:id",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "items",
+                    "category",
+                    "update",
+                    ":id"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"category_name\": \"Category Barang Berat\",\n  \"description\": \"It's category Barang Berat\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Inventory Adjustment",
+          "item": [
+            {
+              "name": "Used Item Get All",
+              "event": [],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/items/used/all?page=1&per_page=5&search=cc",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "items",
+                    "used",
+                    "all?page=1&per_page=5&search=cc"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "per_page",
+                      "value": "5"
+                    },
+                    {
+                      "key": "search",
+                      "value": "cc"
+                    }
+                  ],
+                  "variable": []
+                }
+              }
+            },
+            {
+              "name": "Used Item",
+              "event": [],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "auth": {
+                  "type": "noauth"
+                },
+                "description": "",
+                "url": {
+                  "raw": "{{url}}/api/items/used",
+                  "protocol": "",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "items",
+                    "used"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"item_id\": 5,\n  \"remarks\": \"Testing Of DSS Restock & Reorder Point\",\n  \"qty\": 8,\n  \"warehouse_id\": 2,\n  \"reason\": \"PENGGUNAAN\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Notification",
+      "item": [
+        {
+          "name": "DSS Restock Item Priority",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidW5hbWUiOiJsb2dvc3VzZXJfIiwiZnVsbF9uYW1lIjoiTG9naXN0aWsgVXNlciIsInJvbGUiOiJMT0dJU1RJSyIsImlhdCI6MTc3Nzc4NTQwNiwiZXhwIjoxNzc4MjE3NDA2fQ.xMuz5d_O57DPUrQAl844_g1gOxHqDf9Iiwmd_MEm22k",
+                "disabled": true,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/notifications/dss_restock",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "dss_restock"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "Management",
       "item": [
         {
@@ -286,452 +822,6 @@
       ]
     },
     {
-      "name": "Item",
-      "item": [
-        {
-          "name": "Deactive Item",
-          "event": [],
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/items/deactive/:id",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "items",
-                "deactive",
-                ":id"
-              ],
-              "query": [],
-              "variable": [
-                {
-                  "key": "id",
-                  "value": ""
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Get All Item",
-          "event": [],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/items/get",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "items",
-                "get"
-              ],
-              "query": [],
-              "variable": []
-            }
-          }
-        },
-        {
-          "name": "Get By Warehouse ID",
-          "event": [],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/items/warehouse/:id",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "items",
-                "warehouse",
-                ":id"
-              ],
-              "query": [],
-              "variable": [
-                {
-                  "key": "id",
-                  "value": "3"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Get Detail Item",
-          "event": [],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/items/find/:id",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "items",
-                "find",
-                ":id"
-              ],
-              "query": [],
-              "variable": [
-                {
-                  "key": "id",
-                  "value": "1"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Register Item",
-          "event": [],
-          "request": {
-            "method": "POST",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/items/create",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "items",
-                "create"
-              ],
-              "query": [],
-              "variable": []
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"sku\": \"Ex-22236121\",\n  \"item_name\": \"Example Item F\",\n  \"item_brand\": \"Branding F\",\n  \"category_id\": 1,\n  \"warehouse_ids\": [3],\n  \"uom\": \"begi\",\n  \"begin_stock\": 22\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Update Item",
-          "event": [],
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/items/update/:id",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "items",
-                "update",
-                ":id"
-              ],
-              "query": [],
-              "variable": [
-                {
-                  "key": "id",
-                  "value": "2"
-                }
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"warehouse_ids\": [3, 4]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Inventory Adjustment",
-          "item": [
-            {
-              "name": "Used Item Get All",
-              "event": [],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/items/used/all",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "items",
-                    "used",
-                    "all"
-                  ],
-                  "query": [],
-                  "variable": []
-                }
-              }
-            },
-            {
-              "name": "Used Item",
-              "event": [],
-              "request": {
-                "method": "POST",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/items/used",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "items",
-                    "used"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"item_id\": 5,\n  \"remarks\": \"Testing Of DSS Restock & Reorder Point\",\n  \"qty\": 8,\n  \"warehouse_id\": 2,\n  \"reason\": \"PENGGUNAAN\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "Category",
-          "item": [
-            {
-              "name": "Category Register",
-              "event": [],
-              "request": {
-                "method": "POST",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/items/category/create",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "items",
-                    "category",
-                    "create"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"category_name\": \"Category Example B\",\n  \"description\": \"It's category example B\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              }
-            },
-            {
-              "name": "Deactive Category",
-              "event": [],
-              "request": {
-                "method": "DELETE",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/items/category/deactive/:id",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "items",
-                    "category",
-                    "deactive",
-                    ":id"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": "2"
-                    }
-                  ]
-                }
-              }
-            },
-            {
-              "name": "Get All Category",
-              "event": [],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/items/category/get",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "items",
-                    "category",
-                    "get"
-                  ],
-                  "query": [],
-                  "variable": []
-                }
-              }
-            },
-            {
-              "name": "Get Detail Category",
-              "event": [],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/items/category/find/:id",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "items",
-                    "category",
-                    "find",
-                    ":id"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": "1"
-                    }
-                  ]
-                }
-              }
-            },
-            {
-              "name": "Update Category",
-              "event": [],
-              "request": {
-                "method": "PUT",
-                "header": [],
-                "auth": {
-                  "type": "noauth"
-                },
-                "description": "",
-                "url": {
-                  "raw": "{{url}}/api/items/category/update/:id",
-                  "protocol": "",
-                  "host": [
-                    "{{url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "items",
-                    "category",
-                    "update",
-                    ":id"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "key": "id",
-                      "value": "1"
-                    }
-                  ]
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"category_name\": \"Category Barang Berat\",\n  \"description\": \"It's category Barang Berat\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "Purchase Order",
       "item": [
         {
@@ -760,7 +850,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"warehouse_id\": 1,\n  \"supplier_id\": 1,\n  \"remarks\": \"Example create new PO Warehouse E\",\n  \"order_details\": [\n    {\n      \"item_id\": 5,\n      \"qty\": 13\n    }\n  ]\n}",
+              "raw": "{\n  \"warehouse_id\": 1,\n  \"supplier_id\": 1,\n  \"remarks\": \"Example create new PO Warehouse E\",\n  \"order_details\": [\n    {\n      \"item_id\": 5,\n      \"qty\": 6\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -780,7 +870,7 @@
             },
             "description": "",
             "url": {
-              "raw": "{{url}}/api/purchase_orders/get",
+              "raw": "{{url}}/api/purchase_orders/get?page=2&per_page=2&search=test",
               "protocol": "",
               "host": [
                 "{{url}}"
@@ -788,9 +878,22 @@
               "path": [
                 "api",
                 "purchase_orders",
-                "get"
+                "get?page=2&per_page=2&search=test"
               ],
-              "query": [],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "2"
+                },
+                {
+                  "key": "per_page",
+                  "value": "2"
+                },
+                {
+                  "key": "search",
+                  "value": "test"
+                }
+              ],
               "variable": []
             }
           }
@@ -890,6 +993,276 @@
                   "value": "2"
                 }
               ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Receive Item",
+      "item": [
+        {
+          "name": "Create Receive Item",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/receive_items/create",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "receive_items",
+                "create"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"purchase_order_id\": 7,\n  \"receive_date\": \"2026-05-12\",\n  \"remarks\": \"Example Receive Item E\",\n  \"items\": [\n    {\n      \"item_id\": 5,\n      \"receive_qty\": 3,\n      \"remarks\": \"Receive 4 qty\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get All Receive Item",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/receive_items/get?search=test&page=1&per_page=10",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "receive_items",
+                "get?search=test&page=1&per_page=10"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "test"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                }
+              ],
+              "variable": []
+            }
+          }
+        },
+        {
+          "name": "Get Detail Receive Item",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/receive_items/find/:id",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "receive_items",
+                "find",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "Get Me",
+          "event": [],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidW5hbWUiOiJsb2dvc3VzZXJfIiwiZnVsbF9uYW1lIjoiTG9naXN0aWsgVXNlciIsInJvbGUiOiJMT0dJU1RJSyIsImlhdCI6MTc3Nzc4NTQwNiwiZXhwIjoxNzc4MjE3NDA2fQ.xMuz5d_O57DPUrQAl844_g1gOxHqDf9Iiwmd_MEm22k",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/users/me",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "me"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/users/login",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "login"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"uname\": \"pablogavi\",\n  \"password\": \"123456789\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Register User",
+          "event": [],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/users/register",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "register"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Logistik User\",\n  \"uname\": \"logosuser_\",\n  \"password\": \"123456789\",\n  \"city\": \"BEKASI\",\n  \"role\": \"LOGISTIK\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "event": [],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidW5hbWUiOiJsb2dvc3VzZXJfIiwiZnVsbF9uYW1lIjoiTG9naXN0aWsgVXNlciIsInJvbGUiOiJMT0dJU1RJSyIsImlhdCI6MTc3Nzc4NTQwNiwiZXhwIjoxNzc4MjE3NDA2fQ.xMuz5d_O57DPUrQAl844_g1gOxHqDf9Iiwmd_MEm22k",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "{{url}}/api/users/update",
+              "protocol": "",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "update"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"KAMPUNG GEDONG\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         }
@@ -1090,310 +1463,6 @@
               }
             }
           ]
-        }
-      ]
-    },
-    {
-      "name": "Receive Item",
-      "item": [
-        {
-          "name": "Create Receive Item",
-          "event": [],
-          "request": {
-            "method": "POST",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/receive_items/create",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "receive_items",
-                "create"
-              ],
-              "query": [],
-              "variable": []
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"purchase_order_id\": 4,\n  \"receive_date\": \"2026-05-07\",\n  \"remarks\": \"Example Receive Item\",\n  \"items\": [\n    {\n      \"item_id\": 6,\n      \"receive_qty\": 5,\n      \"remarks\": \"Receive 5 qty\"\n    },\n    {\n      \"item_id\": 3,\n      \"receive_qty\": 1,\n      \"remarks\": \"Receive 1 qty\"\n    }\n  ]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Get All Receive Item",
-          "event": [],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/receive_items/get",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "receive_items",
-                "get"
-              ],
-              "query": [],
-              "variable": []
-            }
-          }
-        },
-        {
-          "name": "Get Detail Receive Item",
-          "event": [],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/receive_items/find/:id",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "receive_items",
-                "find",
-                ":id"
-              ],
-              "query": [],
-              "variable": [
-                {
-                  "key": "id",
-                  "value": "5"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "User",
-      "item": [
-        {
-          "name": "Get Me",
-          "event": [],
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidW5hbWUiOiJsb2dvc3VzZXJfIiwiZnVsbF9uYW1lIjoiTG9naXN0aWsgVXNlciIsInJvbGUiOiJMT0dJU1RJSyIsImlhdCI6MTc3Nzc4NTQwNiwiZXhwIjoxNzc4MjE3NDA2fQ.xMuz5d_O57DPUrQAl844_g1gOxHqDf9Iiwmd_MEm22k",
-                "disabled": false,
-                "type": "default"
-              }
-            ],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/users/me",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "me"
-              ],
-              "query": [],
-              "variable": []
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Login User",
-          "event": [],
-          "request": {
-            "method": "POST",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/users/login",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "login"
-              ],
-              "query": [],
-              "variable": []
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"uname\": \"pablogavi\",\n  \"password\": \"123456789\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Register User",
-          "event": [],
-          "request": {
-            "method": "POST",
-            "header": [],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/users/register",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "register"
-              ],
-              "query": [],
-              "variable": []
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"full_name\": \"Logistik User\",\n  \"uname\": \"logosuser_\",\n  \"password\": \"123456789\",\n  \"city\": \"BEKASI\",\n  \"role\": \"LOGISTIK\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Update User",
-          "event": [],
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidW5hbWUiOiJsb2dvc3VzZXJfIiwiZnVsbF9uYW1lIjoiTG9naXN0aWsgVXNlciIsInJvbGUiOiJMT0dJU1RJSyIsImlhdCI6MTc3Nzc4NTQwNiwiZXhwIjoxNzc4MjE3NDA2fQ.xMuz5d_O57DPUrQAl844_g1gOxHqDf9Iiwmd_MEm22k",
-                "disabled": false,
-                "type": "default"
-              }
-            ],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/users/update",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "update"
-              ],
-              "query": [],
-              "variable": []
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"city\": \"KAMPUNG GEDONG\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Notification",
-      "item": [
-        {
-          "name": "DSS Restock Item Priority",
-          "event": [],
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidW5hbWUiOiJsb2dvc3VzZXJfIiwiZnVsbF9uYW1lIjoiTG9naXN0aWsgVXNlciIsInJvbGUiOiJMT0dJU1RJSyIsImlhdCI6MTc3Nzc4NTQwNiwiZXhwIjoxNzc4MjE3NDA2fQ.xMuz5d_O57DPUrQAl844_g1gOxHqDf9Iiwmd_MEm22k",
-                "disabled": true,
-                "type": "default"
-              }
-            ],
-            "auth": {
-              "type": "noauth"
-            },
-            "description": "",
-            "url": {
-              "raw": "{{url}}/api/notifications/dss_restock",
-              "protocol": "",
-              "host": [
-                "{{url}}"
-              ],
-              "path": [
-                "api",
-                "notifications",
-                "dss_restock"
-              ],
-              "query": [],
-              "variable": []
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
         }
       ]
     }
