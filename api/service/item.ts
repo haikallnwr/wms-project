@@ -70,15 +70,48 @@ export class ItemService {
         return toItemResponse(result, logItem)
     }
 
-    static async itemGetAll(page: number, perPage: number, query: string) {
+    static async itemGetAll(page: number, perPage: number, query: string, status?: string) {
         const currentPage = page < 1 ? 1 : page
         const take = perPage < 1 ? 10 : perPage
 
         const skip = (currentPage - 1) * take
-
-        const totalData = await prisma.items.count()
-
         const search = query?.trim()
+        const statsToBoolean: boolean | undefined = status === "true"  ? true : status === "false" ? false : undefined
+        
+        const totalData = await prisma.items.count({
+            where: {
+                OR: [
+                    {
+                        item_name: {
+                            contains: search
+                        }
+                    },
+                    {
+                        item_brand: {
+                            contains: search
+                        }
+                    },
+                    {
+                        sku: {
+                            contains: search
+                        }
+                    },
+                    {
+                        category: {
+                            is: {
+                                category_name: {
+                                    contains: search
+                                }
+                            }
+                        }
+                    },
+                ],
+                ...(statsToBoolean !== undefined && {
+                    isActive: statsToBoolean
+                })
+            }
+        })
+
 
         const result = await prisma.items.findMany({
             skip: skip,
@@ -108,8 +141,11 @@ export class ItemService {
                                 }
                             }
                         }
-                    }
-                ]
+                    },
+                ],
+                ...(statsToBoolean !== undefined && {
+                    isActive: statsToBoolean
+                })
             },
             orderBy: {
                 created_at: 'asc'
@@ -303,16 +339,40 @@ export class ItemService {
         const take = perPage < 1 ? 10 : perPage
 
         const skip = (currentPage - 1) * take
+        const search = query?.trim()
+
 
         const totalData = await prisma.log_items.count({
             where: {
                 reason: {
                     not: 'RECEIVED_ITEM'
-                }
+                },
+                ...(search && {
+                    OR: [
+                        {
+
+                            warehouse: {
+                                is: {
+                                    name: {
+                                        contains: query,
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            item: {
+                                is: {
+                                    item_name: {
+                                        contains: query,
+                                    }
+                                }
+                            },
+                        }
+                    ]
+                })
             },
         })
 
-        const search = query?.trim()
         const result = await prisma.log_items.findMany({
             skip: skip,
             take: take,
@@ -400,9 +460,24 @@ export class ItemService {
         const take = perPage < 1 ? 10 : perPage
 
         const skip = (currentPage - 1) * take
-
-        const totalData = await prisma.item_categories.count()
         const search = query?.trim() || ""
+
+        const totalData = await prisma.item_categories.count({
+            where: {
+                OR: [
+                    {
+                        category_name: {
+                            contains: search
+                        }
+                    },
+                    {
+                        description: {
+                            contains: search
+                        }
+                    }
+                ]
+            }
+        })
 
         const result = await prisma.item_categories.findMany({
             skip: skip,

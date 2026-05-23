@@ -69,7 +69,6 @@ export class OrderHandler {
             const perPage = Number(req.query.per_page as string) || 10
             const query = req.query.search as string
 
-
             const result = await OrderService.purchaseOrderGetAll(page, perPage, query)
 
             // Handling log to return console

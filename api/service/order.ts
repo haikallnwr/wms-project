@@ -99,9 +99,50 @@ export class OrderService {
         const take = perPage < 1 ? 10 : perPage
 
         const skip = (currentPage - 1) * take
-
-        const totalData = await prisma.purchase_orders.count()
         const search = query?.trim() || ""
+
+        const totalData = await prisma.purchase_orders.count({
+            where: {
+                OR: [
+                    {
+                        code: {
+                            contains: search
+                        }
+                    },
+                    {
+                        warehouse: {
+                            is: {
+                                name: {
+                                    contains: search
+                                }
+                            }
+                        }
+                    },
+                    {
+                        supplier: {
+                            is: {
+                                name: {
+                                    contains: search
+                                }
+                            }
+                        }
+                    },
+                    {
+                        purchaseOrderDetails: {
+                            some: {
+                                item: {
+                                    is: {
+                                        item_name: {
+                                            contains: query
+                                        },
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
+            }
+        })
 
         const result = await prisma.purchase_orders.findMany({
             skip: skip,

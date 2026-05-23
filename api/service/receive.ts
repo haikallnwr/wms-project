@@ -242,8 +242,53 @@ export class ReceiveService {
 
         const skip = (currentPage - 1) * take
 
-        const totalData = await prisma.receive_items.count()
         const search = query?.trim() || ""
+        const totalData = await prisma.receive_items.count({
+            where: {
+                OR: [
+                    {
+                        code: {
+                            contains: search
+                        }
+                    },
+                    {
+                        purchaseOrder: {
+                            warehouse: {
+                                is: {
+                                    name: {
+                                        contains: search
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    {
+                        purchaseOrder: {
+                            supplier: {
+                                is: {
+                                    name: {
+                                        contains: search
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    {
+                        receiveItemDetails: {
+                            some: {
+                                item: {
+                                    is: {
+                                        item_name: {
+                                            contains: query
+                                        },
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
+            }
+        })
 
         const result = await prisma.receive_items.findMany({
             skip: skip,

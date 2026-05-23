@@ -67,9 +67,10 @@ export class ItemHandler {
             // Handling request parameter into service layer
             const page = Number(req.query.page as string) || 1
             const perPage = Number(req.query.per_page as string) || 10
-            const query = req.query.search as string
+            const query = req.query.search as string || ""
+            const status = req.query.status as string
 
-            const result = await ItemService.itemGetAll(page, perPage, query)
+            const result = await ItemService.itemGetAll(page, perPage, query, status)
 
             // Handling log to return console
             Logger.info(`Success get all item`, {
@@ -193,7 +194,7 @@ export class ItemHandler {
             // Handling into service layer
             const page = Number(req.query.page as string) || 1
             const perPage = Number(req.query.per_page as string) || 10
-            const query = req.query.search as string
+            const query = req.query.search as string || ""
             
             const result = await ItemService.itemUsedGetAll(page, perPage, query)
 
@@ -278,7 +279,7 @@ export class ItemHandler {
             // Handling into service layer
             const page = Number(req.query.page as string) || 1
             const perPage = Number(req.query.per_page as string) || 10
-            const query = req.query.search as string
+            const query = req.query.search as string || ""
 
             const result = await ItemService.itemCategoryGetAll(page, perPage, query)
 
