@@ -14,6 +14,12 @@ export const useInventoryFetch = () => {
   const search = searchParams.get("search") || "";
 
   const [searchInput, setSearchInput] = useState(search);
+  const [prevSearch, setPrevSearch] = useState(search);
+
+  if (search !== prevSearch) {
+    setPrevSearch(search);
+    setSearchInput(search);
+  }
 
   useEffect(() => {
     getAllUsedItem({ page, search });

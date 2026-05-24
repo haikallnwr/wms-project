@@ -38,7 +38,7 @@ export default function UsedItemTable() {
           <table className="w-full text-sm min-w-250">
             <thead className="border-b border-zinc-300 dark:border-zinc-700 bg-zinc-50 text-zinc-700 dark:text-zinc-200 dark:bg-zinc-800">
               <tr className="text-left uppercase">
-                <th className="py-6 px-6 font-medium">Item Name</th>
+                <th className="py-6 px-8 font-medium">Item Name</th>
                 <th className="py-6 px-4 font-medium">Warehouse Name</th>
                 <th className="py-6 px-4 font-medium">Quantity</th>
                 <th className="py-6 px-4 font-medium">Reason</th>
@@ -59,7 +59,7 @@ export default function UsedItemTable() {
               ) : (
                 usedItems.map((ui) => (
                   <tr key={ui.id} className={`bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100/50 dark:hover:bg-zinc-600/25 transition-colors text-left border-b border-zinc-200 dark:border-zinc-700/50 `}>
-                    <td className="py-3 px-6">{ui.item_name}</td>
+                    <td className="py-3 px-8">{ui.item_name}</td>
                     <td className="py-3 px-4">{ui.warehouse_name}</td>
                     <td className="py-3 px-4">{ui.qty}</td>
                     <td className="py-3 px-4">

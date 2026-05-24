@@ -15,6 +15,12 @@ export const useItemFetch = (id = null) => {
   const status = searchParams.get("status") || "";
 
   const [searchInput, setSearchInput] = useState(search);
+  const [prevSearch, setPrevSearch] = useState(search);
+
+  if (search !== prevSearch) {
+    setPrevSearch(search);
+    setSearchInput(search);
+  }
 
   useEffect(() => {
     if (id) {

@@ -25,7 +25,7 @@ export default function Pagination({ currentPage, totalPage, onPageChange }) {
 
   return (
     <div className="flex items-center gap-1">
-      <button onClick={() => onPageChange(currentPage - 1)} disabled={currentPage <= 1} className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-300 text-zinc-700 disabled:opacity-50 disabled:pointer-events-none cursor-pointer hover:bg-zinc-300 transition-colors">
+      <button onClick={() => onPageChange(currentPage - 1)} disabled={currentPage <= 1} className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-300 disabled:opacity-50 disabled:pointer-events-none cursor-pointer hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-colors">
         <IconChevronLeft size={20} />
       </button>
 
@@ -39,13 +39,13 @@ export default function Pagination({ currentPage, totalPage, onPageChange }) {
             key={`page-${page}`}
             onClick={() => onPageChange(page)}
             className={`w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer
-              ${currentPage === page ? "bg-sky-700 text-white" : "text-zinc-700 hover:bg-zinc-300"}`}
+              ${currentPage === page ? "bg-sky-700 text-white" : "text-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-700 hover:bg-zinc-300"}`}
           >
             {page}
           </button>
         ),
       )}
-      <button onClick={() => onPageChange(currentPage + 1)} disabled={currentPage >= totalPage} className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-300 text-zinc-700 disabled:opacity-50 disabled:pointer-events-none  hover:bg-zinc-300 transition-colors cursor-pointer">
+      <button onClick={() => onPageChange(currentPage + 1)} disabled={currentPage >= totalPage} className="w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-300 disabled:opacity-50 disabled:pointer-events-none  hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-colors cursor-pointer">
         <IconChevronRight size={20} />
       </button>
     </div>

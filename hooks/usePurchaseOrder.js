@@ -14,6 +14,12 @@ export const usePurchaseOrderFetch = (id = null) => {
   const search = searchParams.get("search") || "";
 
   const [searchInput, setSearchInput] = useState(search);
+  const [prevSearch, setPrevSearch] = useState(search);
+
+  if (search !== prevSearch) {
+    setPrevSearch(search);
+    setSearchInput(search);
+  }
 
   useEffect(() => {
     if (id) {
