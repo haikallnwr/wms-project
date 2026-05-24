@@ -30,7 +30,6 @@ export const useCategory = () => {
 
   const { createCategory, updateCategory } = useCategoryStore();
 
-  // Lock parent page scroll when form is open
   useEffect(() => {
     document.body.style.overflow = isFormOpen ? "hidden" : "";
     return () => {

@@ -13,6 +13,9 @@ export const useCategoryStore = create((set, get) => ({
     try {
       const response = await categoryService.create(body);
       await get().getAllCategory();
+      if (response.data) {
+        set({ categoryDetail: response.data });
+      }
       return { success: true, data: response.data };
     } catch (error) {
       const message = parsedError(error.response?.err);
@@ -24,6 +27,10 @@ export const useCategoryStore = create((set, get) => ({
     try {
       const response = await categoryService.update(id, body);
       await get().getAllCategory();
+      if (get().categoryDetail?.id === id) {
+        set({ categoryDetail: response.data });
+      }
+
       return { success: true, data: response.data };
     } catch (error) {
       const message = parsedError(error.response?.err);
@@ -44,6 +51,8 @@ export const useCategoryStore = create((set, get) => ({
   },
 
   getAllCategory: async () => {
+    set({ isFetching: true, fetchError: null });
+
     try {
       const response = await categoryService.getAll();
       const activeCategory = response.data.filter((category) => category.isActive === true);
@@ -58,6 +67,10 @@ export const useCategoryStore = create((set, get) => ({
     try {
       const response = await categoryService.deactivate(id);
       await get().getAllCategory();
+      if (get().categoryDetail?.id === id) {
+        set({ categoryDetail: null });
+      }
+
       return { success: true, data: response.data };
     } catch (error) {
       const message = parsedError(error.response?.err);
