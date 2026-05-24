@@ -130,8 +130,8 @@ export default function CreateItemForm({ className, onClick, mode = "create", it
           )}
         />
 
-        <button type="submit" className="w-full py-3 bg-sky-700 border-none rounded-lg  text-sm font-medium  text-white cursor-pointer mt-4 transition-all duration-200 ease-in-out hover:bg-sky-800 disabled:opacity-60 disabled:cursor-not-allowed  flex items-center justify-center">
-          {isLoading ? <IconLoader className="animate-spin [animation-duration:2s]" /> : { isUpdate } ? "Update" : "Create"}
+        <button disabled={isLoading} type="submit" className="w-full py-3 bg-sky-700 border-none rounded-lg  text-sm font-medium  text-white cursor-pointer mt-4 transition-all duration-200 ease-in-out hover:bg-sky-800 disabled:opacity-60 disabled:cursor-not-allowed  flex items-center justify-center">
+          {isLoading ? <IconLoader className="animate-spin [animation-duration:2s]" /> : isUpdate ? "Update" : "Create"}
         </button>
       </form>
     </div>

@@ -8,7 +8,7 @@ export default function DeactivateConfirmation({ title, message, onCancel, onDea
         <button onClick={onCancel} className="px-4 py-2  rounded-lg w-full border border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer">
           Cancel
         </button>
-        <button onClick={onDeactivate} className="px-4 py-2 border bg-red-700 hover:bg-red-800 rounded-lg w-full text-white transition-all cursor-pointer">
+        <button onClick={onDeactivate} className="px-4 py-2 bg-red-700 hover:bg-red-800 rounded-lg w-full text-white transition-all cursor-pointer">
           Deactivate
         </button>
       </div>

@@ -13,7 +13,7 @@ export default function MarkStatusConfirmation({ title, message, onCancel, onCon
         <button onClick={onCancel} className="px-4 py-2 rounded-lg w-full border border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all cursor-pointer">
           Cancel
         </button>
-        <button onClick={onConfirm} className={`px-4 py-2 border ${variantStyles[variant] || variantStyles.amber} rounded-lg w-full text-white transition-all cursor-pointer`}>
+        <button onClick={onConfirm} className={`px-4 py-2 ${variantStyles[variant] || variantStyles.amber} rounded-lg w-full text-white transition-all cursor-pointer`}>
           {confirmLabel}
         </button>
       </div>

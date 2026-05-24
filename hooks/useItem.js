@@ -1,25 +1,84 @@
 import { useItemStore } from "@/store/useItemStore";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
+import { useDebouncedCallback } from "use-debounce";
 import { toast } from "sonner";
 
 export const useItemFetch = (id = null) => {
-  const { items, itemDetail, getAllItem, getItemDetail, isFetching, fetchError } = useItemStore();
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const { items, itemDetail, getAllItem, getItemDetail, pagination, isFetching, fetchError } = useItemStore();
+
+  const page = Number(searchParams.get("page")) || 1;
+  const search = searchParams.get("search") || "";
+  const status = searchParams.get("status") || "";
+
+  const [searchInput, setSearchInput] = useState(search);
 
   useEffect(() => {
     if (id) {
       getItemDetail(id);
     } else {
-      getAllItem();
+      getAllItem({
+        page,
+        search: searchParams.get("search") || "",
+        status: searchParams.get("status") || undefined,
+      });
     }
-  }, [id, getAllItem, getItemDetail]);
+  }, [id, searchParams.toString()]);
+
+  const setSearch = useDebouncedCallback((value) => {
+    const params = new URLSearchParams(searchParams);
+    if (value) {
+      params.set("search", value);
+    } else {
+      params.delete("search");
+    }
+
+    params.set("page", "1");
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  }, 500);
+
+  const handleSearch = (value) => {
+    setSearchInput(value);
+    setSearch(value);
+  };
+
+  const setStatus = (value) => {
+    const params = new URLSearchParams(searchParams);
+    if (value) {
+      params.set("status", value);
+    } else {
+      params.delete("status");
+    }
+
+    params.set("page", "1");
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  };
+
+  const setPage = (newPage) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("page", String(newPage));
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+  };
+
+  const showSkeleton = items.length === 0 && (isFetching || pagination === null);
 
   return {
+    showSkeleton,
     isFetching,
     fetchError,
     items,
     itemDetail,
-    refetch: () => (id ? getItemDetail(id) : getAllItem()),
+    pagination,
+    status,
+    setStatus,
+    search: searchInput,
+    setSearch: handleSearch,
+    page,
+    setPage,
+    refetch: () => (id ? getPurchaseOrderDetail(id) : getAllPurchaseOrder({ page, search: searchParams.get("search") || "" })),
   };
 };
 
@@ -48,7 +107,6 @@ export const useItem = () => {
   const [seeDetail, setSeeDetail] = useState(false);
   const router = useRouter();
 
-  // Lock parent page scroll when item detail or form is open
   useEffect(() => {
     document.body.style.overflow = seeDetail || isFormOpen ? "hidden" : "";
     return () => {
@@ -95,7 +153,6 @@ export const useItem = () => {
 
     if (result.success) {
       toast.success("Successful", { description: "Item successfuly created", position: "top-center" });
-      router.refresh();
     } else {
       toast.error("Failed", { description: result.error || "Failed to create item", position: "top-center" });
     }
@@ -112,7 +169,6 @@ export const useItem = () => {
 
     if (result.success) {
       toast.success("Successful", { description: "Item successfuly updated", position: "top-center" });
-      router.refresh();
     } else {
       toast.error("Failed", { description: result.error || "Failed to update item", position: "top-center" });
     }

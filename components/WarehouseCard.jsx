@@ -26,11 +26,11 @@ export default function WarehouseCard() {
         {warehouses.map((w) => (
           <div key={w.id} className="group rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100/50 dark:hover:bg-zinc-700/25 transition-all duration-200">
             <div className="flex items-start justify-between px-5 pt-5 pb-3">
-              <div className="relative flex flex-col gap-2">
+              <div className="relative flex flex-col gap-2 w-full">
                 <div className="">
                   <div className="absolute w-2 h-3 bg-sky-700 -mt-2 -ml-7 -z-10"></div>
                   <div className="absolute w-2 h-2 bg-sky-900 -mt-3 -ml-7 -z-10 rounded-l-lg"></div>
-                  <h3 className="absolute font-medium -ml-7 px-4 py-2 -mt-1 bg-sky-700 text-white rounded-lg text-sm w-max">{w.name}</h3>
+                  <h3 className="absolute font-medium -ml-7 px-4 py-2 -mt-1 bg-sky-700 text-white rounded-lg text-sm max-w-full min-w-45">{w.name}</h3>
                 </div>
               </div>
 

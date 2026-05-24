@@ -62,7 +62,7 @@ export default function ItemDetail({ className, onClick, item }) {
               <div className="flex items-center gap-4">
                 <IconBox className="text-white p-1 bg-sky-700 rounded-lg" size={36} />
 
-                <p className="text-xl text-zinc-700 dark:text-zinc-200 font-medium">{itemDetail?.item_name}</p>
+                <p className="text-lg text-zinc-700 dark:text-zinc-200 font-medium">{itemDetail?.item_name}</p>
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-3 gap-6 ">

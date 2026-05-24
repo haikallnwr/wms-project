@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { itemService } from "@/service/itemService";
 import MultiSelectCustom from "../ui/multiSelect";
 import { supplierService } from "@/service/supplierService";
@@ -14,7 +14,7 @@ export default function ReportFilterReceiveItem({ onProcess }) {
   const [warehouses, setWarehouses] = useState([]);
   const [suppliers, setSuppliers] = useState([]);
 
-  const { register, handleSubmit, reset, setValue, watch } = useForm({
+  const { register, handleSubmit, reset, setValue, control } = useForm({
     defaultValues: {
       from_date: "",
       to_date: "",
@@ -24,9 +24,9 @@ export default function ReportFilterReceiveItem({ onProcess }) {
     },
   });
 
-  const selectedItemIds = watch("item_ids") ?? [];
-  const selectedWarehouseIds = watch("warehouse_ids") ?? [];
-  const selectedSupplierIds = watch("supplier_ids") ?? [];
+  const selectedItemIds = useWatch({ control, name: "item_ids" }) ?? [];
+  const selectedWarehouseIds = useWatch({ control, name: "warehouse_ids" }) ?? [];
+  const selectedSupplierIds = useWatch({ control, name: "supplier_ids" }) ?? [];
 
   useEffect(() => {
     fetchItems();
@@ -92,7 +92,7 @@ export default function ReportFilterReceiveItem({ onProcess }) {
 
       {open && <div onClick={() => setOpen(false)} className="fixed inset-0 bg-black/30 z-[99]" />}
 
-      <div className={`fixed top-0 right-0 h-full w-full sm:sm:w-[380px] bg-white z-[100] bg-white shadow-2xl transition-transform duration-300 flex flex-col ${open ? "translate-x-0" : "translate-x-full"}`}>
+      <div className={`fixed top-0 right-0 h-full w-full sm:sm:w-[380px] bg-white z-[100] shadow-2xl transition-transform duration-300 flex flex-col ${open ? "translate-x-0" : "translate-x-full"}`}>
         <div className="px-6 py-5 border-b flex items-center justify-between">
           <div>
             <h2 className="text-lg font-semibold">Report Filters</h2>

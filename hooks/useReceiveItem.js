@@ -1,25 +1,65 @@
 import { useReceiveItemStore } from "@/store/useReceiveItemStore";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
+import { useDebouncedCallback } from "use-debounce";
 import { toast } from "sonner";
 
 export const useReceiveItemFetch = (id = null) => {
-  const { receiveItems, receiveItemDetail, getAllReceiveItem, getReceiveItemDetail, isFetching, fetchError } = useReceiveItemStore();
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const { receiveItems, receiveItemDetail, getAllReceiveItem, getReceiveItemDetail, isFetching, fetchError, pagination } = useReceiveItemStore();
+
+  const page = Number(searchParams.get("page")) || 1;
+  const search = searchParams.get("search") || "";
+
+  const [searchInput, setSearchInput] = useState(search);
 
   useEffect(() => {
     if (id) {
       getReceiveItemDetail(id);
     } else {
-      getAllReceiveItem();
+      getAllReceiveItem({ page, search });
     }
-  }, [id, getAllReceiveItem, getReceiveItemDetail]);
+  }, [id, getAllReceiveItem, getReceiveItemDetail, page, search]);
+
+  const setSearch = useDebouncedCallback((value) => {
+    const params = new URLSearchParams(searchParams);
+    if (value) {
+      params.set("search", value);
+    } else {
+      params.delete("search");
+    }
+
+    params.set("page", "1");
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  }, 300);
+
+  const handleSearch = (value) => {
+    setSearchInput(value);
+    setSearch(value);
+  };
+
+  const setPage = (newPage) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("page", String(newPage));
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+  };
+
+  const showSkeleton = receiveItems.length === 0 && (isFetching || pagination === null);
 
   return {
+    showSkeleton,
     isFetching,
     fetchError,
     receiveItems,
     receiveItemDetail,
-    refetch: () => (id ? getReceiveItemDetail(id) : getAllReceiveItem()),
+    pagination,
+    setSearch: handleSearch,
+    search: searchInput,
+    setPage,
+    page,
+    refetch: () => (id ? getReceiveItemDetail(id) : getAllReceiveItem({ page, search })),
   };
 };
 

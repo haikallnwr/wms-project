@@ -5,7 +5,7 @@ import Input from "../ui/input";
 import SelectCustom from "../ui/select";
 import MultiSelect from "../ui/multiSelect";
 import { IconX, IconLoader } from "@tabler/icons-react";
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UseValidation } from "@/api/middleware/validation";
 import { useInventory } from "@/hooks/useInventory";
@@ -22,7 +22,7 @@ export default function AddUsedItemForm({ className, onClick }) {
     register,
     control,
     reset,
-    watch,
+
     setValue,
     handleSubmit,
     formState: { errors },
@@ -38,10 +38,13 @@ export default function AddUsedItemForm({ className, onClick }) {
     mode: "onChange",
   });
 
-  const selectedWarehouseId = watch("warehouse_id");
+  const selectedWarehouseId = useWatch({
+    control,
+    name: "warehouse_id",
+  });
   const { itemByWarehouse } = useItemByWarehouse(selectedWarehouseId || null);
 
-  // Reset item selection when warehouse changes
+
   useEffect(() => {
     setValue("item_id", 0);
   }, [selectedWarehouseId, setValue]);

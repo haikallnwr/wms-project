@@ -1,20 +1,60 @@
 import { useInventoryStore } from "@/store/useInventoryStore";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
+import { useDebouncedCallback } from "use-debounce";
 import { toast } from "sonner";
 
 export const useInventoryFetch = () => {
-  const { usedItems, getAllUsedItem, isFetching, fetchError } = useInventoryStore();
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const { usedItems, getAllUsedItem, isFetching, fetchError, pagination } = useInventoryStore();
+
+  const page = Number(searchParams.get("page")) || 1;
+  const search = searchParams.get("search") || "";
+
+  const [searchInput, setSearchInput] = useState(search);
 
   useEffect(() => {
-    getAllUsedItem();
-  }, [getAllUsedItem]);
+    getAllUsedItem({ page, search });
+  }, [getAllUsedItem, page, search]);
+
+  const setSearch = useDebouncedCallback((value) => {
+    const params = new URLSearchParams(searchParams);
+    if (value) {
+      params.set("search", value);
+    } else {
+      params.delete("search");
+    }
+
+    params.set("page", "1");
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  }, 300);
+
+  const handleSearch = (value) => {
+    setSearchInput(value);
+    setSearch(value);
+  };
+
+  const setPage = (newPage) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("page", String(newPage));
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+  };
+
+  const showSkeleton = usedItems.length === 0 && (isFetching || pagination === null);
 
   return {
+    showSkeleton,
     isFetching,
     fetchError,
     usedItems,
-    refetch: () => getAllUsedItem(),
+    pagination,
+    setSearch: handleSearch,
+    search: searchInput,
+    setPage,
+    page,
+    refetch: () => getAllUsedItem({ page, search }),
   };
 };
 

@@ -2,10 +2,11 @@ import { create } from "zustand";
 import { itemService } from "@/service/itemService";
 import parsedError from "@/lib/parseZodError";
 
-export const useItemStore = create((set) => ({
+export const useItemStore = create((set, get) => ({
   items: [],
   itemDetail: null,
   itemByWarehouse: [],
+  pagination: null,
 
   isFetching: false,
   fetchError: null,
@@ -13,9 +14,8 @@ export const useItemStore = create((set) => ({
   createItem: async (body) => {
     try {
       const response = await itemService.create(body);
-      const allItems = await itemService.getAll();
-      set({ items: allItems.data });
-      return { success: true, data: response.data };
+      await get().getAllItem();
+      return { success: true, data: response.data, message: response.metadata.msg };
     } catch (error) {
       const message = parsedError(error.response.data?.err);
       return { success: false, error: message };
@@ -25,7 +25,8 @@ export const useItemStore = create((set) => ({
   updateItem: async (id, body) => {
     try {
       const response = await itemService.update(id, body);
-      return { success: true, data: response.data };
+      await get().getAllItem();
+      return { success: true, data: response.data, message: response.metadata.msg };
     } catch (error) {
       const message = parsedError(error.response.data?.err);
       return { success: false, error: message };
@@ -54,12 +55,11 @@ export const useItemStore = create((set) => ({
     }
   },
 
-  getAllItem: async () => {
+  getAllItem: async ({ page = 1, perPage = 10, search = "", status = "" } = {}) => {
     set({ isFetching: true, fetchError: null });
     try {
-      const response = await itemService.getAll();
-      const activeItem = response.data.filter((item) => item.isActive === true);
-      set({ items: activeItem, isFetching: false });
+      const response = await itemService.getAll({ page, perPage, search, status });
+      set({ items: response.data, pagination: response.pagination, isFetching: false });
     } catch (error) {
       const message = parsedError(error.response.data?.err);
       set({ isFetching: false, fetchError: message });

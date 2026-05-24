@@ -1,6 +1,6 @@
 import React from "react";
 import { Package } from "lucide-react";
-import StatusBadge from "@/components/ui/StatusBadge";
+import StatusBadge from "@/components/ui/statusBadge";
 import { getStatusConfig } from "@/lib/statusConfig";
 
 export const detailColumns = [

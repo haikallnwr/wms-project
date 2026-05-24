@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { warehouseService } from "@/service/warehouseService";
 import MultiSelectCustom from "../ui/multiSelect";
 import { IconX } from "@tabler/icons-react";
@@ -10,7 +10,7 @@ import { toast } from "sonner";
 export default function ReportFilterPOByWarehouseSidebar({ onProcess, isOpen, onToggle }) {
   const [warehouses, setWarehouses] = useState([]);
 
-  const { register, handleSubmit, reset, setValue, watch } = useForm({
+  const { register, handleSubmit, reset, setValue, control } = useForm({
     defaultValues: {
       from_date: "",
       to_date: "",
@@ -18,7 +18,7 @@ export default function ReportFilterPOByWarehouseSidebar({ onProcess, isOpen, on
     },
   });
 
-  const selectedWarehouseIds = watch("warehouse_ids") ?? [];
+  const selectedWarehouseIds = useWatch({ control, name: "warehouse_ids" }) ?? [];
 
   useEffect(() => {
     fetchWarehouse();

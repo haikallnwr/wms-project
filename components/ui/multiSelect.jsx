@@ -19,6 +19,7 @@ export default function MultiSelectCustom({ options = [], label, name, value = [
         classNames={{
           control: (state) =>
             `
+              !min-h-[42px]
               !bg-transparent
               !rounded-lg
               !border

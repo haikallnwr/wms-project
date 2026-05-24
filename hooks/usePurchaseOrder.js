@@ -1,24 +1,67 @@
 import { usePurchaseOrderStore } from "@/store/usePurchaseOrderStore";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
+import { useDebouncedCallback } from "use-debounce";
 import { toast } from "sonner";
 
 export const usePurchaseOrderFetch = (id = null) => {
-  const { purchaseOrders, purchaseOrderDetail, getAllPurchaseOrder, getPurchaseOrderDetail, isFetching, fetchError } = usePurchaseOrderStore();
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const { purchaseOrders, purchaseOrderDetail, getAllPurchaseOrder, getPurchaseOrderDetail, pagination, isFetching, fetchError } = usePurchaseOrderStore();
+
+  const page = Number(searchParams.get("page")) || 1;
+  const search = searchParams.get("search") || "";
+
+  const [searchInput, setSearchInput] = useState(search);
 
   useEffect(() => {
     if (id) {
       getPurchaseOrderDetail(id);
     } else {
-      getAllPurchaseOrder();
+      getAllPurchaseOrder({
+        page,
+        search,
+      });
     }
-  }, [id, getAllPurchaseOrder, getPurchaseOrderDetail]);
+  }, [id, getAllPurchaseOrder, getPurchaseOrderDetail, search, page]);
+
+  const setSearch = useDebouncedCallback((value) => {
+    const params = new URLSearchParams(searchParams);
+    if (value) {
+      params.set("search", value);
+    } else {
+      params.delete("search");
+    }
+
+    params.set("page", "1");
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  }, 300);
+
+  const handleSearch = (value) => {
+    setSearchInput(value);
+    setSearch(value);
+  };
+
+  const setPage = (newPage) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("page", String(newPage));
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+  };
+
+  const showSkeleton = purchaseOrders.length === 0 && (isFetching || pagination === null);
 
   return {
+    showSkeleton,
     isFetching,
     fetchError,
     purchaseOrders,
     purchaseOrderDetail,
+    pagination,
+    setSearch: handleSearch,
+    search: searchInput,
+    setPage,
+    page,
     refetch: () => (id ? getPurchaseOrderDetail(id) : getAllPurchaseOrder()),
   };
 };
@@ -28,11 +71,10 @@ export const usePurchaseOrder = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedPO, setSelectedPO] = useState(null);
   const [seeDetail, setSeeDetail] = useState(false);
-  const [confirmAction, setConfirmAction] = useState(null); 
+  const [confirmAction, setConfirmAction] = useState(null);
   const router = useRouter();
 
   const { createPurchaseOrder, markAsClosed, markAsProcessed } = usePurchaseOrderStore();
-
 
   useEffect(() => {
     document.body.style.overflow = isFormOpen || seeDetail || confirmAction ? "hidden" : "";
@@ -139,4 +181,3 @@ export const usePurchaseOrder = () => {
     closeDetailPO,
   };
 };
-

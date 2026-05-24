@@ -13,8 +13,14 @@ export const itemService = {
     return response.data;
   },
 
-  getAll: async () => {
-    const response = await api.get(`${url}get`);
+  getAll: async ({ page = 1, perPage = 10, search = "", status = "" } = {}) => {
+    const params = new URLSearchParams({
+      page: String(page),
+      perPage: String(perPage),
+      ...(search && { search }),
+      ...(status && {status}),
+    });
+    const response = await api.get(`${url}get?${params}`);
     return response.data;
   },
 

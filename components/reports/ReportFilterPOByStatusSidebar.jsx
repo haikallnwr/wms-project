@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import MultiSelectCustom from "../ui/multiSelect";
 import { IconX } from "@tabler/icons-react";
 import { toast } from "sonner";
@@ -14,7 +14,7 @@ const STATUS_OPTIONS = [
 ];
 
 export default function ReportFilterPOByStatusSidebar({ onProcess, isOpen, onToggle }) {
-  const { register, handleSubmit, reset, setValue, watch } = useForm({
+  const { register, handleSubmit, reset, setValue, control } = useForm({
     defaultValues: {
       from_date: "",
       to_date: "",
@@ -22,7 +22,7 @@ export default function ReportFilterPOByStatusSidebar({ onProcess, isOpen, onTog
     },
   });
 
-  const selectedStatus = watch("status") ?? [];
+  const selectedStatus = useWatch({ control, name: "status" }) ?? [];
 
   const onSubmit = (data) => {
     if (!data.from_date || !data.to_date) {

@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { categoryService } from "@/service/categoryService";
 import parsedError from "@/lib/parseZodError";
 
-export const useCategoryStore = create((set) => ({
+export const useCategoryStore = create((set, get) => ({
   category: [],
   categoryDetail: null,
 
@@ -12,6 +12,7 @@ export const useCategoryStore = create((set) => ({
   createCategory: async (body) => {
     try {
       const response = await categoryService.create(body);
+      await get().getAllCategory();
       return { success: true, data: response.data };
     } catch (error) {
       const message = parsedError(error.response?.err);
@@ -22,6 +23,7 @@ export const useCategoryStore = create((set) => ({
   updateCategory: async (id, body) => {
     try {
       const response = await categoryService.update(id, body);
+      await get().getAllCategory();
       return { success: true, data: response.data };
     } catch (error) {
       const message = parsedError(error.response?.err);
@@ -52,9 +54,10 @@ export const useCategoryStore = create((set) => ({
     }
   },
 
-  deactiveCategory: async () => {
+  deactiveCategory: async (id) => {
     try {
-      const response = await categoryService.deactivate();
+      const response = await categoryService.deactivate(id);
+      await get().getAllCategory();
       return { success: true, data: response.data };
     } catch (error) {
       const message = parsedError(error.response?.err);

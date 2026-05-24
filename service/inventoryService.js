@@ -8,8 +8,9 @@ export const inventoryService = {
     return response.data;
   },
 
-  getAll: async () => {
-    const response = await api.get(`${url}used/all`);
+  getAll: async (params = {}) => {
+    const { page = 1, search = "" } = params;
+    const response = await api.get(`${url}used/all?page=${page}&search=${search}`);
     return response.data;
   },
 };

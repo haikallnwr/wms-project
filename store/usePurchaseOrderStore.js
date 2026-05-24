@@ -2,9 +2,10 @@ import { create } from "zustand";
 import { purchaseOrderService } from "@/service/purchaseOrderService";
 import parsedError from "@/lib/parseZodError";
 
-export const usePurchaseOrderStore = create((set) => ({
+export const usePurchaseOrderStore = create((set, get) => ({
   purchaseOrders: [],
   purchaseOrderDetail: null,
+  pagination: null,
 
   isFetching: false,
   fetchError: null,
@@ -12,8 +13,7 @@ export const usePurchaseOrderStore = create((set) => ({
   createPurchaseOrder: async (body) => {
     try {
       const response = await purchaseOrderService.create(body);
-      const allPurchaseOrder = await purchaseOrderService.getAll();
-      set({ purchaseOrders: allPurchaseOrder.data });
+      await get().getAllPurchaseOrder();
       return { success: true, data: response.data, message: response.metadata.msg };
     } catch (error) {
       const message = parsedError(error.response.data?.err);
@@ -24,9 +24,8 @@ export const usePurchaseOrderStore = create((set) => ({
   markAsClosed: async (id) => {
     try {
       const response = await purchaseOrderService.markAsClosed(id);
-      const allPurchaseOrder = await purchaseOrderService.getAll();
-      set({ purchaseOrders: allPurchaseOrder.data });
-      return { success: true, data: response.data };
+      await get().getAllPurchaseOrder();
+      return { success: true, data: response.data, message: response.metadata.msg };
     } catch (error) {
       const message = parsedError(error.response.data?.err);
       return { success: false, error: message };
@@ -36,9 +35,8 @@ export const usePurchaseOrderStore = create((set) => ({
   markAsProcessed: async (id) => {
     try {
       const response = await purchaseOrderService.markAsProcessed(id);
-      const allPurchaseOrder = await purchaseOrderService.getAll();
-      set({ purchaseOrders: allPurchaseOrder.data });
-      return { success: true, data: response.data };
+      await get().getAllPurchaseOrder();
+      return { success: true, data: response.data, message: response.metadata.msg };
     } catch (error) {
       const message = parsedError(error.response.data?.err);
       return { success: false, error: message };
@@ -57,11 +55,11 @@ export const usePurchaseOrderStore = create((set) => ({
     }
   },
 
-  getAllPurchaseOrder: async () => {
+  getAllPurchaseOrder: async ({ page = 1, perPage = 10, search = "" } = {}) => {
     set({ isFetching: true, fetchError: null });
     try {
-      const response = await purchaseOrderService.getAll();
-      set({ purchaseOrders: response.data, isFetching: false });
+      const response = await purchaseOrderService.getAll({ page, perPage, search });
+      set({ purchaseOrders: response.data, pagination: response.pagination, isFetching: false });
     } catch (error) {
       const message = parsedError(error.response.data?.err);
       set({ isFetching: false, fetchError: message });

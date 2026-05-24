@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { IconPlus } from "@tabler/icons-react";
-import { useReceiveItem } from "@/hooks/useReceiveItem";
+import { useReceiveItem, useReceiveItemFetch } from "@/hooks/useReceiveItem";
 import ReceiveItemTable from "@/components/table/ReceiveItemTable";
+import SearchInput from "@/components/ui/searchInput";
+import Pagination from "@/components/ui/pagination";
 
 import CreateReceiveItemForm from "@/components/form/receiveItem/CreateReceiveItemForm";
 
 export default function PurchaseOrder() {
   const { openForm, isFormOpen } = useReceiveItem();
+  const { pagination, search, setSearch, setPage } = useReceiveItemFetch();
 
   const onClickCreate = () => {
     openForm();
@@ -29,7 +32,20 @@ export default function PurchaseOrder() {
         </Link>
       </div>
 
+      <div className="flex gap-4 mb-4 items-start">
+        <SearchInput placeholder="Search Receive Item..." className="w-full md:w-1/3" value={search} onChange={setSearch} onClear={() => setSearch("")} />
+      </div>
+
       <ReceiveItemTable />
+
+      {pagination?.total_page > 0 && (
+        <div className="flex items-center justify-between mt-4 mb-12">
+          <div className="text-sm text-zinc-700 dark:text-zinc-200">
+            Showing {(pagination.current_page - 1) * (pagination.per_page || 10) + 1}-{Math.min(pagination.current_page * (pagination.per_page || 10), pagination.total_data)} of {pagination.total_data} results
+          </div>
+          <Pagination totalPage={pagination.total_page} currentPage={pagination.current_page} onPageChange={setPage} />
+        </div>
+      )}
 
       {/* Form modal */}
 

@@ -13,7 +13,7 @@ export default function Input({ label, error, type = "text", ...props }) {
         <input
           type={isSearch ? "text" : type}
           className={`
-            text-sm text-zinc-700 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 dark:text-zinc-400 w-full rounded-lg border py-2 outline-none focus:border-sky-700
+            min-h-[42px] text-sm text-zinc-700 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 dark:text-zinc-400 w-full rounded-lg border py-2 outline-none focus:border-sky-700
             ${isSearch ? "pl-9 pr-3" : "px-3"}
             ${error ? "border-red-500" : "border-zinc-400 dark:border-zinc-500"}
           `}

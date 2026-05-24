@@ -13,8 +13,9 @@ export const receiveItemService = {
     return response.data;
   },
 
-  getAll: async () => {
-    const response = await api.get(`${url}get`);
+  getAll: async (params = {}) => {
+    const { page = 1, search = "" } = params;
+    const response = await api.get(`${url}get?page=${page}&search=${search}`);
     return response.data;
   },
 };

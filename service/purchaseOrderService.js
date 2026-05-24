@@ -13,8 +13,13 @@ export const purchaseOrderService = {
     return response.data;
   },
 
-  getAll: async () => {
-    const response = await api.get(`${url}get`);
+  getAll: async ({ page = 1, perPage = 10, search = "" } = {}) => {
+    const params = new URLSearchParams({
+      page: String(page),
+      perPage: String(perPage),
+      ...(search && { search }),
+    });
+    const response = await api.get(`${url}get?${params}`);
     return response.data;
   },
 

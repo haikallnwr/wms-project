@@ -3,7 +3,7 @@
 import { IconX, IconLoader, IconFileInvoice } from "@tabler/icons-react";
 import { usePurchaseOrderFetch } from "@/hooks/usePurchaseOrder";
 import { formatDate } from "@/lib/helper";
-import StatusBadge from "@/components/ui/StatusBadge";
+import StatusBadge from "@/components/ui/statusBadge";
 import { getStatusConfig } from "@/lib/statusConfig";
 
 export default function PurchaseOrderDetail({ className, onClick, po }) {

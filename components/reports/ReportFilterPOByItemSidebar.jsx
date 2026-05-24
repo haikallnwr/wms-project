@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { itemService } from "@/service/itemService";
 import MultiSelectCustom from "../ui/multiSelect";
 import { IconX } from "@tabler/icons-react";
@@ -10,7 +10,7 @@ import { toast } from "sonner";
 export default function ReportFilterPOByItemSidebar({ onProcess, isOpen, onToggle }) {
   const [items, setItems] = useState([]);
 
-  const { register, handleSubmit, reset, setValue, watch } = useForm({
+  const { register, handleSubmit, reset, setValue, control } = useForm({
     defaultValues: {
       from_date: "",
       to_date: "",
@@ -18,7 +18,7 @@ export default function ReportFilterPOByItemSidebar({ onProcess, isOpen, onToggl
     },
   });
 
-  const selectedItemIds = watch("item_ids") ?? [];
+  const selectedItemIds = useWatch({ control, name: "item_ids" }) ?? [];
 
   useEffect(() => {
     fetchItems();

@@ -18,6 +18,7 @@ export default function SelectCustom({ options = [], label, name, value, onChang
         classNames={{
           control: (state) =>
             `
+              !min-h-[42px]
               !bg-transparent
               !rounded-lg
               !border

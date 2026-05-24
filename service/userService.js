@@ -8,7 +8,6 @@ export const userService = {
     return response.data;
   },
 
-  //need endpoint get by id
   getDetail: async (id) => {
     const response = await api.get(`${url}detail/${id}`);
     return response.data;
