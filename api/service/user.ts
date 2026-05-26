@@ -100,4 +100,33 @@ export class UserService {
 
         return toUserResponseAll(response)
     }
+
+    static async updateByAdmin(id: number, request: UserUpdate): Promise<UserResponse> {
+        const updateValidate = Validation.validate(UseValidation.USER_UPDATE, request) as UserUpdate
+        
+        const dataToUpdate: any = {
+            city: updateValidate.city,
+            role: updateValidate.role,
+            uname: updateValidate.uname,
+            full_name: updateValidate.full_name,
+            isActive: updateValidate.isActive
+        }
+
+        if (updateValidate.password) {
+            dataToUpdate.password = await bcrypt.hash(updateValidate.password, 14)
+        }
+
+        const response = await prisma.users.update({
+            where: {
+                id: id
+            },
+            data: dataToUpdate
+        })
+
+        if (!response) {
+            throw new ResponseError(400, "Invalid Request")
+        }
+
+        return toUserResponse(response)
+    }
 }

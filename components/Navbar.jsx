@@ -20,6 +20,9 @@ export default function Navbar({ serverSession }) {
 
   const { data: clientSession } = useSession();
   const user = clientSession?.user || serverSession?.user;
+  const userRole = user?.role;
+  const isAdmin = userRole === "ADMINISTRATOR";
+  const isLogistic = userRole === "LOGISTIK";
 
   const pathname = usePathname();
 
@@ -156,13 +159,15 @@ export default function Navbar({ serverSession }) {
               </span>
             </button>
 
-            <ul className={`md:block md:absolute w-full rounded-md md:mt-3 md:border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm  transition-all duration-300  ease-in-out origin-top ${isDropDown ? "opacity-100 scale-100 translate-y-0 visible max-h-100" : "opacity-0 scale-95 -translate-y-2 invisible max-h-0"}`}>
-              <li onClick={() => setIsMenuOpen(false)} className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                <Link onClick={() => setIsDropDown(false)} href="/user" className="block w-full">
-                  User
-                </Link>
-              </li>
-              <li onClick={() => setIsMenuOpen(false)} className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+            <ul className={`md:block md:absolute w-full rounded-md md:mt-3 md:border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm transition-all duration-300 ease-in-out origin-top ${isDropDown ? "opacity-100 scale-100 translate-y-0 visible max-h-100" : "opacity-0 scale-95 -translate-y-2 invisible max-h-0"}`}>
+              {isAdmin && (
+                <li onClick={() => setIsMenuOpen(false)} className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                  <Link onClick={() => setIsDropDown(false)} href="/user" className="block w-full">
+                    User
+                  </Link>
+                </li>
+              )}
+              <li onClick={() => setIsMenuOpen(false)} className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link onClick={() => setIsDropDown(false)} href="/warehouse" className="block w-full">
                   Warehouse
                 </Link>
@@ -208,13 +213,13 @@ export default function Navbar({ serverSession }) {
               </span>
             </button>
 
-            <ul className={`md:absolute w-max rounded-md md:mt-3 md:border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm  transition-all duration-300  ease-in-out origin-top ${reportDropDown ? "opacity-100 scale-100 translate-y-0 visible max-h-100" : "opacity-0 scale-95 -translate-y-2 invisible max-h-0"}`}>
-              <li onClick={() => setIsMenuOpen(false)} className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+            <ul className={`md:absolute w-max rounded-md md:mt-3 md:border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm transition-all duration-300 ease-in-out origin-top ${reportDropDown ? "opacity-100 scale-100 translate-y-0 visible max-h-100" : "opacity-0 scale-95 -translate-y-2 invisible max-h-0"}`}>
+              <li onClick={() => setIsMenuOpen(false)} className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link onClick={() => setReportDropDown(false)} href="/report/warehouse" className="block w-full">
                   Purchase Order by Warehouse
                 </Link>
               </li>
-              <li onClick={() => setIsMenuOpen(false)} className="pl-11  md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+              <li onClick={() => setIsMenuOpen(false)} className="pl-11 md:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link onClick={() => setReportDropDown(false)} href="/report/item" className="block w-full">
                   Purchase Order by Item
                 </Link>

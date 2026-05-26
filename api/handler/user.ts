@@ -141,4 +141,34 @@ export class UserHandler {
             next(e)
         }
     }
+
+    static async userUpdateByAdmin(req: Request, res: Response, next: NextFunction) {
+        try {
+            const request = req.body as UserUpdate
+            const header = req.headers.authorization as string
+            const token = await getDetailToken(header)
+            const targetId = parseInt(req.params.id)
+            
+            const result = await UserService.updateByAdmin(targetId, request)
+
+            // Store log activities into db
+            storeLog(token.id, result.id, `Admin update user: ${JSON.stringify(req.body)}`, "USER")
+            
+            // Handling log to return console
+            Logger.info(`Success admin update data user, with id: ${result.id}, causer by: ${token.id}`, {
+                service: 'UserService'
+            })
+
+            // Return result status into json response
+            res.status(200).json({
+                metadata: {
+                    code: 200,
+                    msg: "Success update user"
+                },
+                data: result
+            })
+        } catch (e) {
+            next(e)
+        }
+    }
 }

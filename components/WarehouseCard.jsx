@@ -41,12 +41,6 @@ export default function WarehouseCard() {
 
                 <ul className={`absolute right-0 top-9 w-max rounded-md border border-zinc-300 bg-white dark:bg-zinc-800 dark:border-zinc-600/25 overflow-hidden z-10 text-sm transition-all duration-200 ease-in-out origin-top-right ${activeAction === w.id ? "opacity-100 scale-100 translate-y-0 visible" : "opacity-0 scale-95 -translate-y-2 invisible"}`}>
                   <li className="px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                    <button onClick={() => setActiveAction(null)} className="w-full text-left flex items-center gap-1 cursor-pointer">
-                      <IconEyeSearch size={16} />
-                      See Detail
-                    </button>
-                  </li>
-                  <li className="px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                     <button
                       onClick={() => {
                         setActiveAction(null);
