@@ -44,7 +44,6 @@ export default function AddUsedItemForm({ className, onClick }) {
   });
   const { itemByWarehouse } = useItemByWarehouse(selectedWarehouseId || null);
 
-
   useEffect(() => {
     setValue("item_id", 0);
   }, [selectedWarehouseId, setValue]);
@@ -130,7 +129,6 @@ export default function AddUsedItemForm({ className, onClick }) {
                     { label: "Human Error Minus", value: "HUMAN_ERROR_MINUS" },
                     { label: "Item Usage", value: "PENGGUNAAN" },
                     { label: "Stock Addition", value: "PENAMBAHAN" },
-                    { label: "Received Item", value: "RECEIVED_ITEM" },
                   ]}
                   value={field.value}
                   onChange={field.onChange}

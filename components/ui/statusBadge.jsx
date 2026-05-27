@@ -67,7 +67,7 @@ export default function StatusBadge({ config }) {
       className={`
         inline-flex items-center gap-1.5
         px-2.5 py-1 rounded-full
-        text-xs font-medium tracking-wide
+        text-xs font-medium w-max tracking-wide
         ring-1 ring-inset
         ${styles.bg} ${styles.text} ${styles.ring}
         transition-all duration-200

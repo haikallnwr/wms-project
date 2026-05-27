@@ -11,8 +11,7 @@ import ItemsTableSkeleton from "../skeleton/ItemsTableSkeleton";
 import StatusBadge from "../ui/statusBadge";
 
 export default function ItemsTable() {
-  const { items } = useItemFetch();
-  const { showSkeleton } = useItemFetch();
+  const { items, showSkeleton } = useItemFetch();
 
   const { handleUpdate, handledeactive, openForm, closeForm, isFormOpen, selectedItem, deactivateConfirm, CloseConfirm, isConfirmDeactive, isLoadingItem, seeDetail, openDetailItem, closeDetailItem } = useItem();
   const [activeAction, setActiveAction] = useState(null);
@@ -35,7 +34,7 @@ export default function ItemsTable() {
           <table className="w-full text-sm min-w-250">
             <thead className="border-b border-zinc-300 dark:border-zinc-700 bg-zinc-50 text-zinc-700 dark:text-zinc-200 dark:bg-zinc-800">
               <tr className="text-left uppercase">
-                <th className="py-6 px-8 font-medium">Name</th>
+                <th className="py-6 px-6 font-medium">Name</th>
                 <th className="py-6 px-4 font-medium">Product Code</th>
                 <th className="py-6 px-4 font-medium">Brand</th>
                 <th className="py-6 px-4 font-medium">UOM</th>
@@ -58,7 +57,7 @@ export default function ItemsTable() {
               ) : (
                 items.map((i, index) => (
                   <tr key={i.id} className={`bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100/50 dark:hover:bg-zinc-600/25 transition-colors text-left border-b border-zinc-200 dark:border-zinc-700/50 `}>
-                    <td className="py-3 px-8">{i.item_name}</td>
+                    <td className="py-3 px-6">{i.item_name}</td>
                     <td className="py-3 px-4 font-medium">
                       <span className="font-mono text-xs bg-zinc-100 dark:bg-zinc-700/50 border border-zinc-200 dark:border-zinc-600 text-zinc-500 dark:text-zinc-300 px-2 py-1 rounded">{i.sku}</span>
                     </td>
