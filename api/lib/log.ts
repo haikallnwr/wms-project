@@ -4,6 +4,16 @@ import { ResponseError } from "./error"
 import { createLogger, transports, format } from "winston"
 import { NextFunction, Request, Response } from "express"
 
+/**
+ * This function will store data into table log_activities
+ * It will be call on another function of services in this app
+ * 
+ * @param uid it just to store user id while action services 
+ * @param sid aka subject_id, it will save id services (data accessed)
+ * @param reason is purpose or description about accessed service
+ * @param module simply like what user access the service, like 'LOGISTIK', 'ITEM', 'REGISTER_USER', etc
+ */
+
 export const storeLog = async(uid: number, sid: number, reason: string, module: string) => {
     try {
         await prisma.log_activities.create({

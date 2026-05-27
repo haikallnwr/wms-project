@@ -6,6 +6,27 @@ import { CategoryItemRegister, CategoryItemResponse, CategoryItemUpdate, ItemReg
 import { LogResponse } from "../model/management";
 
 export class ItemService {
+    /**
+     * @name itemRegister
+     * @description 
+     * This function will be store data into table "items". How to this function works ?
+     * 1. First it will validate request from handler layer (it will return error on middleware if missing or incorrect type value)
+     * 2. After validate it call on prisma (db layer) to save data into table (it will return error on middleware, if have bad request)
+     * 3. After success create, it will response with object ItemResponse
+     * 
+     * @method POST 
+     * @param request object request type ItemRegister  
+     * 
+     * @returns Promise<ItemResponse>
+     * It will return data item and will return category and warehouse assign that item
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to save database
+     *
+     */
     static async itemRegister(request: ItemRegister): Promise<ItemResponse> {
         const itemValidate = Validation.validate(UseValidation.ITEM_REGISTER, request) as ItemRegister
         const result = await prisma.items.create({
@@ -38,6 +59,26 @@ export class ItemService {
         return toItemResponse(result)
     }
 
+    /**
+     * @name itemGetDetail
+     * @description 
+     * This function will be get data from "items" with condition id item. How to this function works ?
+     * 1. First it will findUnique with id item from parameter handler (it will return bad request is data null)
+     * 2. After success, it will response with object ItemResponse
+     *
+     * @method GET 
+     * @param id object request type is number  
+     * 
+     * @returns Promise<ItemResponse>
+     * It will return data item and will return category and warehouse assign that item and log of item
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service failed to get data in db layer
+     *
+     */
     static async itemGetDetail(id: number): Promise<ItemResponse> {
         const result = await prisma.items.findUnique({
             where: {
@@ -70,6 +111,29 @@ export class ItemService {
         return toItemResponse(result, logItem)
     }
 
+    /**
+     * @name itemGetAll
+     * @description 
+     * This function will be get data from "items". How to this function works ?
+     * 1. First it will get item with custom pagination from query handler (it will return bad request is data null)
+     * 2. After success, it will response custom object
+     *
+     * @method GET 
+     * @param page query for get page
+     * @param perPage query for get data per_page
+     * @param query this for search containing of data (seems like, item_name, item_brand, sku, category)
+     * @param status query conditional it will return all status if handler not request 
+     * 
+     * @returns any
+     * It will return data item and will return category and warehouse assign that item
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service failed to get data in db layer
+     *
+     */
     static async itemGetAll(page: number, perPage: number, query: string, status?: string) {
         const currentPage = page < 1 ? 1 : page
         const take = perPage < 1 ? 10 : perPage
@@ -171,6 +235,28 @@ export class ItemService {
         }
     }
 
+    /**
+     * @name itemUpdate
+     * @description 
+     * This function will be update data into table "items" with condition id item and custom data updated. How to this function works ?
+     * 1. First it will validate request from handler layer (it will return error on middleware if missing or incorrect type value, overall in update it optional all field, might be validate type only)
+     * 2. After validate it call on prisma (db layer) to save data into table (it will return error on middleware, if have bad request) with custom condition (id item)
+     * 3. After success update, it will response with object ItemResponse
+     *
+     * @method PUT 
+     * @param id parameter from handler layer for condition db layer
+     * @param request object request type ItemUpdate  
+     * 
+     * @returns Promise<ItemResponse>
+     * It will return data item and will return category and warehouse assign that item
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service failed to get data in db layer
+     *
+     */
     static async itemUpdate(id: number, request: ItemUpdate): Promise<ItemResponse> {
         const itemValidate = await Validation.validate(UseValidation.ITEM_UPDATE, request) as ItemUpdate
 
@@ -236,6 +322,27 @@ export class ItemService {
         return toItemResponse(result)
     }
 
+    /**
+     * @name itemDeactive
+     * @description 
+     * This function will be update status into table "items" with condition id item value isActive to be false. How to this function works ?
+     * 1. First it will get id from handler layer (parameter request)
+     * 2. After get id from parameter, it call on prisma (db layer) to update value isActive to false
+     * 3. After success update, it will response with object ItemResponse
+     *
+     * @method DELETE 
+     * @param id parameter from handler layer for condition db layer
+     * 
+     * @returns Promise<ItemResponse>
+     * It will return data item and will return category and warehouse assign that item
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service failed to get data in db layer
+     *
+     */
     static async itemDeactive(id: number): Promise<ItemResponse> {
         const result = await prisma.items.update({
             where: {
@@ -261,6 +368,27 @@ export class ItemService {
         return toItemResponse(result)
     }
 
+    /**
+     * @name itemUsed
+     * @description 
+     * This function will be store data into table "log_items". How to this function works ?
+     * 1. First it will validate request from handler layer (it will return error on middleware if missing or incorrect type value)
+     * 2. After validate it call on prisma (db layer) to save data into table (it will return error on middleware, if have bad request)
+     * 3. After success create, it will response with object ItemUsedResponse
+     * 
+     * @method POST 
+     * @param request object request type ItemUsed  
+     * 
+     * @returns Promise<ItemUsedResponse>
+     * It will return data item and warehouse assign that item
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to save database
+     *
+     */
     static async itemUsed(request: ItemUsed): Promise<ItemUsedResponse> {
         const itemUsedValidate = Validation.validate(UseValidation.ITEM_USED, request) as ItemUsed
 
@@ -334,6 +462,28 @@ export class ItemService {
         return toItemUsed(result)
     }
 
+    /**
+     * @name itemUsedGetAll
+     * @description 
+     * This function will be get data from "log_items" with condition status isn't RECEIVE_ITEM . How to this function works ?
+     * 1. First it will get item with custom pagination from query handler (it will return bad request is data null)
+     * 2. After success, it will response custom object
+     * 
+     * @method GET 
+     * @param page query for get page
+     * @param perPage query for get data per_page
+     * @param query this for search containing of data (seems like, item_name, warehouse_name)
+     * 
+     * @returns any
+     * It will return data item used and warehouse assign that item
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to save database
+     *
+     */
     static async itemUsedGetAll(page: number, perPage: number, query: string) {
         const currentPage = page < 1 ? 1 : page
         const take = perPage < 1 ? 10 : perPage
@@ -429,6 +579,27 @@ export class ItemService {
         }
     }
 
+    /**
+     * @name itemCategoryRegister
+     * @description 
+     * This function will be store data into table "item_categories". How to this function works ?
+     * 1. First it will validate request from handler layer (it will return error on middleware if missing or incorrect type value)
+     * 2. After validate it call on prisma (db layer) to save data into table (it will return error on middleware, if have bad request)
+     * 3. After success create, it will response with object CategoryItemResponse
+     * 
+     * @method POST 
+     * @param request object request type CategoryItemRegister  
+     * 
+     * @returns Promise<CategoryItemResponse>
+     * It will return data category
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to save database
+     *
+     */
     static async itemCategoryRegister(request: CategoryItemRegister): Promise<CategoryItemResponse> {
         const categoryValidate = await Validation.validate(UseValidation.CATEGORY_REGISTER, request) as CategoryItemRegister
         const result = await prisma.item_categories.create({
@@ -441,6 +612,26 @@ export class ItemService {
         return toItemCategoryResponse(result)
     }
 
+    /**
+     * @name itemCategoryGet
+     * @description 
+     * This function will be get data from "item_categories" with condition id item. How to this function works ?
+     * 1. First it will findUnique with id item from parameter handler (it will return bad request is data null)
+     * 2. After success, it will response with object CategoryItemResponse
+     * 
+     * @method GET 
+     * @param id object request type number get from handler layer
+     * 
+     * @returns Promise<CategoryItemResponse>
+     * It will return data category
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to save database
+     *
+     */
     static async itemCategoryGet(id: number): Promise<CategoryItemResponse> {
         const result = await prisma.item_categories.findUnique({
             where: {
@@ -455,6 +646,28 @@ export class ItemService {
         return toItemCategoryResponse(result)
     }
 
+    /**
+     * @name itemCategoryGetAll
+     * @description 
+     * This function will be get data from "item_categories". How to this function works ?
+     * 1. First it will get item with custom pagination from query handler (it will return bad request is data null)
+     * 2. After success, it will response custom object
+     *
+     * @method GET 
+     * @param page query for get page
+     * @param perPage query for get data per_page
+     * @param query this for search containing of data (seems like, name, description)
+     * 
+     * @returns any
+     * It will return array of data category
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to save database
+     *
+     */
     static async itemCategoryGetAll(page: number, perPage: number, query: string) {
         const currentPage = page < 1 ? 1 : page
         const take = perPage < 1 ? 10 : perPage
@@ -517,6 +730,27 @@ export class ItemService {
         }
     }
 
+    /**
+     * @name itemCategoryDeactive
+     * @description 
+     * This function will be update status into table "item_categories" with condition id item value isActive to be false. How to this function works ?
+     * 1. First it will get id from handler layer (parameter request)
+     * 2. After get id from parameter, it call on prisma (db layer) to update value isActive to false
+     * 3. After success update, it will response with object CategoryItemResponse
+     * 
+     * @method DELETE 
+     * @param id object request type number get from handler layer
+     * 
+     * @returns Promise<CategoryItemResponse>
+     * It will return data category
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to save database
+     *
+     */
     static async itemCategoryDeactive(id: number): Promise<CategoryItemResponse> {
         const result = await prisma.item_categories.update({
             where: {
@@ -534,6 +768,28 @@ export class ItemService {
         return toItemCategoryResponse(result)
     }
 
+    /**
+     * @name itemCategoryUpdate
+     * @description 
+      * This function will be update data into table "item_categories" with condition id item and custom data updated. How to this function works ?
+     * 1. First it will validate request from handler layer (it will return error on middleware if missing or incorrect type value, overall in update it optional all field, might be validate type only)
+     * 2. After validate it call on prisma (db layer) to save data into table (it will return error on middleware, if have bad request) with custom condition (id item)
+     * 3. After success update, it will response with object CategoryItemResponse
+     *
+     * @method PUT 
+     * @param id parameter from handler layer for condition db layer
+     * @param request object request type CategoryItemUpdate  
+     * 
+     * @returns Promise<CategoryItemResponse>
+     * It will return data category
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to save database
+     *
+     */
     static async itemCategoryUpdate(id: number, request: CategoryItemUpdate): Promise<CategoryItemResponse> {
         const categoryValidate = await Validation.validate(UseValidation.CATEGORY_UPDATE, request) as CategoryItemUpdate
         const result = await prisma.item_categories.update({
@@ -554,6 +810,26 @@ export class ItemService {
         return toItemCategoryResponse(result)
     }
 
+    /**
+     * @name itemGetByWarehouse
+     * @description 
+     * This function will be get data from "item_warehouses" with condition id item. How to this function works ?
+     * 1. First it will findUnique with id item from parameter handler (it will return bad request is data null)
+     * 2. After success, it will response with object ItemWarehouseListResponse[]
+     * 
+     * @method GET 
+     * @param warehouse_id object request type number get from handler layer
+     * 
+     * @returns Promise<ItemWarehouseListResponse[]>
+     * It will return data item with warehouse detail
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to save database
+     *
+     */
     static async itemGetByWarehouse(warehouse_id: number): Promise<ItemWarehouseListResponse[]> {
         const result = await prisma.item_warehouses.findMany({
             where: {
