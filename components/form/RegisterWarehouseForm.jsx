@@ -78,35 +78,8 @@ export default function RegisterWarehouseForm({ className, onClick, mode = "crea
         <Input type="text" label="Name" placeholder="Input warehouse name" required error={errors.name?.message} {...register("name")} />
         <div className="flex items-center gap-6">
           <div className="w-full">
-            <Controller
-              control={control}
-              name="city"
-              render={({ field }) => (
-                <SelectCustom
-                  label="City"
-                  name="city"
-                  placeholder="Select city"
-                  required
-                  options={[
-                    {
-                      label: "Bekasi",
-                      value: "Bekasi",
-                    },
-                    {
-                      label: "Jakarta",
-                      value: "Jakarta",
-                    },
-                    {
-                      label: "Bandung",
-                      value: "Bandung",
-                    },
-                  ]}
-                  value={field.value}
-                  onChange={field.onChange}
-                  error={errors.city}
-                />
-              )}
-            />
+           
+            <Input type="text" label="City" placeholder="City of Warehouse" required error={errors.city?.message} {...register("city")} />
           </div>
           <div className="w-full">
             <Input type="text" label="Postal Code" placeholder="Postal code of Warehouse" required error={errors.postal_code?.message} {...register("postal_code")} />
