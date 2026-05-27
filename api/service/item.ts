@@ -17,7 +17,7 @@ export class ItemService {
      * @method POST 
      * @param request object request type ItemRegister  
      * 
-     * @returns Promise<ItemResponse>
+     * @returns ItemResponse
      * It will return data item and will return category and warehouse assign that item
      * 
      * @throws ValidationError
@@ -69,7 +69,7 @@ export class ItemService {
      * @method GET 
      * @param id object request type is number  
      * 
-     * @returns Promise<ItemResponse>
+     * @returns ItemResponse
      * It will return data item and will return category and warehouse assign that item and log of item
      * 
      * @throws ValidationError
@@ -247,7 +247,7 @@ export class ItemService {
      * @param id parameter from handler layer for condition db layer
      * @param request object request type ItemUpdate  
      * 
-     * @returns Promise<ItemResponse>
+     * @returns ItemResponse
      * It will return data item and will return category and warehouse assign that item
      * 
      * @throws ValidationError
@@ -333,7 +333,7 @@ export class ItemService {
      * @method DELETE 
      * @param id parameter from handler layer for condition db layer
      * 
-     * @returns Promise<ItemResponse>
+     * @returns ItemResponse
      * It will return data item and will return category and warehouse assign that item
      * 
      * @throws ValidationError
@@ -379,7 +379,7 @@ export class ItemService {
      * @method POST 
      * @param request object request type ItemUsed  
      * 
-     * @returns Promise<ItemUsedResponse>
+     * @returns ItemUsedResponse
      * It will return data item and warehouse assign that item
      * 
      * @throws ValidationError
@@ -590,7 +590,7 @@ export class ItemService {
      * @method POST 
      * @param request object request type CategoryItemRegister  
      * 
-     * @returns Promise<CategoryItemResponse>
+     * @returns CategoryItemResponse
      * It will return data category
      * 
      * @throws ValidationError
@@ -622,7 +622,7 @@ export class ItemService {
      * @method GET 
      * @param id object request type number get from handler layer
      * 
-     * @returns Promise<CategoryItemResponse>
+     * @returns CategoryItemResponse
      * It will return data category
      * 
      * @throws ValidationError
@@ -741,7 +741,7 @@ export class ItemService {
      * @method DELETE 
      * @param id object request type number get from handler layer
      * 
-     * @returns Promise<CategoryItemResponse>
+     * @returns CategoryItemResponse
      * It will return data category
      * 
      * @throws ValidationError
@@ -780,7 +780,7 @@ export class ItemService {
      * @param id parameter from handler layer for condition db layer
      * @param request object request type CategoryItemUpdate  
      * 
-     * @returns Promise<CategoryItemResponse>
+     * @returns CategoryItemResponse
      * It will return data category
      * 
      * @throws ValidationError
