@@ -28,6 +28,11 @@ type purchaseOrderPayload = Prisma.purchase_ordersGetPayload<{
     }
 }>
 
+type purchaseOrderMarkPOResponse = {
+    id: number
+    code: string
+}
+
 type receiveItemPayload = Prisma.receive_itemsGetPayload<{
     include: {
         purchaseOrder: {
@@ -105,6 +110,11 @@ export type PurchaseOrderResponse = {
     order_details: PurchaseOrderDetailResponse[]
 }
 
+export type PurchaseOrderResponseMarkPO = {
+    id: number
+    code: string
+}
+
 export type ReceiveItemDetailResponse = {
     item_name: string
     receive_qty: number
@@ -158,6 +168,13 @@ export function toPurchaseOrderResponseGetAll(payloads: purchaseOrderPayload[]):
             qty: item.qty,
             outstanding_qty: item.outstanding_qty
         }))
+    }))
+}
+
+export function toPurchaseOrderResponseMarkPO(payloads: purchaseOrderMarkPOResponse[]): PurchaseOrderResponseMarkPO[] {
+    return payloads.map((payload) => ({
+        id: payload.id,
+        code: payload.code,
     }))
 }
 

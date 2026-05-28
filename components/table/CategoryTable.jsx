@@ -72,21 +72,17 @@ export default function CategoryTable() {
       </div>
 
       {/* Form Update */}
-      {isFormOpen && selectedCat && (
-        <>
-          <div className="fixed top-0 left-0 right-0 bottom-0 bg-zinc-400/20 backdrop-blur-xs z-100" />
-          <div className={`fixed top-0 bottom-0 right-0 w-full lg:w-1/2 z-100 transition-all duration-300 ease-in-out origin-right ${isFormOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"}`}>
-            <RegisterCategoryForm 
-              className="h-full overflow-y-auto" 
-              onClick={handleCloseForm} 
-              mode="update" 
-              category={selectedCat} 
-              handleUpdate={handleUpdate} 
-              isLoading={isSubmitting} 
-            />
-          </div>
-        </>
-      )}
+      {isFormOpen && selectedCat && <div className="fixed top-0 left-0 right-0 bottom-0 bg-zinc-400/20 backdrop-blur-xs z-100" />}
+      <div className={`fixed top-0 bottom-0 right-0 w-full lg:w-1/2 z-100 transition-all duration-300 ease-in-out origin-right ${isFormOpen && selectedCat ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"}`}>
+        <RegisterCategoryForm 
+          className="h-full overflow-y-auto" 
+          onClick={handleCloseForm} 
+          mode="update" 
+          category={selectedCat} 
+          handleUpdate={handleUpdate} 
+          isLoading={isSubmitting} 
+        />
+      </div>
     </>
   );
 }

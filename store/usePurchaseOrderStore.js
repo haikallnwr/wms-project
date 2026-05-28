@@ -4,6 +4,7 @@ import parsedError from "@/lib/parseZodError";
 
 export const usePurchaseOrderStore = create((set, get) => ({
   purchaseOrders: [],
+  activePurchaseOrders: [],
   purchaseOrderDetail: null,
   pagination: null,
 
@@ -62,6 +63,17 @@ export const usePurchaseOrderStore = create((set, get) => ({
       set({ purchaseOrders: response.data, pagination: response.pagination, isFetching: false });
     } catch (error) {
       const message = parsedError(error.response.data?.err);
+      set({ isFetching: false, fetchError: message });
+    }
+  },
+
+  getAllActivePurchaseOrder: async () => {
+    set({ isFetching: true, fetchError: null });
+    try {
+      const response = await purchaseOrderService.getActive();
+      set({ activePurchaseOrders: response.data, isFetching: false });
+    } catch (error) {
+      const message = parsedError(error.response?.data?.err);
       set({ isFetching: false, fetchError: message });
     }
   },

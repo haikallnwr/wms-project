@@ -13,6 +13,7 @@ import { initNotification } from "./lib/notification";
 import { initSocket } from "./socket";
 import http from "http"
 import { notificationRouter } from "./route/notification";
+import { routerDashboard } from "./route/dashboard";
 
 const web = express();
 const server = http.createServer(web)
@@ -30,6 +31,7 @@ web.use("/api/purchase_orders", verifyJsonWebToken, purchaseOrderRouter)
 web.use("/api/receive_items", verifyJsonWebToken, receiveItemRouter)
 web.use("/api/reports", verifyJsonWebToken, reportRouter)
 web.use("/api/notifications", verifyJsonWebToken, notificationRouter)
+web.use("/api/dashboard", verifyJsonWebToken, routerDashboard)
 
 web.use(errorMiddleware);
 

@@ -23,6 +23,16 @@ export const purchaseOrderService = {
     return response.data;
   },
 
+  getActive: async () => {
+    const response = await api.get(`${url}mark/po`);
+    return response.data;
+  },
+
+  getPendingPO: async () => {
+    const response = await api.get(`${url}pending-po`)
+    return response.data;
+  },
+
   markAsClosed: async (id) => {
     const response = await api.put(`${url}mark/closed/${id}`);
     return response.data;

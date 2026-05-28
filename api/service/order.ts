@@ -2,7 +2,7 @@ import { ResponseError } from "../lib/error";
 import { prisma } from "../lib/prisma";
 import { Validation } from "../lib/validation";
 import { UseValidation } from "../middleware/validation";
-import { generatePurchaseOrderCode, PurchaseOrderRequest, PurchaseOrderResponse, toPurchaseOrderResponse, toPurchaseOrderResponseGetAll } from "../model/order";
+import { generatePurchaseOrderCode, PurchaseOrderRequest, PurchaseOrderResponse, PurchaseOrderResponseMarkPO, toPurchaseOrderResponse, toPurchaseOrderResponseGetAll, toPurchaseOrderResponseMarkPO } from "../model/order";
 
 export class OrderService {
     static async purchaseOrderRequest(request: PurchaseOrderRequest): Promise<PurchaseOrderResponse> {
@@ -231,44 +231,20 @@ export class OrderService {
         }
     }
 
-    static async purchaseOrderGetStatusProcessAndPartial(): Promise<PurchaseOrderResponse[]> {
+    static async purchaseOrderGetStatusProcessAndPartial(): Promise<PurchaseOrderResponseMarkPO[]> {
         const result = await prisma.purchase_orders.findMany({
             where: {
                 status: {
-                    in: ['PARTIAL_RECEIVED', 'PROCESSED']
+                    in: ['PARTIAL_RECEIVED', 'PROCESSED','CREATED']
                 }
             },
-            include: {
-                warehouse: {
-                    select: {
-                        name: true
-                    }
-                },
-                supplier: {
-                    select: {
-                        name: true
-                    }
-                },
-                purchaseOrderDetails: {
-                    select: {
-                        item_id: true,
-                        qty: true,
-                        item: {
-                            select: {
-                                item_name: true
-                            }
-                        },
-                        outstanding_qty: true
-                    }
-                }
-            }
         })
 
         if (!result) {
             throw new ResponseError(404, "Purchase Code trouble get Data")
         }
 
-        return toPurchaseOrderResponseGetAll(result)
+        return toPurchaseOrderResponseMarkPO(result)
     }
 
     static async purchaseOrderMarkAsClosed(id: number): Promise<PurchaseOrderResponse> {

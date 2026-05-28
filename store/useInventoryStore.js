@@ -16,7 +16,7 @@ export const useInventoryStore = create((set, get) => ({
       await get().getAllUsedItem();
       return { success: true, data: response.data, message: response.metadata.msg };
     } catch (error) {
-      const message = parsedError(error.response.data?.err);
+      const message = parsedError(error.response?.data?.err);
       return { success: false, error: message };
     }
   },

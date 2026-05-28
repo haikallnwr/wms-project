@@ -121,7 +121,7 @@ export default function PoStats() {
             )}
           </div>
         </div>
-        {/* Progress Bar indicator */}
+        
         <div className="w-full h-[3px] bg-zinc-200 dark:bg-zinc-700 rounded-full mt-1.5 overflow-hidden">
           <div 
             className={`h-full rounded-full ${

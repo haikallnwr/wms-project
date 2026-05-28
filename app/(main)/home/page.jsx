@@ -2,15 +2,38 @@
 
 import Image from "next/image";
 import { useSession } from "next-auth/react";
-import PurchaseOrderChart from "@/components/dashboard/PurchaseOrderChart";
-import PoStats from "@/components/dashboard/PoStats";
+import { 
+  ItemStats,
+  OverallSummaryCard,
+  PurchaseOrderChart,
+  PurchaseOrderAreaChart,
+  UsedItemReasonBarChart,
+  UsedItemChart,
+  RecentActivityCard,
+  ItemInOutChart
+} from "@/components/dashboard/DashboardWidgets";
+import { 
+  ItemStatsSkeleton,
+  OverallSummarySkeleton,
+  RecentActivitySkeleton,
+  UsedItemChartSkeleton,
+  UsedItemReasonBarChartSkeleton,
+  PurchaseOrderChartSkeleton,
+  PurchaseOrderAreaChartSkeleton,
+  ItemInOutChartSkeleton
+} from "@/components/skeleton/DashboardSkeletons";
+import { useDashboardLoading } from "@/hooks/useDashboard";
 
 export default function Home() {
-  const { data: clientSession } = useSession();
+  const { data: clientSession, status } = useSession();
   const user = clientSession?.user;
+  const isLoadingSession = status === "loading";
+  const isDashboardLoading = useDashboardLoading();
+
+  const showSkeleton = isLoadingSession || isDashboardLoading;
 
   return (
-    <div className="">
+    <div className="mb-10">
       <div className="flex flex-col md:flex-row justify-between md:items-end gap-2 py-8">
         <div className="flex flex-col">
           <h1 className="font-medium text-xl text-zinc-700 dark:text-zinc-200">Dashboard</h1>
@@ -18,29 +41,57 @@ export default function Home() {
         </div>
       </div>
       <div className="grid grid-cols-12 gap-4">
-        <div className="col-span-12 md:col-span-6 border rounded-xl p-6 flex items-center justify-between bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
+        <div className="col-span-12 md:col-span-6 h-[250px] border rounded-xl p-6 flex flex-col  md:flex-row items-center justify-between bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
           <div className="flex flex-col gap-12">
             <div>
-              <h1 className="text-xl font-medium text-zinc-700 dark:text-zinc-200">Welcome Back, {user?.name?.split(" ")[0]}</h1>
-              <p className="dark:text-zinc-400 text-sm">What would you like to manage today?</p>
+              {showSkeleton ? (
+                <>
+                  <div className="h-7 w-48 bg-zinc-200 dark:bg-zinc-700 rounded animate-pulse"></div>
+                  <div className="h-5 w-64 bg-zinc-200 dark:bg-zinc-700 rounded animate-pulse mt-1"></div>
+                </>
+              ) : (
+                <>
+                  <h1 className="text-xl font-medium text-zinc-700 dark:text-zinc-200">Welcome Back, {user?.name?.split(" ")[0]}</h1>
+                  <p className="dark:text-zinc-400 text-sm">What would you like to manage today?</p>
+                </>
+              )}
             </div>
             <div>
-              <PoStats />
+              {showSkeleton ? <ItemStatsSkeleton /> : <ItemStats />}
             </div>
           </div>
-          <div className="mr-8">
-            <Image src={"/asset-illustrasi-wms.svg"} alt="robot" width={200} height={200} />
+          <div className="mr-8 flex items-center justify-center">
+            {showSkeleton ? (
+              <div className="w-[220px] h-[138px] bg-zinc-200 dark:bg-zinc-700 rounded-xl animate-pulse"></div>
+            ) : (
+              <Image src={"/asset-illustrasi-wms.svg"} alt="robot" width={200} height={200} priority className="w-[220px] h-auto"/>
+            )}
           </div>
         </div>
-        <div className="col-span-12 md:col-span-3 border  rounded-xl p-4 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
-          <h1>Low Stock</h1>
+        <div className="col-span-12 md:col-span-3 h-[250px] border rounded-xl p-6 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
+          {showSkeleton ? <OverallSummarySkeleton /> : <OverallSummaryCard />}
         </div>
-        <div className="col-span-12 md:col-span-3 border rounded-xl p-4 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
-          <h1>Recent Purchases</h1>
+        <div className="col-span-12 md:col-span-3 h-[250px] border rounded-xl p-6 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
+          {showSkeleton ? <ItemInOutChartSkeleton /> : <ItemInOutChart />}
         </div>
 
-        <div className="col-span-12 md:col-span-3 border rounded-xl p-5 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
-          <PurchaseOrderChart />
+        <div className="col-span-12 md:col-span-3 h-[316px] border rounded-xl p-6 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
+          {showSkeleton ? <PurchaseOrderChartSkeleton /> : <PurchaseOrderChart />}
+        </div>
+        <div className="col-span-12 md:col-span-6 h-[316px] border rounded-xl p-6 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
+          {showSkeleton ? <PurchaseOrderAreaChartSkeleton /> : <PurchaseOrderAreaChart />}
+        </div>
+         <div className="col-span-12 md:col-span-3 h-[316px] border rounded-xl p-6 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
+          {showSkeleton ? <UsedItemReasonBarChartSkeleton /> : <UsedItemReasonBarChart />}
+        </div>
+        <div className="col-span-12 md:col-span-6 h-[316px] border rounded-xl p-6 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
+          {showSkeleton ? <UsedItemChartSkeleton /> : <UsedItemChart />}
+        </div>
+        <div className="col-span-12 md:col-span-6 h-[316px] border rounded-xl p-6 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
+          {showSkeleton ? <RecentActivitySkeleton /> : <RecentActivityCard />}
+        </div>
+        <div className="col-span-12 md:col-span-8 h-full border rounded-xl p-6 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
+          <h1>Decision Support System</h1>
         </div>
       </div>
     </div>

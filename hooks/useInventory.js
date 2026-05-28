@@ -71,7 +71,7 @@ export const useInventory = () => {
 
   const { addUseItem } = useInventoryStore();
 
-  // Lock parent page scroll when form is open
+
   useEffect(() => {
     document.body.style.overflow = isFormOpen ? "hidden" : "";
     return () => {
@@ -92,7 +92,7 @@ export const useInventory = () => {
       toast.success("Successful", { description: result.message, position: "top-center" });
       router.refresh();
     } else {
-      toast.error("Failed", { description: result.error, position: "top-center" });
+      toast.error("Failed", { description: result.error || "Failed to add used item", position: "top-center" });
     }
 
     setIsLoading(false);

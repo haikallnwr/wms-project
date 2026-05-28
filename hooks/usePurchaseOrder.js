@@ -187,3 +187,18 @@ export const usePurchaseOrder = () => {
     closeDetailPO,
   };
 };
+
+export const usePurchaseOrderActiveFetch = () => {
+  const { activePurchaseOrders, getAllActivePurchaseOrder, isFetching, fetchError } = usePurchaseOrderStore();
+
+  useEffect(() => {
+    getAllActivePurchaseOrder();
+  }, [getAllActivePurchaseOrder]);
+
+  return {
+    activePurchaseOrders,
+    isFetching,
+    fetchError,
+    refetch: getAllActivePurchaseOrder,
+  };
+};

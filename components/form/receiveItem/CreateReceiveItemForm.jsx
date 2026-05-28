@@ -9,7 +9,7 @@ import { useForm, Controller, useFieldArray, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UseValidation } from "@/api/middleware/validation";
 import { useReceiveItem } from "@/hooks/useReceiveItem";
-import { usePurchaseOrderFetch } from "@/hooks/usePurchaseOrder";
+import { usePurchaseOrderFetch, usePurchaseOrderActiveFetch } from "@/hooks/usePurchaseOrder";
 import { useItemFetch } from "@/hooks/useItem";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -17,7 +17,7 @@ import AddItemForm from "@/components/form/receiveItem/AddItemForm";
 
 export default function CreateReceiveItemForm({ className, onClick }) {
   const { handleCreate, isLoading } = useReceiveItem();
-  const { purchaseOrders } = usePurchaseOrderFetch();
+  const { activePurchaseOrders } = usePurchaseOrderActiveFetch();
   const { items } = useItemFetch();
 
   const router = useRouter();
@@ -90,7 +90,7 @@ export default function CreateReceiveItemForm({ className, onClick }) {
                     name="purchase_order_id"
                     placeholder="Select purchase order"
                     required
-                    options={purchaseOrders.map((po) => ({
+                    options={activePurchaseOrders.map((po) => ({
                       label: po.code,
                       value: po.id,
                     }))}
