@@ -4,7 +4,7 @@ import Link from "next/link";
 import { IconPlus } from "@tabler/icons-react";
 import { useCategory } from "@/hooks/useCategory";
 import RegisterCategoryForm from "@/components/form/RegisterCategoryForm";
-import CategoryCard from "@/components/CategoryCard";
+import CategoryTable from "@/components/table/CategoryTable";
 
 export default function CategoryManagement() {
   const { isFormOpen, closeForm, openForm, handleCreate, isLoading } = useCategory();
@@ -21,22 +21,31 @@ export default function CategoryManagement() {
           <p className="text-md">Manage all item categories</p>
         </div>
 
-        <Link href="" onClick={onClickCreate} className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm rounded-lg">
-          <span>
-            <IconPlus size={16} />
-          </span>
+        <Link 
+          href="" 
+          onClick={(e) => { e.preventDefault(); onClickCreate(); }} 
+          className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm rounded-lg"
+        >
+          <IconPlus size={16} />
           Register Category
         </Link>
       </div>
 
-      <CategoryCard />
-
-      {/* Form modal */}
-      {isFormOpen && <div className="fixed top-0 left-0 right-0 bottom-0 bg-zinc-400/20 backdrop-blur-xs z-100" />}
-
-      <div className={`fixed top-0 bottom-0 right-0 w-full lg:w-1/2 z-100 transition-all duration-300 ease-in-out origin-right ${isFormOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"}`}>
-        <RegisterCategoryForm className="h-full overflow-y-auto" onClick={closeForm} mode="create" handleCreate={handleCreate} isLoading={isLoading} />
-      </div>
+      <CategoryTable />
+      {isFormOpen && (
+        <>
+          <div className="fixed top-0 left-0 right-0 bottom-0 bg-zinc-400/20 backdrop-blur-xs z-100" />
+          <div className={`fixed top-0 bottom-0 right-0 w-full lg:w-1/2 z-100 transition-all duration-300 ease-in-out origin-right ${isFormOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"}`}>
+            <RegisterCategoryForm 
+              className="h-full overflow-y-auto" 
+              onClick={closeForm} 
+              mode="create" 
+              handleCreate={handleCreate} 
+              isLoading={isLoading} 
+            />
+          </div>
+        </>
+      )}
     </div>
   );
 }
