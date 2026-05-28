@@ -57,13 +57,14 @@ export default function CreateReceiveItemForm({ className, onClick }) {
     const payload = {
       ...data,
       receive_date: data.receive_date.toISOString().split("T")[0],
+      po_id: Number(data.po_id),
     };
-
     const isSuccess = await handleCreate(payload);
 
     if (isSuccess) {
       reset();
       router.refresh();
+      if (onClick) onClick();
     }
   };
 

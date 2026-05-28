@@ -9,9 +9,11 @@ import { UseValidation } from "@/api/middleware/validation";
 import { useUser } from "@/hooks/useUser";
 
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 export default function RegisterUserForm({ className, onClick, mode = "create", user = null, handleUpdate, isLoading }) {
   const { handleCreate, isLoading: isCreateLoading } = useUser();
+  const router = useRouter();
   
   const loadingState = isLoading || isCreateLoading;
 
@@ -45,15 +47,17 @@ export default function RegisterUserForm({ className, onClick, mode = "create", 
   }, [mode, user, setValue]);
 
   const onSubmit = async (data) => {
-    let isSuccess = false;
-    if (mode === "create") {
-      isSuccess = await handleCreate(data);
-    } else {
+    let isSuccess;
+    if (mode === "update") {
       isSuccess = await handleUpdate(user.id, data);
+    } else {
+      isSuccess = await handleCreate(data);
     }
 
-    if (isSuccess && mode === "create") {
+    if (isSuccess) {
       reset();
+      router.refresh();
+      if (onClick) onClick();
     }
   };
 

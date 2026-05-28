@@ -64,7 +64,7 @@ export default function RegisterWarehouseForm({ className, onClick, mode = "crea
     if (isSuccess) {
       reset();
       router.refresh();
-      onClick();
+      if (onClick) onClick();
     }
   };
   return (

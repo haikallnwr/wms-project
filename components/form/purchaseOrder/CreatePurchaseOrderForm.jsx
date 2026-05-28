@@ -60,6 +60,7 @@ export default function CreatePurchaseOrderForm({ className, onClick }) {
     if (isSuccess) {
       reset();
       router.refresh();
+      if (onClick) onClick();
     }
   };
 

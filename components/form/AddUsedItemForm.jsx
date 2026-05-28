@@ -50,10 +50,10 @@ export default function AddUsedItemForm({ className, onClick }) {
 
   const onSubmit = async (data) => {
     const isSuccess = await handleCreate(data);
-
     if (isSuccess) {
       reset();
-      router.refresh();
+      refetch();
+      if (onClick) onClick();
     }
   };
   return (

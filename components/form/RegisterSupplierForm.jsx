@@ -58,7 +58,7 @@ export default function RegisterSupplierForm({ className, onClick, mode = "creat
     if (isSuccess) {
       reset();
       router.refresh();
-      onClick();
+      if (onClick) onClick();
     }
   };
   return (

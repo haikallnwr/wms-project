@@ -62,7 +62,7 @@ export default function CreateItemForm({ className, onClick, mode = "create", it
     if (isSuccess) {
       reset();
       router.refresh();
-      onClick();
+      if (onClick) onClick();
     }
   };
   return (

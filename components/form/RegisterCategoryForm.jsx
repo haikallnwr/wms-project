@@ -53,7 +53,7 @@ export default function RegisterCategoryForm({ className, onClick, mode = "creat
     if (isSuccess) {
       reset();
       router.refresh();
-      onClick();
+      if (onClick) onClick();
     }
   };
 
