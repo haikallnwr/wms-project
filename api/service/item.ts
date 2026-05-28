@@ -24,7 +24,7 @@ export class ItemService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async itemRegister(request: ItemRegister): Promise<ItemResponse> {
@@ -386,7 +386,7 @@ export class ItemService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async itemUsed(request: ItemUsed): Promise<ItemUsedResponse> {
@@ -481,7 +481,7 @@ export class ItemService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async itemUsedGetAll(page: number, perPage: number, query: string) {
@@ -597,7 +597,7 @@ export class ItemService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async itemCategoryRegister(request: CategoryItemRegister): Promise<CategoryItemResponse> {
@@ -629,7 +629,7 @@ export class ItemService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async itemCategoryGet(id: number): Promise<CategoryItemResponse> {
@@ -665,7 +665,7 @@ export class ItemService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async itemCategoryGetAll(page: number, perPage: number, query: string) {
@@ -748,7 +748,7 @@ export class ItemService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async itemCategoryDeactive(id: number): Promise<CategoryItemResponse> {
@@ -787,7 +787,7 @@ export class ItemService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async itemCategoryUpdate(id: number, request: CategoryItemUpdate): Promise<CategoryItemResponse> {
@@ -827,7 +827,7 @@ export class ItemService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async itemGetByWarehouse(warehouse_id: number): Promise<ItemWarehouseListResponse[]> {

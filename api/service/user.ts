@@ -25,7 +25,7 @@ export class UserService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async userRegister(request: UserRegister): Promise<UserResponse> {
@@ -76,7 +76,7 @@ export class UserService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async getMe(uname: string): Promise<UserResponse> {
@@ -112,7 +112,7 @@ export class UserService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async userLogin(request: UserLogin): Promise<UserResponse> {
@@ -154,7 +154,7 @@ export class UserService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async update(id: number, request: UserUpdate): Promise<UserResponse> {
@@ -195,7 +195,7 @@ export class UserService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async userGetAll(): Promise<UserResponse[]> {
@@ -227,7 +227,7 @@ export class UserService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async updateByAdmin(id: number, request: UserUpdate): Promise<UserResponse> {

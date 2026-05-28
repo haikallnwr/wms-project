@@ -23,7 +23,7 @@ export class ManagementService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async warehouseRegister(request: WarehouseRegister): Promise<WarehouseResponse> {
@@ -65,7 +65,7 @@ export class ManagementService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async warehouseDetail(id: number): Promise<WarehouseResponse> {
@@ -111,7 +111,7 @@ export class ManagementService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async warehouseUpdate(id: number, request: WarehouseUpdate): Promise<WarehouseResponse> {
@@ -154,7 +154,7 @@ export class ManagementService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async warehouseGetAll(): Promise<WarehouseResponse[]> {
@@ -189,7 +189,7 @@ export class ManagementService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async supplierRegister(request: SupplierRegister): Promise<SupplierResponse> {
@@ -229,7 +229,7 @@ export class ManagementService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async supplierDetail(id: number): Promise<SupplierResponse> {
@@ -275,7 +275,7 @@ export class ManagementService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async supplierUpdate(id: number, request: SupplierUpdate): Promise<SupplierResponse> {
@@ -316,7 +316,7 @@ export class ManagementService {
      * It will throw error if validation of request have error (like: error of value request, or missing field)
      * 
      * @throws ResponseError
-     * It will return if have error while service process to save database
+     * It will return if have error while service process to database
      *
      */
     static async supplierGetAll(): Promise<SupplierResponse[]> {
