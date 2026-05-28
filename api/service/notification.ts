@@ -3,6 +3,15 @@ import { prisma } from "../lib/prisma";
 import { DSSRestockPriorityResponse, toDSSRestockItemResponse } from "../model/report";
 
 export class NotificationService {
+    /**
+     * @name reorderPointItem
+     * @description
+     * It's function about reorder-point, function will get all data item with start date 30 days of month (now). It's like which item has conditional
+     * to reorder with 30 day ago. after calculate it will return how many qty must order (bare minimum order for that item). How it works?
+     * 1. Use websocket to connect this function
+     * 2. socket will be return list item need to reorder
+     * 
+     */
     static async reorderPointItem() {
         const startDate = dayjs().subtract(30, 'day').startOf('day').toDate()
 
@@ -71,6 +80,23 @@ export class NotificationService {
         return calculateItem.filter(Boolean)
     }
 
+    /**
+     * @name dssRestockPriorityItem
+     * @description
+     * It's function about dss x reorder-point, function will get all data item with start date 30 days of month (now). It's like which item has conditional
+     * to reorder with 30 day ago. after calculate it will return how many qty must order (bare minimum order for that item)
+     * All that list of reorder , item will be sorted with DSS Algorithm (SAW) to get priority item reorder. How it works?
+     * 1. Use endpoint to connect this function (must authorize)
+     * 2. Service will return array of object DSSRestockPriorityResponse
+     * 
+     * @method GET
+     * 
+     * @returns DSSRestockPriorityResponse[]
+     * It will return array of object DSSRestockPriorityResponse
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to database
+     */
     static async dssRestockPriorityItem(): Promise<DSSRestockPriorityResponse[]> {
         const startDate = dayjs().subtract(30, 'day').startOf('day').toDate()
 
