@@ -820,8 +820,8 @@ export class ItemService {
      * @method GET 
      * @param warehouse_id object request type number get from handler layer
      * 
-     * @returns Promise<ItemWarehouseListResponse[]>
-     * It will return data item with warehouse detail
+     * @returns ItemWarehouseListResponse[]
+     * It will return data of array item with warehouse detail
      * 
      * @throws ValidationError
      * It will throw error if validation of request have error (like: error of value request, or missing field)
