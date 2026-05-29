@@ -3,16 +3,18 @@
 import { useState } from "react";
 import Link from "next/link";
 import useSWR from "swr";
-import { IconClipboardData, IconFilter2Share, IconPlus } from "@tabler/icons-react";
+import { IconClipboardData, IconFilter2Share, IconPlus, IconDownload } from "@tabler/icons-react";
 import TanstackTable from "@/components/reports/TanstackTable";
 import { reportService } from "@/service/reportService";
 import { detailColumns } from "@/components/reports/columns/detailColumns";
 import { statusSummaryColumn } from "@/components/reports/columns/statusSummaryColumns";
 import ReportFilterPOByStatusSidebar from "@/components/reports/ReportFilterPOByStatusSidebar";
+import { exportService } from "@/service/exportService";
 
 export default function ReportPurchaseOrderByStatus() {
   const [filters, setFilters] = useState(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const shouldFetch = Boolean(filters?.from_date && filters?.to_date);
   const { data, isLoading, error } = useSWR(
@@ -29,6 +31,19 @@ export default function ReportPurchaseOrderByStatus() {
 
   const toggleForm = () => {
     setIsFormOpen(!isFormOpen);
+  };
+
+  const handleDownload = async () => {
+    if (!filters) return;
+    setIsDownloading(true);
+    try {
+      await exportService.downloadPOByStatusReport(filters);
+    } catch (error) {
+      console.error(error);
+      alert("Failed to download Excel");
+    } finally {
+      setIsDownloading(false);
+    }
   };
 
   return (
@@ -80,7 +95,20 @@ export default function ReportPurchaseOrderByStatus() {
                   <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Purchase order summary by status</p>
                 </div>
 
-                {isLoading && <span className="text-sm text-blue-600">Reloading...</span>}
+                <div className="flex items-center gap-4">
+                  {isLoading && <span className="text-sm text-blue-600">Reloading...</span>}
+                  
+                  {(data?.summary?.data?.length > 0 || data?.detail?.data?.length > 0) && (
+                    <button
+                      onClick={handleDownload}
+                      disabled={isDownloading || isLoading}
+                      className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300 px-3 py-1.5 text-sm font-medium rounded-md hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-300 dark:border-zinc-700 disabled:opacity-50 transition-colors cursor-pointer"
+                    >
+                      <IconDownload size={16} />
+                      {isDownloading ? "Downloading..." : "Export Excel"}
+                    </button>
+                  )}
+                </div>
               </div>
               <div className="p-6">
                 <TanstackTable data={data?.summary?.data || []} columns={statusSummaryColumn} loading={isLoading} />

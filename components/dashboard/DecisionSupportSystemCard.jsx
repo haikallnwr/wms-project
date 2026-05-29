@@ -39,13 +39,13 @@ export default function DecisionSupportSystemCard() {
   const getPriorityColor = (priority) => {
     switch (priority?.toUpperCase()) {
       case "HIGH":
-        return "bg-red-700 text-white dark:bg-red-500/20 dark:text-red-400";
+        return "bg-red-700 text-white";
       case "MEDIUM":
-        return "bg-amber-700 text-white dark:bg-amber-500/20 dark:text-amber-400";
+        return "bg-amber-700 text-white";
       case "LOW":
-        return "bg-green-700 text-white dark:bg-green-500/20 dark:text-green-400";
+        return "bg-green-700 text-white";
       default:
-        return "bg-zinc-100 text-zinc-700 dark:bg-zinc-500/20 dark:text-zinc-400";
+        return "bg-zinc-100 text-zinc-700";
     }
   };
 

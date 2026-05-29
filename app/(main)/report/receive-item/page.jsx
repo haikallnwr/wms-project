@@ -3,15 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import useSWR from "swr";
-import { IconClipboardData, IconFilter2Share } from "@tabler/icons-react";
+import { IconClipboardData, IconFilter2Share, IconDownload } from "@tabler/icons-react";
 import TanstackTable from "@/components/reports/TanstackTable";
 import { reportService } from "@/service/reportService";
 import { detailColumnsReceiveItem } from "@/components/reports/columns/detailColumnRI";
 import ReportFilterReceiveItemSidebar from "@/components/reports/ReportFilterReceiveItemSidebar";
+import { exportService } from "@/service/exportService";
 
 export default function ReportReceiveItem() {
   const [filters, setFilters] = useState(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const shouldFetch = Boolean(filters?.from_date && filters?.to_date);
   const { data, isLoading, error } = useSWR(
@@ -28,6 +30,19 @@ export default function ReportReceiveItem() {
 
   const toggleForm = () => {
     setIsFormOpen(!isFormOpen);
+  };
+
+  const handleDownload = async () => {
+    if (!filters) return;
+    setIsDownloading(true);
+    try {
+      await exportService.downloadReceiveItemReport(filters);
+    } catch (error) {
+      console.error(error);
+      alert("Failed to download Excel");
+    } finally {
+      setIsDownloading(false);
+    }
   };
 
   return (
@@ -77,7 +92,20 @@ export default function ReportReceiveItem() {
                   <h2 className="text-lg font-medium text-zinc-700 dark:text-zinc-200">Detail</h2>
                   <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Detail receive items have been created</p>
                 </div>
-                {isLoading && <span className="text-sm text-blue-600">Reloading...</span>}
+                <div className="flex items-center gap-4">
+                  {isLoading && <span className="text-sm text-blue-600">Reloading...</span>}
+                  
+                  {data?.data?.length > 0 && (
+                    <button
+                      onClick={handleDownload}
+                      disabled={isDownloading || isLoading}
+                      className="flex items-center gap-2  text-zinc-600 dark:text-zinc-300 px-3 py-1.5 text-sm font-medium rounded-md hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-300 dark:border-zinc-700 disabled:opacity-50 transition-colors cursor-pointer"
+                    >
+                      <IconDownload size={16} />
+                      {isDownloading ? "Downloading..." : "Export Excel"}
+                    </button>
+                  )}
+                </div>
               </div>
               <div className="p-6">
                 <TanstackTable data={data?.data || []} columns={detailColumnsReceiveItem} loading={isLoading} />

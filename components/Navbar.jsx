@@ -54,10 +54,10 @@ export default function Navbar({ serverSession }) {
       {/* First Row Navbar*/}
       <div className="flex justify-between items-center px-4 md:px-8 lg:px-12 xl:px-14  py-4 border-b border-gray-200 dark:border-zinc-700">
         <div>
-          <a className="hidden xl:flex items-center gap-2">
-            <IconRollercoasterFilled size={26} />
-            <span>Gunjaya Warehouse</span>
-          </a>
+          <Link href="/home" className="hidden xl:flex items-center gap-1">
+            <IconRollercoasterFilled size={26} className=""/>
+            <span className="font-medium">Gunjaya Warehouse</span>
+          </Link>
           <button className="xl:hidden relative w-6 h-6" onClick={() => setIsMenuOpen((prev) => !prev)}>
             <span className={`absolute inset-0 transition-all duration-200 ${isMenuOpen ? "opacity-0 scale-75 rotate-90" : "opacity-100 scale-100 rotate-0"}`}>
               <IconMenu2Filled />
