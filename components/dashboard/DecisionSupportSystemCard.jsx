@@ -93,7 +93,7 @@ export default function DecisionSupportSystemCard() {
         {restockItems.map((item, index) => (
           <div
             key={item.item_id || index}
-            className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 p-3 border border-zinc-200 dark:border-zinc-700/50 rounded-lg bg-white dark:bg-zinc-800/50 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-700/50"
+            className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 p-3 border-b border-zinc-200 dark:border-zinc-700/50  transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-700/50"
           >
             <div className="flex items-center gap-3 w-full md:w-auto">
               {getPriorityIcon(item.priority)}
