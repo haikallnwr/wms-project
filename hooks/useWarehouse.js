@@ -26,6 +26,7 @@ export const useWarehouseFetch = (id = null) => {
 export const useWarehouse = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [selectedWarehouse, setSelectedWarehouse] = useState(null);
   const router = useRouter();
 
@@ -33,11 +34,11 @@ export const useWarehouse = () => {
 
   // Lock parent page scroll when form is open
   useEffect(() => {
-    document.body.style.overflow = isFormOpen ? "hidden" : "";
+    document.body.style.overflow = isFormOpen || isDetailOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isFormOpen]);
+  }, [isFormOpen, isDetailOpen]);
 
   const openForm = (warehouse = null) => {
     setSelectedWarehouse(warehouse);
@@ -47,6 +48,16 @@ export const useWarehouse = () => {
   const closeForm = () => {
     setSelectedWarehouse(null);
     setIsFormOpen(false);
+  };
+
+  const openDetail = (warehouse) => {
+    setSelectedWarehouse(warehouse);
+    setIsDetailOpen(true);
+  };
+
+  const closeDetail = () => {
+    setSelectedWarehouse(null);
+    setIsDetailOpen(false);
   };
 
   const handleCreate = async (data) => {
@@ -89,6 +100,9 @@ export const useWarehouse = () => {
     openForm,
     closeForm,
     isFormOpen,
+    isDetailOpen,
+    openDetail,
+    closeDetail,
     isLoading,
     selectedWarehouse,
   };

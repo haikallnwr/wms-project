@@ -21,7 +21,7 @@ export default function SupplierManagement() {
           <p className="text-md">Manage all suppliers</p>
         </div>
 
-        <Link href="" onClick={onClickCreate} className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm rounded-lg">
+        <Link href="" onClick={onClickCreate} className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm font-medium rounded-lg hover:bg-sky-800 transition-colors duration-200">
           <span>
             <IconPlus size={16} />
           </span>

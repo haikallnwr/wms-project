@@ -24,7 +24,7 @@ export default function CategoryManagement() {
         <Link 
           href="" 
           onClick={(e) => { e.preventDefault(); onClickCreate(); }} 
-          className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm rounded-lg"
+          className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm font-medium rounded-lg hover:bg-sky-800 transition-colors duration-200"
         >
           <IconPlus size={16} />
           Register Category

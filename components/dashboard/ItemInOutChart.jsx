@@ -25,6 +25,21 @@ export default function ItemInOutChart() {
   const totalIn = result?.total_in || 0;
   const totalOut = result?.total_out || 0;
   const total = totalIn + totalOut;
+  let dominantText = "0%";
+  let dominantLabel = "Not Available";
+  let dominantColor = "fill-zinc-500";
+
+  if (total > 0) {
+    if (totalIn >= totalOut) {
+      dominantText = `${Math.round((totalIn / total) * 100)}%`;
+      dominantLabel = "Dominan: In";
+      dominantColor = "fill-zinc-700 dark:fill-zinc-300";
+    } else {
+      dominantText = `${Math.round((totalOut / total) * 100)}%`;
+      dominantLabel = "Dominan: Out";
+      dominantColor = "fill-zinc-700 dark:fill-zinc-300";
+    }
+  }
 
   const chartData = [
     { name: "in", value: totalIn, fill: "var(--color-in)" },
@@ -54,7 +69,7 @@ export default function ItemInOutChart() {
         ) : (
           <ChartContainer
             config={chartConfig}
-            className="mx-auto aspect-[2/1] w-full max-w-[220px]"
+            className="mx-auto aspect-2/1 w-full max-w-[220px]"
           >
             <PieChart>
               <ChartTooltip
@@ -88,16 +103,16 @@ export default function ItemInOutChart() {
                           <tspan
                             x={viewBox.cx}
                             y={(viewBox.cy || 0) - [-25]}
-                            className="fill-zinc-800 dark:fill-zinc-100 text-3xl font-bold"
+                            className={`${dominantColor} text-2xl font-bold`}
                           >
-                            {total.toLocaleString()}
+                            {dominantText}
                           </tspan>
                           <tspan
                             x={viewBox.cx}
                             y={(viewBox.cy || 0) - [-45]}
                             className="fill-zinc-500 dark:fill-zinc-400 text-xs"
                           >
-                            Total Items
+                            {dominantLabel}
                           </tspan>
                         </text>
                       )

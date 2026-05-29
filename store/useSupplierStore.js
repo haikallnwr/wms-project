@@ -6,7 +6,7 @@ export const useSupplierStore = create((set) => ({
   suppliers: [],
   supplierDetail: null,
 
-  isFetching: false,
+  isFetching: true,
   fetchError: null,
 
   createSupplier: async (body) => {

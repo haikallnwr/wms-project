@@ -68,7 +68,7 @@ export default function OverallSummaryCard() {
               {item.icon}
             </div>
             <div className="flex flex-col">
-              <span className="text-lg font-semibold text-zinc-800 dark:text-zinc-100 leading-tight">
+              <span className="text-lg font-semibold text-zinc-700 dark:text-zinc-300 leading-tight">
                 {item.value}
               </span>
               <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">

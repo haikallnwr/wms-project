@@ -23,7 +23,7 @@ export default function PurchaseOrderPage() {
           <h1 className="font-medium text-xl text-zinc-700 dark:text-zinc-200">Purchase Order</h1>
           <p className="text-md">Manage all purchase orders to suppliers</p>
         </div>
-        <Link href="" onClick={onClickCreate} className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm rounded-lg">
+        <Link href="" onClick={onClickCreate} className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm font-medium hover:bg-sky-800 transition-colors duration-200 rounded-lg">
           <span>
             <IconPlus size={16} />
           </span>

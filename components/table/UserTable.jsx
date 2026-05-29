@@ -1,6 +1,6 @@
 "use client";
 import { useUserFetch, useUser } from "@/hooks/useUser";
-import { IconEditCircle } from "@tabler/icons-react";
+import { IconEditCircle, IconLoader } from "@tabler/icons-react";
 import RegisterUserForm from "../form/RegisterUserForm";
 import StatusBadge from "../ui/statusBadge";
 
@@ -27,14 +27,18 @@ export default function UserTable() {
             <tbody>
               {isFetching ? (
                 <tr>
-                  <td colSpan="6" className="text-center py-8 text-zinc-500">Loading users...</td>
+                  <td colSpan="6" className="text-center py-16">
+                    <div className="flex justify-center">
+                      <IconLoader className="animate-spin text-zinc-400" size={28} />
+                    </div>
+                  </td>
                 </tr>
-              ) : users?.length === 0 ? (
+              ) : !users || users.length === 0 ? (
                 <tr>
                   <td colSpan="6" className="text-center py-8 text-zinc-500">No users found.</td>
                 </tr>
               ) : (
-                users?.map((u, index) => (
+                users.map((u, index) => (
                   <tr key={u.id} className={`bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100/50 dark:hover:bg-zinc-600/25 transition-colors text-left border-b border-zinc-200 dark:border-zinc-700/50`}>
                     <td className="py-3 px-6 font-medium">{u.full_name}</td>
                     <td className="py-3 px-4">{u.uname}</td>

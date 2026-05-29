@@ -1,7 +1,7 @@
 "use client";
 import { useCategoryFetch, useCategory } from "@/hooks/useCategory";
 import { useState } from "react";
-import { IconEditCircle } from "@tabler/icons-react";
+import { IconEditCircle, IconLoader } from "@tabler/icons-react";
 import RegisterCategoryForm from "../form/RegisterCategoryForm";
 
 export default function CategoryTable() {
@@ -35,11 +35,13 @@ export default function CategoryTable() {
             <tbody>
               {isFetching ? (
                 <tr>
-                  <td colSpan="3" className="text-center py-8 text-zinc-500">
-                    Loading categories...
+                  <td colSpan="3" className="text-center py-16">
+                    <div className="flex justify-center">
+                      <IconLoader className="animate-spin text-zinc-400" size={28} />
+                    </div>
                   </td>
                 </tr>
-              ) : category?.length === 0 ? (
+              ) : !category || category.length === 0 ? (
                 <tr>
                   <td colSpan="3" className="text-center py-8 text-zinc-500">
                     No categories found.
@@ -48,10 +50,10 @@ export default function CategoryTable() {
               ) : (
                 category?.map((c) => (
                   <tr key={c.id} className="bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100/50 dark:hover:bg-zinc-600/25 transition-colors text-left border-b border-zinc-200 dark:border-zinc-700/50">
-                    <td className="py-3 px-6 font-medium text-zinc-800 dark:text-zinc-200">
+                    <td className="py-3 px-6 font-medium">
                       {c.category_name}
                     </td>
-                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 max-w-xs truncate">
+                    <td className="py-3 px-4  max-w-xs truncate">
                       {c.description || "-"}
                     </td>
                     <td className="py-3 px-4">
@@ -71,7 +73,6 @@ export default function CategoryTable() {
         </div>
       </div>
 
-      {/* Form Update */}
       {isFormOpen && selectedCat && <div className="fixed top-0 left-0 right-0 bottom-0 bg-zinc-400/20 backdrop-blur-xs z-100" />}
       <div className={`fixed top-0 bottom-0 right-0 w-full lg:w-1/2 z-100 transition-all duration-300 ease-in-out origin-right ${isFormOpen && selectedCat ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"}`}>
         <RegisterCategoryForm 

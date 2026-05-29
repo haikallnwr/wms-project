@@ -112,7 +112,7 @@ export default function UsedItemChart() {
               data={chartData}
               margin={{ top: 20, left: 12, right: 12, bottom: 0 }}
             >
-              <CartesianGrid vertical={false} strokeDasharray="3 3" className="stroke-zinc-400 dark:stroke-zinc-800" />
+              <CartesianGrid vertical={false} strokeDasharray="3 3" className="stroke-zinc-400 dark:stroke-zinc-600" />
               <XAxis
                 dataKey="month"
                 tickLine={false}

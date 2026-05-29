@@ -128,7 +128,7 @@ export default function PurchaseOrderAreaChart() {
               <CartesianGrid
                 vertical={false}
                 strokeDasharray="3 3"
-                className="stroke-zinc-400 dark:stroke-zinc-800"
+                className="stroke-zinc-400 dark:stroke-zinc-600"
               />
 
               <XAxis

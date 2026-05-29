@@ -6,7 +6,7 @@ export const useUserStore = create((set) => ({
   users: [],
   userDetail: null,
 
-  isFetching: false,
+  isFetching: true,
   fetchError: null,
 
   registerUser: async (body) => {

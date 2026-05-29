@@ -23,11 +23,17 @@ export class DashboardService {
             poLastMonth
         ] = await Promise.all([
             prisma.log_items.aggregate({
-                where: { created_at: { gte: startOfThisMonth, lte: endOfThisMonth } },
+                where: { 
+                    created_at: { gte: startOfThisMonth, lte: endOfThisMonth },
+                    reason: { not: 'RECEIVED_ITEM' }
+                },
                 _sum: { qty: true }
             }),
             prisma.log_items.aggregate({
-                where: { created_at: { gte: startOfLastMonth, lte: endOfLastMonth } },
+                where: { 
+                    created_at: { gte: startOfLastMonth, lte: endOfLastMonth },
+                    reason: { not: 'RECEIVED_ITEM' }
+                },
                 _sum: { qty: true }
             }),
             prisma.purchase_orders.count({
@@ -51,7 +57,9 @@ export class DashboardService {
         const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
         // Build where clause with optional reason filter
-        const whereBase: Record<string, unknown> = {};
+        const whereBase: Record<string, unknown> = {
+            reason: { not: 'RECEIVED_ITEM' }
+        };
         if (request.reason && request.reason !== 'ALL') {
             whereBase.reason = request.reason;
         }

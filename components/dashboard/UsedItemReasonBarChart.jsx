@@ -93,7 +93,7 @@ export default function UsedItemReasonBarChart() {
               horizontal={false}
               vertical={true}
               strokeDasharray="3 3"
-              className="stroke-zinc-300 dark:stroke-zinc-800"
+              className="stroke-zinc-400 dark:stroke-zinc-600"
             />
 
             <YAxis

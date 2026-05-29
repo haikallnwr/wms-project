@@ -37,7 +37,7 @@ export default function ReportReceiveItem() {
           <h1 className="font-medium text-xl text-zinc-700 dark:text-zinc-200">Receive Items</h1>
           <p className="text-md"> Summary & detail receive items report</p>
         </div>
-        <Link href="" onClick={toggleForm} className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm rounded-lg">
+        <Link href="" onClick={toggleForm} className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm font-medium rounded-lg hover:bg-sky-800 transition-colors duration-200">
           <span>
             <IconFilter2Share size={16} />
           </span>

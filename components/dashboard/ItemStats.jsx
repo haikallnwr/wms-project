@@ -43,7 +43,7 @@ export default function ItemStats() {
             {title}
         </div>
         <div className="flex items-baseline gap-2 mt-0.5">
-          <span className="text-2xl font-semibold text-zinc-800 dark:text-zinc-100">
+          <span className="text-2xl font-semibold text-zinc-700 dark:text-zinc-200">
             {data.thisMonthCount.toLocaleString()}
           </span>
           <div
@@ -70,7 +70,8 @@ export default function ItemStats() {
             )}
           </div>
         </div>
-        {/* Progress Bar indicator */}
+     
+
         <div className="w-full h-[3px] bg-zinc-200 dark:bg-zinc-700 rounded-full mt-1.5 overflow-hidden">
           <div 
             className={`h-full rounded-full ${

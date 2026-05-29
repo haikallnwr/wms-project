@@ -4,7 +4,7 @@ import { reportService } from "@/service/reportService";
 
 const SWR_OPTIONS = {
   suspense: false,
-  revalidateOnFocus: false, // Optional: adjust based on preference
+  revalidateOnFocus: false,
 };
 
 export const useItemSummary = () => {

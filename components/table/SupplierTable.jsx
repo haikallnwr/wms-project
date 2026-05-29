@@ -1,12 +1,12 @@
 "use client";
 import { useSupplierFetch, useSupplier } from "@/hooks/useSupplier";
 import { useState, useRef, useEffect } from "react";
-import { IconChevronDown, IconEditCircle, IconEyeSearch } from "@tabler/icons-react";
+import { IconChevronDown, IconEditCircle, IconEyeSearch, IconLoader } from "@tabler/icons-react";
 import RegisterSupplierForm from "../form/RegisterSupplierForm";
 import SupplierDetail from "../SupplierDetail";
 
 export default function SupplierTable() {
-  const { suppliers, isFetching } = useSupplierFetch();
+  const { suppliers, isLoading: isFetching } = useSupplierFetch();
   const { handleUpdate, openForm, closeForm, isFormOpen, selectedSupplier, isLoading, seeDetail, openDetailSupplier, closeDetailSupplier } = useSupplier();
   const [activeAction, setActiveAction] = useState(null);
   const dropdownRef = useRef(null);
@@ -37,8 +37,21 @@ export default function SupplierTable() {
             </thead>
 
             <tbody>
-              {suppliers.map((s, index) => (
-                <tr key={s.id} className={`bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100/50 dark:hover:bg-zinc-600/25 transition-colors text-left border-b border-zinc-200 dark:border-zinc-700/50 `}>
+              {isFetching ? (
+                <tr>
+                  <td colSpan="5" className="text-center py-16">
+                    <div className="flex justify-center">
+                      <IconLoader className="animate-spin text-zinc-400" size={28} />
+                    </div>
+                  </td>
+                </tr>
+              ) : !suppliers || suppliers.length === 0 ? (
+                <tr>
+                  <td colSpan="5" className="text-center py-8 text-zinc-500">No suppliers found.</td>
+                </tr>
+              ) : (
+                suppliers.map((s, index) => (
+                  <tr key={s.id} className={`bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100/50 dark:hover:bg-zinc-600/25 transition-colors text-left border-b border-zinc-200 dark:border-zinc-700/50 `}>
                   <td className="py-3 px-6">{s.name}</td>
                   <td className="py-3 px-4">{s.address}</td>
                   <td className="py-3 px-4">{s.city}</td>
@@ -81,7 +94,7 @@ export default function SupplierTable() {
                     </ul>
                   </td>
                 </tr>
-              ))}
+              )))}
             </tbody>
           </table>
         </div>

@@ -6,7 +6,7 @@ export const useWarehouseStore = create((set) => ({
   warehouses: [],
   warehouseDetail: null,
 
-  isFetching: false,
+  isFetching: true,
   fetchError: null,
 
   createWarehouse: async (body) => {

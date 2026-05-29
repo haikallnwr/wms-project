@@ -6,7 +6,7 @@ export const useCategoryStore = create((set, get) => ({
   category: [],
   categoryDetail: null,
 
-  isFetching: false,
+  isFetching: true,
   fetchError: null,
 
   createCategory: async (body) => {

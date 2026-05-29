@@ -30,7 +30,7 @@ export default function ItemsPage() {
           <p className="text-md">Manage all item in warehouse</p>
         </div>
 
-        <button onClick={onClickCreate} className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm rounded-lg cursor-pointer">
+        <button onClick={onClickCreate} className="flex items-center justify-center gap-2 bg-sky-700 text-zinc-50 px-4 py-3 text-sm font-medium hover:bg-sky-800 transition-colors duration-200 rounded-lg cursor-pointer">
           <span>
             <IconPlus size={16} />
           </span>
