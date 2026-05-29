@@ -1,6 +1,7 @@
 import useSWR from "swr";
 import { dashboardService } from "@/service/dashboardService";
 import { reportService } from "@/service/reportService";
+import { dssService } from "@/service/dssService";
 
 const SWR_OPTIONS = {
   suspense: false,
@@ -87,6 +88,15 @@ export const usePurchaseOrderStatus = () => {
   return { data: data?.data || data, error, mutate, isLoading };
 };
 
+export const useDssRestock = () => {
+  const { data, error, mutate, isLoading } = useSWR(
+    "/api/notifications/dss_restock",
+    dssService.getAll,
+    SWR_OPTIONS
+  );
+  return { data: data?.data || data, error, mutate, isLoading };
+};
+
 export const useDashboardLoading = () => {
   const h1 = useItemSummary();
   const h2 = useUsedItemTrend();
@@ -95,6 +105,7 @@ export const useDashboardLoading = () => {
   const h5 = useOverallSummary();
   const h6 = useRecentActivity();
   const h7 = usePurchaseOrderStatus();
+  const h8 = useDssRestock();
 
-  return h1.isLoading || h2.isLoading || h3.isLoading || h4.isLoading || h5.isLoading || h6.isLoading || h7.isLoading;
+  return h1.isLoading || h2.isLoading || h3.isLoading || h4.isLoading || h5.isLoading || h6.isLoading || h7.isLoading || h8.isLoading;
 };

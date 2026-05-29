@@ -172,3 +172,50 @@ export function PurchaseOrderAreaChartSkeleton() {
     </div>
   );
 }
+
+export function DecisionSupportSystemSkeleton() {
+  return (
+    <div className="flex flex-col gap-4 h-full min-h-[300px]">
+      <div className="flex flex-col items-start">
+        <h2 className="text-md font-medium text-zinc-700 dark:text-zinc-200">
+          Decision Support System
+        </h2>
+        <span className="text-xs text-zinc-400 dark:text-zinc-500">
+          Restock Recommendations
+        </span>
+      </div>
+      <div className="flex-1 flex flex-col gap-3 overflow-hidden mt-2">
+        {[1, 2, 3].map((i) => (
+          <div key={i} className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 p-3 border border-zinc-200 dark:border-zinc-700/50 rounded-lg animate-pulse">
+            <div className="flex items-center gap-3 w-full md:w-auto">
+              <div className="w-10 h-10 rounded-lg bg-zinc-200 dark:bg-zinc-700 shrink-0" />
+              <div className="flex flex-col gap-2 min-w-0">
+                <div className="h-3 w-32 bg-zinc-200 dark:bg-zinc-700 rounded" />
+                <div className="h-2 w-20 bg-zinc-200 dark:bg-zinc-700 rounded" />
+              </div>
+            </div>
+            <div className="flex items-center justify-between w-full md:w-auto gap-4 md:gap-5 mt-2 md:mt-0 pl-13 md:pl-0">
+               <div className="flex flex-col items-start md:items-end gap-1.5 min-w-[60px]">
+                 <div className="h-2 w-12 bg-zinc-200 dark:bg-zinc-700 rounded" />
+                 <div className="h-3 w-8 bg-zinc-200 dark:bg-zinc-700 rounded" />
+               </div>
+               <div className="flex flex-col items-start md:items-end gap-1.5 min-w-[60px]">
+                 <div className="h-2 w-8 bg-zinc-200 dark:bg-zinc-700 rounded" />
+                 <div className="h-3 w-8 bg-zinc-200 dark:bg-zinc-700 rounded" />
+               </div>
+               <div className="flex flex-col items-start md:items-end gap-1.5 min-w-[80px]">
+                 <div className="h-2 w-16 bg-zinc-200 dark:bg-zinc-700 rounded" />
+                 <div className="h-3 w-12 bg-zinc-200 dark:bg-zinc-700 rounded" />
+               </div>
+               <div className="flex flex-col items-start md:items-end gap-1.5 min-w-[70px]">
+                 <div className="h-2 w-14 bg-zinc-200 dark:bg-zinc-700 rounded" />
+                 <div className="h-3 w-10 bg-zinc-200 dark:bg-zinc-700 rounded" />
+               </div>
+               <div className="h-6 w-14 bg-zinc-200 dark:bg-zinc-700 rounded min-w-[60px]" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

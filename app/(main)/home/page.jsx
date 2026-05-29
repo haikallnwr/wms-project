@@ -10,7 +10,8 @@ import {
   UsedItemReasonBarChart,
   UsedItemChart,
   RecentActivityCard,
-  ItemInOutChart
+  ItemInOutChart,
+  DecisionSupportSystemCard
 } from "@/components/dashboard/DashboardWidgets";
 import { 
   ItemStatsSkeleton,
@@ -20,7 +21,8 @@ import {
   UsedItemReasonBarChartSkeleton,
   PurchaseOrderChartSkeleton,
   PurchaseOrderAreaChartSkeleton,
-  ItemInOutChartSkeleton
+  ItemInOutChartSkeleton,
+  DecisionSupportSystemSkeleton
 } from "@/components/skeleton/DashboardSkeletons";
 import { useDashboardLoading } from "@/hooks/useDashboard";
 
@@ -90,8 +92,8 @@ export default function Home() {
         <div className="col-span-12 md:col-span-6 h-[316px] border rounded-xl p-6 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
           {showSkeleton ? <RecentActivitySkeleton /> : <RecentActivityCard />}
         </div>
-        <div className="col-span-12 md:col-span-8 h-full border rounded-xl p-6 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
-          <h1>Decision Support System</h1>
+        <div className="col-span-12 md:col-span-8 h-[400px] border rounded-xl p-6 bg-zinc-50 border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
+          {showSkeleton ? <DecisionSupportSystemSkeleton /> : <DecisionSupportSystemCard />}
         </div>
       </div>
     </div>

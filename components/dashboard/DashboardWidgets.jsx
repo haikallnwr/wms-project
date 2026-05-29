@@ -8,3 +8,4 @@ export { default as UsedItemReasonBarChart } from "./UsedItemReasonBarChart";
 export { default as UsedItemChart } from "./UsedItemChart";
 export { default as RecentActivityCard } from "./RecentActivityCard";
 export { default as ItemInOutChart } from "./ItemInOutChart";
+export { default as DecisionSupportSystemCard } from "./DecisionSupportSystemCard";
