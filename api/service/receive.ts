@@ -5,6 +5,28 @@ import { UseValidation } from "../middleware/validation";
 import { generateReceiveItemCode, ReceiveItemDetailRequest, ReceiveItemRequest, ReceiveItemResponse, toReceiveItemResponse, toReceiveItemResponseGetAll } from "../model/order";
 
 export class ReceiveService {
+    /**
+     * @name receiveItemRegister
+     * @description 
+     * This function will be store data into table "receive_items". How to this function works ?
+     * 1. First it will validate request from handler layer (it will return error on middleware if missing or incorrect type value)
+     * 2. After validate it call on prisma (db layer) to save data into table (it will return error on middleware, if have bad request)
+     * 3. After success create, it will response with object ReceiveItemResponse
+     * 
+     * @method POST 
+     * @param request type object request of ReceiveItemRequest
+     * @param uname_create type object request of string (whom created receive item)
+     * 
+     * @returns ReceiveItemResponse
+     * This will return of data recieve item, with some detail like, purchase order detail, and item received detail
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to database
+     * 
+     */
     static async receiveItemRegister(request: ReceiveItemRequest, uname_create: number): Promise<ReceiveItemResponse> {
         const requestValidate = await Validation.validate(UseValidation.RECEIVE_ITEM_REGISTER, request) as ReceiveItemRequest
         const result = await prisma.$transaction(async (tx) => {
@@ -195,6 +217,26 @@ export class ReceiveService {
         return toReceiveItemResponse(result)
     }
 
+    /**
+     * @name receiveItemGetDetail
+     * This function will be get data in table "receive_items" by id condition. How to this function works ?
+     * 1. First it will get request from parameter handler layer
+     * 2. After get id it call on prisma (db layer) to get data into table (it will return error on middleware, if have bad request)
+     * 3. After success get data, it will response with object ReceiveItemResponse
+     * 
+     * @method GET 
+     * @param id object request type integer  
+     * 
+     * @returns ReceiveItemResponse
+     * This will return of data recieve item, with some detail like, purchase order detail, and item received detail
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to database
+     * 
+     */
     static async receiveItemGetDetail(id: number): Promise<ReceiveItemResponse> {
         const result = await prisma.receive_items.findUnique({
             where: {
@@ -236,6 +278,27 @@ export class ReceiveService {
         return toReceiveItemResponse(result)
     }
 
+    /**
+     * @name receiveItemGetAll
+     * This function will be get data from "receive_items". How to this function works ?
+     * 1. First it will get item with custom pagination from query handler (it will return bad request is data null)
+     * 2. After success, it will response custom object
+     *
+     * @method GET 
+     * @param page query for get page
+     * @param perPage query for get data per_page
+     * @param query this for search containing of data (seems like, code, item_name, warheouse_name, and supplier_name)
+     * 
+     * @returns any
+     * This will return of data array recieve item, with some detail like, purchase order detail, and item received detail
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to database
+     * 
+     */
     static async receiveItemGetAll(page: number, perPage: number, query: string) {
         const currentPage = page < 1 ? 1 : page
         const take = perPage < 1 ? 10 : perPage
