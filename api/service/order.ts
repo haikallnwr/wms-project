@@ -140,7 +140,7 @@ export class OrderService {
      * @name purchaseOrderGetAll
      * @description 
      * This function will be get data from "purchase_orders". How to this function works ?
-     * 1. First it will get item with custom pagination from query handler (it will return bad request is data null)
+     * 1. First it will get purchase order with custom pagination from query handler (it will return bad request is data null)
      * 2. After success, it will response custom object
      *
      * @method GET 
