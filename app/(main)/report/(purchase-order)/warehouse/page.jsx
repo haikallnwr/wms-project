@@ -97,15 +97,11 @@ export default function ReportPurchaseOrderByWarehouse() {
 
                 <div className="flex items-center gap-4">
                   {isLoading && <span className="text-sm text-blue-600">Reloading...</span>}
-                  
+
                   {(data?.summary?.data?.length > 0 || data?.detail?.data?.length > 0) && (
-                    <button
-                      onClick={handleDownload}
-                      disabled={isDownloading || isLoading}
-                      className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300 px-3 py-1.5 text-sm font-medium rounded-md hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-300 dark:border-zinc-700 disabled:opacity-50 transition-colors cursor-pointer"
-                    >
+                    <button onClick={handleDownload} disabled={isDownloading || isLoading} className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300 px-3 py-1.5 text-sm font-medium rounded-md hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-300 dark:border-zinc-700 disabled:opacity-50 transition-colors cursor-pointer">
                       <IconDownload size={16} />
-                      {isDownloading ? "Downloading..." : "Export Excel"}
+                      Export Excel
                     </button>
                   )}
                 </div>

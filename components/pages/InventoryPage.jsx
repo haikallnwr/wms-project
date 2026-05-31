@@ -38,7 +38,7 @@ export default function InventoryAdjustmentPage() {
       <UsedItemTable />
 
       {pagination?.total_page > 0 && (
-        <div className="flex items-center justify-between mt-4 mb-12">
+        <div className="flex flex-col md:flex-row items-center md:justify-between gap-3 mt-4 mb-12">
           <div className="text-sm text-zinc-700 dark:text-zinc-200">
             Showing {(pagination.current_page - 1) * (pagination.per_page || 10) + 1}-{Math.min(pagination.current_page * (pagination.per_page || 10), pagination.total_data)} of {pagination.total_data} results
           </div>
