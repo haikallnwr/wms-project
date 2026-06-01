@@ -15,9 +15,9 @@ const Input = forwardRef(({ label, error, type = "text", ...props }, ref) => {
           ref={ref}
           type={isSearch ? "text" : type}
           className={`
-            min-h-[42px] text-sm text-zinc-700 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 dark:text-zinc-400 w-full rounded-lg border py-2 outline-none focus:border-sky-700
+            min-h-[42px] text-sm text-zinc-700 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 dark:text-zinc-400 w-full rounded-lg border py-2 outline-none focus:border-sky-700 transition-all duration-200 ease-in-out focus:shadow-[0_0_0_3px_rgba(52,152,219,0.08)]
             ${isSearch ? "pl-9 pr-3" : "px-3"}
-            ${error ? "border-red-500" : "border-zinc-400 dark:border-zinc-500"}
+            ${error ? "border-red-500 focus:border-red-500" : "border-zinc-400 dark:border-zinc-500"}
           `}
           {...props}
         />

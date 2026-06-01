@@ -1,5 +1,5 @@
 import React from "react";
-import { Package } from "lucide-react";
+import { IconPackage } from "@tabler/icons-react";
 import StatusBadge from "@/components/ui/statusBadge";
 import { getStatusConfig } from "@/lib/statusConfig";
 
@@ -42,7 +42,7 @@ export const detailColumns = [
       return (
         <div>
           <button onClick={() => setOpen(!open)} className="inline-flex items-center gap-1.5 text-[12px] text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-700/50 hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-600 rounded-md px-2.5 py-1 transition-colors">
-            <Package size={13} />
+            <IconPackage size={13} stroke={1.5} />
             <span>{open ? "Hide items" : `${items.length} item${items.length > 1 ? "s" : ""}`}</span>
             <span className={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}>▾</span>
           </button>

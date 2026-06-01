@@ -23,11 +23,10 @@ export default function MultiSelectCustom({ options = [], label, name, value = [
               !bg-transparent
               !rounded-lg
               !border
-              !shadow-none
               !outline-none
               !px-1
-              
-
+              !transition-all !duration-200 !ease-in-out
+              ${state.isFocused ? "!shadow-[0_0_0_3px_rgba(52,152,219,0.08)]" : "!shadow-none"}
               ${error ? "!border-red-500" : state.isFocused ? "!border-sky-700" : "!border-zinc-400 dark:!border-zinc-500"}
             `,
 

@@ -1,11 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import {
-  TrendingUp,
-  TrendingDown,
-  Loader2,
-} from "lucide-react";
+
 
 import {
   Area,

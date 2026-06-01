@@ -46,7 +46,7 @@ export default function LoginForm({ openModal }) {
   };
 
   const passwordAdornment = (
-    <button type="button" className="absolute right-3 bg-none border-none text-zinc-500 dark:text-zinc-400 cursor-pointer flex items-center p-1 transition-colors duration-200 hover:text-[#3498DB]" onClick={() => setShowPassword(!showPassword)} aria-label="Toggle password visibility">
+    <button type="button" className="absolute right-3 bg-none border-none text-zinc-500 dark:text-zinc-400 cursor-pointer flex items-center p-1 transition-colors duration-200 hover:text-sky-700" onClick={() => setShowPassword(!showPassword)} aria-label="Toggle password visibility">
       {showPassword ? <IconEyeOff size={17} /> : <IconEye size={17} />}
     </button>
   );
@@ -61,8 +61,8 @@ export default function LoginForm({ openModal }) {
         disabled={isLoading}
         {...register("uname", {
           onChange: () => {
-            if (errorMsg) clearError();
-            clearErrors("uname");
+            if (errorMsg) clearErrors();
+            clearErrors();
           }
         })}
       />
@@ -78,22 +78,21 @@ export default function LoginForm({ openModal }) {
         {...register("password", {
           onChange: () => {
             if (errorMsg) clearError();
-            clearErrors("password");
+            clearErrors();
           }
         })}
       />
 
       <div className="mb-5 px-2 text-end mt-[-10px]">
-        <button type="button" className="bg-none border-none text-sm text-zinc-400 dark:text-zinc-500 cursor-pointer no-underline inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-blue-400" onClick={openModal}>
-          <IconKey size={16} />
-          Change Password
+        <button type="button" className="bg-none border-none text-sm text-zinc-400 dark:text-zinc-500 cursor-pointer no-underline inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-sky-700" onClick={openModal}>
+          Forgot password?
         </button>
       </div>
 
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full py-3 bg-sky-700 border-none rounded-lg text-sm font-medium tracking-[0.06em] text-white cursor-pointer mt-4 transition-all duration-200 ease-in-out shadow-[0_2px_8px_rgba(52,152,219,0.3)] hover:bg-[#2471A3] hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(52,152,219,0.4)] active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center"
+        className="w-full py-3 bg-sky-700 border-none rounded-lg text-sm tracking-[0.06em] text-white cursor-pointer mt-4 transition-all duration-200 ease-in-out shadow-[0_2px_8px_rgba(52,152,219,0.3)] hover:bg-sky-800 hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(52,152,219,0.4)] active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center"
       >
         {isLoading ? <IconLoader className="animate-spin [animation-duration:2s]" /> : "Login"}
       </button>

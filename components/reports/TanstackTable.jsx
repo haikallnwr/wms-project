@@ -1,5 +1,5 @@
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
-import { Package, Clock, Hash, Building2, Warehouse, Activity } from "lucide-react";
+import { IconBuildingWarehouse } from "@tabler/icons-react";
 
 export default function TanstackTable({ data, columns, loading }) {
   const table = useReactTable({
@@ -41,7 +41,7 @@ export default function TanstackTable({ data, columns, loading }) {
               <tr>
                 <td colSpan={columns.length} className="px-4 py-16 text-center text-zinc-400 dark:text-zinc-500">
                   <div className="flex flex-col items-center gap-2.5">
-                    <Warehouse size={28} strokeWidth={1.2} className="opacity-40" />
+                    <IconBuildingWarehouse size={28} stroke={1.2} className="opacity-40" />
                     <span className="text-[13px]">No data available</span>
                   </div>
                 </td>

@@ -23,10 +23,10 @@ export default function SelectFilter({ options = [], label, name, value, onChang
               dark:!bg-zinc-800
               !rounded-lg
               !border
-              !shadow-none
               !outline-none
               !px-1
-              !transition-colors
+              !transition-all !duration-200 !ease-in-out
+              ${state.isFocused ? "!shadow-[0_0_0_3px_rgba(52,152,219,0.08)]" : "!shadow-none"}
               ${error ? "!border-red-500" : state.isFocused ? "!border-sky-600" : "!border-zinc-300 dark:!border-zinc-600"}
             `,
 
