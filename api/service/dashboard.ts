@@ -8,6 +8,23 @@ import {
 } from "../model/dashboard";
 
 export class DashboardService {
+    /**
+     * @name getItemSummary
+     * @description
+     * Service of return about item summary (qty used) along of inventory adjustment and purchase order. How it works?
+     * 1. It will get range date for count data and aggregate along that range
+     * 2. Count in table purchase_orders and log_items for get summary
+     * 3. After success, will be return numeric of summary used and purchase order
+     * 
+     * @method GET
+     * 
+     * @returns ItemSummaryResponse
+     * return of object ItemSummaryResponse , it will be summary of used_item and purchase order
+     * 
+     * @throws ResponseError
+     * It will return if have error while service failed to get data in db layer
+     * 
+     */
     static async getItemSummary(): Promise<ItemSummaryResponse> {
         const now = new Date();
         const startOfThisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -52,6 +69,25 @@ export class DashboardService {
         );
     }
 
+    /**
+     * @name getUsedItemTrend
+     * @description
+     * Service of return about trend of used item (count by month), it get from table "log_items" with condition is not receive_item. How it works?
+     * 1. It will get range date in 6 month (data get parallel)
+     * 2. After that, data will be aggregate with get in condition start time in 12 month and return monthName & counting used item created by reason 
+     * 3. After success, will be return object UsedItemTrendResponse and have array of reason and trend used item (in month)
+     * 
+     * @method GET
+     * @param request UsedItemTrendQuery
+     * request object of UsedItemTrendQuery for dropdown in frontend
+     * 
+     * @returns UsedItemTrendResponse
+     * return of object UsedItemTrendResponse , it will be summary reason and trend of reason item used (in month)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service failed to get data in db layer
+     * 
+     */
     static async getUsedItemTrend(request: UsedItemTrendQuery): Promise<UsedItemTrendResponse> {
         const now = new Date();
         const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -100,6 +136,22 @@ export class DashboardService {
         );
     }
 
+    /**
+     * @name getUsedItemReasonSummary
+     * @description
+     * Service of return about summary of reason used item, it get from table "log_items" with condition is not receive_item. How it works?
+     * 1. It will get range data and grouping for get summary and qty of summary reason
+     * 2. After success, will be return object UsedItemReasonSummaryResponse and have array of data reason with count of reason used
+     * 
+     * @method GET
+     * 
+     * @returns UsedItemReasonSummaryResponse
+     * return of object UsedItemTrendResponse , it will be summary of used_item
+     * 
+     * @throws ResponseError
+     * It will return if have error while service failed to get data in db layer
+     * 
+     */
     static async getUsedItemReasonSummary(): Promise<UsedItemReasonSummaryResponse> {
         const now = new Date();
         const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -124,6 +176,23 @@ export class DashboardService {
         return toUsedItemReasonSummaryResponse(data);
     }
 
+    /**
+     * @name getPOTrend
+     * @description
+     * Service of return about trend of purchase order (count by month), it get from table "purchase_orders". How it works?
+     * 1. It will get range date in 6 month (data get parallel)
+     * 2. After that, data will be aggregate with get in condition start time in 12 month and return monthName & counting of purchase created 
+     * 3. After success, will be return object POTrendResponse and have array of month and trend create purchase (in month)
+     * 
+     * @method GET
+     * 
+     * @returns POTrendResponse
+     * return of object POTrendResponse , it will be summary month and trend create purchase (in month)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service failed to get data in db layer
+     * 
+     */
     static async getPOTrend(): Promise<POTrendResponse> {
         const now = new Date();
         const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -154,6 +223,22 @@ export class DashboardService {
         return toPOTrendResponse(monthlyData);
     }
 
+    /**
+     * @name getOverallSummary
+     * @description
+     * Service of return about summary all service (item, warehouse, supplier, and categories). How it works?
+     * 1. It will get all data (without condition)
+     * 2. After success, will be return object overallSummaryResponse and have summary of service (count)
+     * 
+     * @method GET
+     * 
+     * @returns overallSummaryResponse
+     * return of object overallSummaryResponse , it will be summary of service
+     * 
+     * @throws ResponseError
+     * It will return if have error while service failed to get data in db layer
+     * 
+     */
     static async getOverallSummary():Promise<overallSummaryResponse> {
         const [total_item, total_warehouse, total_supplier, total_item_categories] = await Promise.all([
             prisma.items.count({ where: { isActive: true } }),
@@ -170,6 +255,22 @@ export class DashboardService {
         );
     }
 
+    /**
+     * @name getRecentActivity
+     * @description
+     * Service of return about list activity of user. How it works?
+     * 1. It will get all data with condition reason activity user is not login, get data user, and create new user
+     * 2. After success, will be return object RecentActivityResponse and have list of activity user (like a create item, receive, etc)
+     * 
+     * @method GET
+     * 
+     * @returns RecentActivityResponse
+     * return of object RecentActivityResponse , it will be return list of activity user (like a create item, receive, etc)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service failed to get data in db layer
+     * 
+     */
     static async getRecentActivity(): Promise<RecentActivityResponse> {
         const activities = await prisma.log_activities.findMany({
             take: 10,
@@ -197,6 +298,22 @@ export class DashboardService {
         return toRecentActivityResponse(mappedActivities);
     }
 
+    /**
+     * @name getItemInOutQuantity
+     * @description
+     * Service of return about in out item of condition inventory adjustment (data from table "log_items"). How it works?
+     * 1. It will get all data with condition of reason log_items
+     * 2. After success, will be return object ItemInOutQuantityResponse and have list of in out item
+     * 
+     * @method GET
+     * 
+     * @returns ItemInOutQuantityResponse
+     * return of object ItemInOutQuantityResponse , it will be return list of in out item
+     * 
+     * @throws ResponseError
+     * It will return if have error while service failed to get data in db layer
+     * 
+     */
     static async getItemInOutQuantity():Promise<ItemInOutQuantityResponse> {
         const now = new Date();
         const start = new Date(now.getFullYear(), now.getMonth(), 1);
