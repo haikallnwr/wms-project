@@ -1,16 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { IconUser, IconEyeOff, IconEye, IconLock, IconLoader, IconKey } from "@tabler/icons-react";
+import { IconUser, IconEyeOff, IconEye, IconLock, IconLoader, IconKey, IconInfoCircle, IconX } from "@tabler/icons-react";
 import { useLogin } from "@/hooks/useAuth";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UseValidation } from "@/api/middleware/validation";
 import LoginInput from "../ui/loginInput";
 
-export default function LoginForm({ openModal }) {
+export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const { loginUser, isLoading, errorMsg, clearError } = useLogin();
+  const [showModal, setShowModal] = useState(false);
 
   const {
     register,
@@ -24,7 +25,7 @@ export default function LoginForm({ openModal }) {
       uname: "",
       password: "",
     },
-    mode: "onChange",
+    mode: "onSubmit",
   });
 
   useEffect(() => {
@@ -83,10 +84,27 @@ export default function LoginForm({ openModal }) {
         })}
       />
 
-      <div className="mb-5 px-2 text-end mt-[-10px]">
-        <button type="button" className="bg-none border-none text-sm text-zinc-400 dark:text-zinc-500 cursor-pointer no-underline inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-sky-700" onClick={openModal}>
+      <div className="mb-5 px-2 text-end mt-[-10px] relative">
+        <button type="button" className="bg-none border-none text-sm text-zinc-400 dark:text-zinc-500 cursor-pointer no-underline inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-sky-700" onClick={() => setShowModal(!showModal)}>
           Forgot password?
         </button>
+        <div className={`absolute top-8 right-0 w-full rounded-lg mt-1 border border-zinc-300 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm transition-all duration-300 ease-in-out origin-top shadow-lg dark:shadow-zinc-950/30 ${showModal ? "opacity-100 scale-100 translate-y-0 visible" : "opacity-0 scale-95 -translate-y-2 invisible pointer-events-none"}`}>
+          <div className="p-5">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <IconInfoCircle size={20}/>
+                <span className="font-medium text-sm">Forgot Password</span>
+              </div>
+              <button type="button" onClick={() => setShowModal(false)} className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 cursor-pointer transition-colors duration-200">
+                <IconX size={16} />
+              </button>
+            </div>
+            <div className="h-px bg-zinc-200 dark:bg-zinc-700 mb-3" />
+            <p className="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed text-start ml-6">
+              Contact your system administrator to reset your password.
+            </p>
+          </div>
+        </div>
       </div>
 
       <button

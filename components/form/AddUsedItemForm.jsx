@@ -8,13 +8,14 @@ import { IconX, IconLoader } from "@tabler/icons-react";
 import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UseValidation } from "@/api/middleware/validation";
-import { useInventory } from "@/hooks/useInventory";
+import { useInventory, useInventoryFetch } from "@/hooks/useInventory";
 import { useItemByWarehouse } from "@/hooks/useItem";
 import { useWarehouseFetch } from "@/hooks/useWarehouse";
 import { useRouter } from "next/navigation";
 
 export default function AddUsedItemForm({ className, onClick }) {
-  const { handleCreate, isLoading, refetch } = useInventory();
+  const { handleCreate, isLoading } = useInventory();
+  const { refetch } = useInventoryFetch();
   const { warehouses } = useWarehouseFetch();
   const router = useRouter();
 
