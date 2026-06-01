@@ -3,7 +3,7 @@
 import Link from "next/link";
 import ToggleTheme from "./ToggleTheme";
 import { usePathname } from "next/navigation";
-import { IconRollercoasterFilled, IconBell, IconHome, IconForklift, IconSettingsSpark, IconCashRegister, IconReportAnalytics, IconUserShield, IconPackageImport, IconChevronDown, IconMenu2Filled, IconXFilled, IconLogout, IconPackage } from "@tabler/icons-react";
+import { IconRollercoasterFilled, IconBell, IconHome, IconSettingsSpark, IconReportAnalytics, IconUserShield, IconPackageImport, IconChevronDown, IconMenu2Filled, IconXFilled, IconLogout, IconPackage, IconShoppingCart, IconServer } from "@tabler/icons-react";
 import { useEffect, useState, useRef } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { capitalize, firstTwoName } from "@/lib/helper";
@@ -137,13 +137,13 @@ export default function Navbar({ serverSession }) {
           </li>
           <li onClick={() => setIsMenuOpen(false)} className={` xl:py-2 xl:border-b-2 ${pathname === "/inventory" ? "xl:border-b-sky-800" : "xl:border-b-transparent"}`}>
             <Link href="/inventory" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/inventory" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
-              <IconForklift size={20} stroke={1.5} />
+              <IconServer size={20} stroke={1.5} />
               <span>Inventory</span>
             </Link>
           </li>
           <li onClick={() => setIsMenuOpen(false)} className={` xl:py-2 xl:border-b-2 ${pathname === "/purchase-order" ? "xl:border-b-sky-800" : "xl:border-b-transparent"}`}>
             <Link href="/purchase-order" className={`flex gap-2 items-center py-3 px-4 ${pathname === "/purchase-order" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200`}>
-              <IconCashRegister size={20} stroke={1.5} />
+              <IconShoppingCart size={20} stroke={1.5} />
               <span>Purchase Order</span>
             </Link>
           </li>
