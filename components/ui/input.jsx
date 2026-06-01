@@ -1,6 +1,7 @@
+import { forwardRef } from "react";
 import { IconSearch } from "@tabler/icons-react";
 
-export default function Input({ label, error, type = "text", ...props }) {
+const Input = forwardRef(({ label, error, type = "text", ...props }, ref) => {
   const isSearch = type === "search";
 
   return (
@@ -11,6 +12,7 @@ export default function Input({ label, error, type = "text", ...props }) {
         {isSearch && <IconSearch size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />}
 
         <input
+          ref={ref}
           type={isSearch ? "text" : type}
           className={`
             min-h-[42px] text-sm text-zinc-700 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 dark:text-zinc-400 w-full rounded-lg border py-2 outline-none focus:border-sky-700
@@ -24,4 +26,7 @@ export default function Input({ label, error, type = "text", ...props }) {
       {error && <p className="text-sm text-red-500 text-end">{error}</p>}
     </div>
   );
-}
+});
+
+Input.displayName = "Input";
+export default Input;

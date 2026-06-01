@@ -4,7 +4,8 @@ import {
     POTrendResponse, RecentActivityResponse, UsedItemReasonSummaryResponse,
     toItemInOutQuantityResponse, toItemSummaryResponse, toOverallSummaryResponse,
     toPOTrendResponse, toRecentActivityResponse, toUsedItemReasonSummaryResponse,
-    toUsedItemTrendResponse, UsedItemTrendQuery, UsedItemTrendResponse 
+    toUsedItemTrendResponse, UsedItemTrendQuery, UsedItemTrendResponse,
+    POStatusSummaryResponse, toPOStatusSummaryResponse
 } from "../model/dashboard";
 
 export class DashboardService {
@@ -337,5 +338,44 @@ export class DashboardService {
         ]);
 
         return toItemInOutQuantityResponse(inResult._sum.qty || 0, outResult._sum.qty || 0);
+    }
+
+    /**
+     * @name getPOStatusSummary
+     * @description
+     * Service of return about purchase order status summary. How it works?
+     * 1. It will get all data with condition created_at in the current month
+     * 2. After success, will be return object POStatusSummaryResponse and have list of status summary
+     * 
+     * @method GET
+     * 
+     * @returns POStatusSummaryResponse
+     * return of object POStatusSummaryResponse , it will be return list of purchase order status summary
+     * 
+     * @throws ResponseError
+     * It will return if have error while service failed to get data in db layer
+     * 
+     */
+    static async getPOStatusSummary(): Promise<POStatusSummaryResponse> {
+        const now = new Date();
+        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+        const endOfMonth = now;
+
+        const results = await prisma.purchase_orders.groupBy({
+            by: ['status'],
+            where: {
+                created_at: { gte: startOfMonth, lte: endOfMonth }
+            },
+            _count: {
+                _all: true
+            }
+        });
+
+        const data = results.map(r => ({
+            status: r.status,
+            count: Number(r._count._all)
+        }));
+
+        return toPOStatusSummaryResponse(data);
     }
 }

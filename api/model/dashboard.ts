@@ -108,3 +108,16 @@ export function toItemInOutQuantityResponse(
         total_out: totalOut
     }
 }
+
+export type POStatusSummaryItem = {
+    status: string
+    count: number
+}
+
+export type POStatusSummaryResponse = {
+    data: POStatusSummaryItem[]
+}
+
+export function toPOStatusSummaryResponse(data: POStatusSummaryItem[]): POStatusSummaryResponse {
+    return { data }
+}

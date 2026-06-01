@@ -83,20 +83,20 @@ export default function Navbar({ serverSession }) {
               <div className="p-2 bg-sky-700 rounded-lg text-white">
                 <IconUserShield size={20} />
               </div>
-              <div className="hidden xl:flex flex-col items-start hover:text-zinc-800 hover:dark:text-zinc-100 transition-all duration-300">
+              <div className="hidden md:flex flex-col items-start hover:text-zinc-800 hover:dark:text-zinc-100 transition-all duration-300">
                 <h2 className="text-sm font-medium">{firstTwoName(user?.name)}</h2>
                 <p className="text-[13px]">{capitalize(user?.role)}</p>
               </div>
             </button>
 
-            <ul className={`hidden xl:block xl:absolute w-full rounded-md xl:mt-3 border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm  transition-all duration-300 origin-top ${profileDropDown ? "opacity-100 scale-100 translate-y-0 visible" : "opacity-0 scale-95 -translate-y-2 invisible"}`}>
-              <li className="pl-11  xl:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                <Link onClick={() => setIsDropDown(false)} href="" className="block w-full">
+            <ul className={`absolute right-0 min-w-[160px] rounded-md mt-3 border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm transition-all duration-300 origin-top ${profileDropDown ? "opacity-100 scale-100 translate-y-0 visible" : "opacity-0 scale-95 -translate-y-2 invisible pointer-events-none"}`}>
+              <li className="px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                <Link onClick={() => setProfileDropDown(false)} href="" className="block w-full">
                   Profile
                 </Link>
               </li>
               <hr className="my-2 mx-2 border-zinc-400/25" />
-              <li className="pl-11 xl:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+              <li className="px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                 <Link
                   onClick={() => {
                     signOut();
@@ -177,11 +177,7 @@ export default function Navbar({ serverSession }) {
                   Category
                 </Link>
               </li>
-              <li onClick={() => setIsMenuOpen(false)} className="pl-11 xl:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                <Link href="" className="block w-full">
-                  Setting
-                </Link>
-              </li>
+             
             </ul>
           </li>
           <li onClick={() => setIsMenuOpen(false)} className={` xl:py-2 xl:border-b-2 ${pathname === "/items" ? "xl:border-b-sky-800" : "xl:border-b-transparent"}`}>

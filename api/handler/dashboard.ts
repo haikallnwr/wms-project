@@ -168,4 +168,27 @@ export class DashboardHandler {
             next(e)
         }
     }   
+
+    static async getPOStatusSummary(req: Request, res: Response, next: NextFunction) {
+        try {
+            const header = req.headers.authorization;
+            const token = await getDetailToken(header as string);
+
+            const result = await DashboardService.getPOStatusSummary();
+
+            Logger.info(`Success get PO status summary, causer by: ${token.id}`, {
+                service: 'DashboardService'
+            });
+
+            res.status(200).json({
+                metadata: {
+                    code: 200,
+                    msg: "Success Get PO Status Summary"
+                },
+                data: result
+            });
+        } catch (e) {
+            next(e)
+        }
+    }
 }

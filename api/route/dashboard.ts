@@ -10,3 +10,4 @@ routerDashboard.get("/po-trend", DashboardHandler.getPOTrend);
 routerDashboard.get("/overall-summary", DashboardHandler.getOverallSummary);
 routerDashboard.get("/recent-activity", DashboardHandler.getRecentActivity);
 routerDashboard.get("/item-in-out-quantity", DashboardHandler.getItemInOutQuantity);
+routerDashboard.get("/po-status-summary", DashboardHandler.getPOStatusSummary);

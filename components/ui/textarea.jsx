@@ -1,9 +1,12 @@
-export default function TextArea({ label, error, rows = 3, ...props }) {
+import { forwardRef } from "react";
+
+const TextArea = forwardRef(({ label, error, rows = 3, ...props }, ref) => {
   return (
     <div className="flex flex-col gap-2">
       <label className="text-sm font-medium text-zinc-700 dark:text-zinc-200">{label}</label>
 
       <textarea
+        ref={ref}
         rows={rows}
         className={`
           text-sm text-zinc-700 dark:text-zinc-400 w-full rounded-lg border px-3 py-2 outline-none
@@ -16,4 +19,7 @@ export default function TextArea({ label, error, rows = 3, ...props }) {
       {error?.message && <p className="text-sm text-red-500 text-end">{error.message}</p>}
     </div>
   );
-}
+});
+
+TextArea.displayName = "TextArea";
+export default TextArea;

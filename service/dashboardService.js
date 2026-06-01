@@ -68,4 +68,13 @@ export const dashboardService = {
       throw parsedError(error.response?.data?.err);
     }
   },
+
+  getPOStatusSummary: async () => {
+    try {
+      const response = await api.get("/api/dashboard/po-status-summary");
+      return response.data;
+    } catch (error) {
+      throw parsedError(error.response?.data?.err);
+    }
+  },
 };

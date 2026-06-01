@@ -73,16 +73,8 @@ export const useItemInOutQuantity = () => {
 
 export const usePurchaseOrderStatus = () => {
   const { data, error, mutate, isLoading } = useSWR(
-    "/api/reports/po-status-summary",
-    async () => {
-      const now = new Date()
-      const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1)
-      const body = {
-        from_date: startOfMonth.toISOString(),
-        to_date: now.toISOString(),
-      }
-      return reportService.getPurchaseOrderSummaryByStatus(body)
-    },
+    "/api/dashboard/po-status-summary",
+    dashboardService.getPOStatusSummary,
     SWR_OPTIONS
   );
   return { data: data?.data || data, error, mutate, isLoading };

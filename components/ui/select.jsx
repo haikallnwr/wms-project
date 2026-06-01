@@ -34,7 +34,7 @@ export default function SelectCustom({ options = [], label, name, value, onChang
               !border
               !border-zinc-300
               dark:!border-zinc-600
-              !bg-zinc-100
+              !bg-zinc-50
               dark:!bg-zinc-800
               !overflow-hidden
             `,
@@ -45,7 +45,7 @@ export default function SelectCustom({ options = [], label, name, value, onChang
               !px-3
               !py-2
               !text-sm
-              ${state.isSelected ? "!bg-zinc-200 dark:!bg-zinc-700 !text-zinc-700 dark:!text-zinc-400" : state.isFocused ? "!bg-zinc-200 dark:!bg-zinc-700 !text-zinc-700 dark:!text-zinc-200" : "!bg-white dark:!bg-zinc-800 !text-zinc-700 dark:!text-zinc-400"}
+              ${state.isSelected ? "!bg-zinc-200 dark:!bg-zinc-700 !text-zinc-700 dark:!text-zinc-400" : state.isFocused ? "!bg-zinc-200 dark:!bg-zinc-700 !text-zinc-700 dark:!text-zinc-200" : "!bg-zinc-50 dark:!bg-zinc-800 !text-zinc-700 dark:!text-zinc-400"}
             `,
 
           placeholder: () => "!text-zinc-400 dark:!text-zinc-500 !text-sm",

@@ -40,8 +40,9 @@ export default function PurchaseOrderChart() {
   const { data } = usePurchaseOrderStatus();
 
   const chartData = useMemo(() => {
-    if (!data) return [];
-    return data.map((item) => ({
+    const actualData = Array.isArray(data) ? data : data?.data;
+    if (!actualData || !Array.isArray(actualData)) return [];
+    return actualData.map((item) => ({
       status: item.status,
       count: item.count,
       fill: STATUS_CONFIG[item.status]?.color || "var(--chart-1)",

@@ -28,7 +28,7 @@ export default function PurchaseOrderDetail({ className, onClick, po }) {
             <div className="flex flex-col gap-6 p-6 border bg-zinc-50 dark:bg-zinc-900/30 border-zinc-300 dark:border-zinc-600 rounded-xl">
               <div className="flex items-center gap-4">
                 <IconFileInvoice className="text-white p-1 bg-sky-700 rounded-lg" size={36} />
-                <p className="text-xl text-zinc-700 dark:text-zinc-200 font-medium">{purchaseOrderDetail?.code}</p>
+                <p className="text-lg text-zinc-700 dark:text-zinc-200 font-medium">{purchaseOrderDetail?.code}</p>
               </div>
 
               <div className="grid grid-cols-2 gap-6 ">
