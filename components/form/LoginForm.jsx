@@ -57,6 +57,7 @@ export default function LoginForm() {
       <LoginInput
         label="Username"
         icon={IconUser}
+        required
         placeholder="Enter your username"
         error={errors.uname?.message}
         disabled={isLoading}
@@ -71,6 +72,7 @@ export default function LoginForm() {
       <LoginInput
         label="Password"
         icon={IconLock}
+        required
         type={showPassword ? "text" : "password"}
         placeholder="Enter your password"
         error={errors.password?.message}

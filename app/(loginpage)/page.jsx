@@ -44,10 +44,6 @@ export default function LoginPage() {
         </div>
       </div>
 
-     
-      {showModal && (
-       <div></div>
-      )}
     </>
   );
 }
