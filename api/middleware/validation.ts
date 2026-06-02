@@ -4,7 +4,9 @@ import z, { ZodType } from "zod";
 export class UseValidation {
     static readonly USER_REGISTER: ZodType = z.object({
         uname: z.string(),
-        full_name: z.string(),
+        full_name: z.string().
+            refine((value) => /^[a-zA-Z]+[-'s]?[a-zA-Z ]+$/.test(value ?? ""), 'Fullname should contain only alphabets')
+            .min(2, 'Atleast full name have 2 alphabet'),
         city: z.string(),
         password: z.string().min(8),
         role: z.enum(Object.values(RoleUser) as [RoleUser, ...RoleUser[]])
