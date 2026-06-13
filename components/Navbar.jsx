@@ -7,16 +7,22 @@ import { IconRollercoasterFilled, IconBell, IconHome, IconSettingsSpark, IconRep
 import { useEffect, useState, useRef } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { capitalize, firstTwoName } from "@/lib/helper";
+import { useNotification } from "@/components/provider/NotificationProvider";
+import NotificationDropdown from "@/components/NotificationDropdown";
 
 export default function Navbar({ serverSession }) {
   const [isDropDown, setIsDropDown] = useState(false);
   const [profileDropDown, setProfileDropDown] = useState(false);
   const [reportDropDown, setReportDropDown] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
 
   const managementDropDownRef = useRef(null);
   const profileDropDownRef = useRef(null);
   const reportDropDownRef = useRef(null);
+  const notifRef = useRef(null);
+
+  const { notifications, unreadCount, mounted, markAllRead } = useNotification();
 
   const { data: clientSession } = useSession();
   const user = clientSession?.user || serverSession?.user;
@@ -40,6 +46,10 @@ export default function Navbar({ serverSession }) {
 
       if (reportDropDownRef.current && !reportDropDownRef.current.contains(event.target)) {
         setReportDropDown(false);
+      }
+
+      if (notifRef.current && !notifRef.current.contains(event.target)) {
+        setNotifOpen(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -72,11 +82,25 @@ export default function Navbar({ serverSession }) {
           <li>
             <ToggleTheme />
           </li>
-          <li>
-            <button className="relative cursor-pointer">
-              <div className="absolute w-2.5 h-2.5 ml-5 -mt-2 rounded-full bg-red-500 animate-pulse"></div>
+          {/* Notification Bell */}
+          <li ref={notifRef} className="relative">
+            <button
+              id="notif-bell-btn"
+              onClick={() => {
+                setNotifOpen((prev) => !prev);
+                markAllRead();
+              }}
+              className="relative cursor-pointer p-1 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-700/40 transition-colors duration-200"
+            >
+              {mounted && notifications.length > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-4 h-4 px-0.5 rounded-full bg-red-500 text-white text-[9px] font-semibold flex items-center justify-center animate-pulse">
+                  {notifications.length > 9 ? "9+" : notifications.length}
+                </span>
+              )}
               <IconBell stroke={1.5} />
             </button>
+
+            <NotificationDropdown open={notifOpen} />
           </li>
           <li ref={profileDropDownRef} className="relative">
             <button onClick={() => setProfileDropDown((prev) => !prev)} className="flex items-center gap-2 cursor-pointer">

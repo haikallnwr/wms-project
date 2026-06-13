@@ -1,17 +1,30 @@
 "use client";
 import { useUserFetch, useUser } from "@/hooks/useUser";
-import { IconEditCircle, IconLoader } from "@tabler/icons-react";
+import { useState, useRef, useEffect } from "react";
+import { IconChevronDown, IconEditCircle, IconLoader } from "@tabler/icons-react";
 import RegisterUserForm from "../form/RegisterUserForm";
 import StatusBadge from "../ui/statusBadge";
 
 export default function UserTable() {
   const { users, isFetching } = useUserFetch();
   const { handleUpdate, openForm, closeForm, isFormOpen, selectedUser, isLoading } = useUser();
+  const [activeAction, setActiveAction] = useState(null);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setActiveAction(null);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <>
-      <div className="w-full rounded-xl border overflow-hidden border-zinc-300 dark:border-zinc-700 mb-16">
-        <div className="overflow-x-auto">
+      <div className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 mb-16">
+        <div>
           <table className="w-full text-sm min-w-250">
             <thead className="border-b border-zinc-300 dark:border-zinc-700 bg-zinc-50 text-zinc-700 dark:text-zinc-200 dark:bg-zinc-800">
               <tr className="text-left uppercase">
@@ -38,7 +51,7 @@ export default function UserTable() {
                   <td colSpan="6" className="text-center py-8 text-zinc-500">No users found.</td>
                 </tr>
               ) : (
-                users.map((u, index) => (
+                  users.map((u, index) => (
                   <tr key={u.id} className={`bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100/50 dark:hover:bg-zinc-600/25 transition-colors text-left border-b border-zinc-200 dark:border-zinc-700/50`}>
                     <td className="py-3 px-6 font-medium">{u.full_name}</td>
                     <td className="py-3 px-4">{u.uname}</td>
@@ -53,14 +66,26 @@ export default function UserTable() {
                         <StatusBadge config={{ label: u.isActive ? "Active" : "Inactive", color: u.isActive ? "emerald" : "rose" }} />
                       </div>
                     </td>
-                    <td className="py-3 px-4">
-                      <button 
-                        onClick={() => openForm(u)} 
-                        className="py-1 px-2 text-sm text-zinc-500 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-700/50 dark:text-zinc-300 dark:hover:bg-zinc-700 border border-zinc-300 dark:border-zinc-600 transition-colors rounded-lg flex items-center gap-2 cursor-pointer w-max"
+                    <td className="py-3 px-4 relative" ref={activeAction === u.id ? dropdownRef : null}>
+                      <button
+                        onClick={() => setActiveAction(activeAction === u.id ? null : u.id)}
+                        className="py-1 px-2 text-sm text-zinc-500 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-700/50 dark:text-zinc-300 dark:hover:bg-zinc-700 border border-zinc-300 dark:border-zinc-600 transition-colors rounded-lg flex items-center gap-2 cursor-pointer"
                       >
-                        <IconEditCircle size={16} />
-                        Update
+                        Action
+                        <IconChevronDown size={12} />
                       </button>
+
+                      <ul className={`absolute ${index >= users.length - 2 ? "bottom-11 origin-bottom" : "origin-top"} right-7 w-max rounded-md mt-1 border border-zinc-400/25 bg-white dark:bg-zinc-800 dark:border-zinc-600/25 overflow-hidden z-10 text-sm transition-all duration-200 ease-in-out ${activeAction === u.id ? "opacity-100 scale-100 translate-y-0 visible" : "opacity-0 scale-95 -translate-y-2 invisible"}`}>
+                        <li className="px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
+                          <button
+                            onClick={() => { setActiveAction(null); openForm(u); }}
+                            className="w-full text-left flex items-center gap-1 cursor-pointer"
+                          >
+                            <IconEditCircle size={16} />
+                            Update
+                          </button>
+                        </li>
+                      </ul>
                     </td>
                   </tr>
                 ))

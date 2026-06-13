@@ -23,8 +23,8 @@ export default function SupplierTable() {
 
   return (
     <>
-      <div className="w-full rounded-xl border overflow-hidden border-zinc-300 dark:border-zinc-700 mb-16">
-        <div className="overflow-x-auto">
+      <div className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 mb-16">
+        <div>
           <table className="w-full text-sm min-w-250">
             <thead className="border-b border-zinc-300 dark:border-zinc-700 bg-zinc-50 text-zinc-700 dark:text-zinc-200 dark:bg-zinc-800">
               <tr className="text-left uppercase">
@@ -65,7 +65,7 @@ export default function SupplierTable() {
                     </button>
 
                     <ul
-                      className={`absolute ${index === suppliers.length - 1 || index === suppliers.length - 2 ? "bottom-11 origin-bottom" : "origin-top"} right-7  w-max rounded-md mt-1 border border-zinc-400/25 bg-white dark:bg-zinc-800 dark:border-zinc-600/25 overflow-hidden z-10 text-sm transition-all duration-200 ease-in-out ${activeAction === s.id ? "opacity-100 scale-100 translate-y-0 visible" : "opacity-0 scale-95 -translate-y-2 invisible"}`}
+                      className={`absolute ${index >= suppliers.length - 2 ? "bottom-11 origin-bottom" : "origin-top"} right-7  w-max rounded-md mt-1 border border-zinc-400/25 bg-white dark:bg-zinc-800 dark:border-zinc-600/25 overflow-hidden z-10 text-sm transition-all duration-200 ease-in-out ${activeAction === s.id ? "opacity-100 scale-100 translate-y-0 visible" : "opacity-0 scale-95 -translate-y-2 invisible"}`}
                     >
                       <li className="px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                         <button

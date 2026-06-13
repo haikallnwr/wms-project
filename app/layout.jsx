@@ -3,6 +3,7 @@ import "@/app/globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import ThemeProvider from "@/components/provider/ThemeProvider";
 import AuthProvider from "@/components/provider/AuthProvider";
+import { NotificationProvider } from "@/components/provider/NotificationProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,8 +26,10 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col text-zinc-500 bg-zinc-100 dark:text-zinc-400 dark:bg-zinc-800/55">
         <AuthProvider>
           <ThemeProvider>
-            {children}
-            <Toaster />
+            <NotificationProvider>
+              {children}
+              <Toaster />
+            </NotificationProvider>
           </ThemeProvider>
         </AuthProvider>
       </body>

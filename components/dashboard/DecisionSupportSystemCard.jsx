@@ -51,14 +51,14 @@ export default function DecisionSupportSystemCard() {
         );
       case "MEDIUM":
         return (
-          <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-amber-700 dark:bg-amber-900/30">
-            <IconTrendingUp size={20} className="text-amber-600 dark:text-amber-400" />
+          <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-amber-700">
+            <IconTrendingUp size={20} className="text-white" />
           </div>
         );
       case "LOW":
         return (
-          <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-green-100 dark:bg-green-900/30">
-            <IconInfoCircle size={20} className="text-green-600 dark:text-green-400" />
+          <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-green-700">
+            <IconInfoCircle size={20} className="text-white" />
           </div>
         );
       default:
