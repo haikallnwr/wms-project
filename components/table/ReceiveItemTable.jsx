@@ -32,7 +32,7 @@ export default function ReceiveItemTable() {
 
   return (
     <>
-      <div className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700">
+      <div className="w-full rounded-xl overflow-hidden border border-zinc-300 dark:border-zinc-700">
         <div>
           <table className="w-full text-sm min-w-250">
             <thead className="border-b border-zinc-300 dark:border-zinc-700 bg-zinc-50 text-zinc-700 dark:text-zinc-200 dark:bg-zinc-800">
@@ -70,18 +70,20 @@ export default function ReceiveItemTable() {
                     <td className="py-3 px-4">{ri.receive_name}</td>
 
                     <td className="py-3 px-4 relative" ref={activeAction === ri.id ? dropdownRef : null}>
-                      <button
-                        onClick={() => setActiveAction(activeAction === ri.id ? null : ri.id)}
-                        className="py-1 px-2 text-sm text-zinc-500 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-700/50 dark:text-zinc-300 dark:hover:bg-zinc-700 border border-zinc-300 dark:border-zinc-600 transition-colors rounded-lg flex items-center gap-2 cursor-pointer"
-                      >
+                      <button onClick={() => setActiveAction(activeAction === ri.id ? null : ri.id)} className="py-1 px-2 text-sm text-zinc-500 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-700/50 dark:text-zinc-300 dark:hover:bg-zinc-700 border border-zinc-300 dark:border-zinc-600 transition-colors rounded-lg flex items-center gap-2 cursor-pointer">
                         Action
                         <IconChevronDown size={12} />
                       </button>
 
-                      <ul className={`absolute ${index >= receiveItems.length - 2 ? "bottom-11 origin-bottom" : "origin-top"} right-7 w-max rounded-md mt-1 border border-zinc-400/25 bg-white dark:bg-zinc-800 dark:border-zinc-600/25 overflow-hidden z-10 text-sm transition-all duration-200 ease-in-out ${activeAction === ri.id ? "opacity-100 scale-100 translate-y-0 visible" : "opacity-0 scale-95 -translate-y-2 invisible"}`}>
+                      <ul
+                        className={`absolute ${index >= receiveItems.length - 2 ? "bottom-11 origin-bottom" : "origin-top"} right-15 w-max rounded-md mt-1 border border-zinc-400/25 bg-white dark:bg-zinc-800 dark:border-zinc-600/25 overflow-hidden z-10 text-sm transition-all duration-200 ease-in-out ${activeAction === ri.id ? "opacity-100 scale-100 translate-y-0 visible" : "opacity-0 scale-95 -translate-y-2 invisible"}`}
+                      >
                         <li className="px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
                           <button
-                            onClick={() => { setActiveAction(null); openDetailItem(ri); }}
+                            onClick={() => {
+                              setActiveAction(null);
+                              openDetailItem(ri);
+                            }}
                             className="w-full text-left flex items-center gap-1 cursor-pointer"
                           >
                             <IconEyeSearch size={16} />
