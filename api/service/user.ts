@@ -59,83 +59,6 @@ export class UserService {
     }
 
     /**
-     * @name getMe
-     * @description 
-     * This function will be store data into table "users" with conditon uname users. How to this function works ?
-     * 1. First it will validate token from handler layer and get uname of users
-     * 2. After validate it call on prisma (db layer) to save data into table (it will return error on middleware, if have bad request)
-     * 3. After success create, it will response with object UserResponse
-     * 
-     * @method GET 
-     * @param uname object request type string  
-     * 
-     * @returns UserResponse
-     * It will return data user
-     * 
-     * @throws ValidationError
-     * It will throw error if validation of request have error (like: error of value request, or missing field)
-     * 
-     * @throws ResponseError
-     * It will return if have error while service process to database
-     *
-     */
-    static async getMe(uname: string): Promise<UserResponse> {
-        const response = await prisma.users.findUnique({
-            where: {
-                uname: uname
-            }
-        })
-
-        if (!response) {
-            throw new ResponseError(404, "Uname not found")
-        }
-
-        return toUserResponse(response)
-    }
-
-     /**
-     * @name userLogin
-     * @description 
-     * This function will be get data into table "users". How to this function works ?
-     * 1. First it will validate request from handler layer (it will return error on middleware if missing or incorrect type value)
-     * 2. After validate it call on prisma (db layer) to save data into table (it will return error on middleware, if have bad request)
-     * 3. After success create, it will response with object UserResponse
-     * 4. In handler will be generate token for authorization all service
-     * 
-     * @method POST 
-     * @param request object request type UserLogin   
-     * 
-     * @returns UserResponse
-     * It will return data user
-     * 
-     * @throws ValidationError
-     * It will throw error if validation of request have error (like: error of value request, or missing field)
-     * 
-     * @throws ResponseError
-     * It will return if have error while service process to database
-     *
-     */
-    static async userLogin(request: UserLogin): Promise<UserResponse> {
-        const loginValidate = Validation.validate(UseValidation.USER_LOGIN, request) as UserLogin
-        const response = await prisma.users.findUnique({
-            where: {
-                uname: loginValidate.uname
-            }
-        })
-
-        if (!response) {
-            throw new ResponseError(404, "Uname not found")
-        }
-
-        const checkHashPassword = await bcrypt.compare(loginValidate.password, response.password)
-        if (!checkHashPassword) {
-            throw new ResponseError(404, "Password Not Matched")
-        }
-
-        return toUserResponse(response)
-    }
-
-    /**
      * @name update
      * @description 
      * This function will be update data into table "users" with conditon id users and custom request data. How to this function works ?
@@ -258,4 +181,83 @@ export class UserService {
 
         return toUserResponse(response)
     }
+    
+    /**
+     * @name getMe
+     * @description 
+     * This function will be store data into table "users" with conditon uname users. How to this function works ?
+     * 1. First it will validate token from handler layer and get uname of users
+     * 2. After validate it call on prisma (db layer) to save data into table (it will return error on middleware, if have bad request)
+     * 3. After success create, it will response with object UserResponse
+     * 
+     * @method GET 
+     * @param uname object request type string  
+     * 
+     * @returns UserResponse
+     * It will return data user
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to database
+     *
+     */
+    static async getMe(uname: string): Promise<UserResponse> {
+        const response = await prisma.users.findUnique({
+            where: {
+                uname: uname
+            }
+        })
+
+        if (!response) {
+            throw new ResponseError(404, "Uname not found")
+        }
+
+        return toUserResponse(response)
+    }
+
+     /**
+     * @name userLogin
+     * @description 
+     * This function will be get data into table "users". How to this function works ?
+     * 1. First it will validate request from handler layer (it will return error on middleware if missing or incorrect type value)
+     * 2. After validate it call on prisma (db layer) to save data into table (it will return error on middleware, if have bad request)
+     * 3. After success create, it will response with object UserResponse
+     * 4. In handler will be generate token for authorization all service
+     * 
+     * @method POST 
+     * @param request object request type UserLogin   
+     * 
+     * @returns UserResponse
+     * It will return data user
+     * 
+     * @throws ValidationError
+     * It will throw error if validation of request have error (like: error of value request, or missing field)
+     * 
+     * @throws ResponseError
+     * It will return if have error while service process to database
+     *
+     */
+    static async userLogin(request: UserLogin): Promise<UserResponse> {
+        const loginValidate = Validation.validate(UseValidation.USER_LOGIN, request) as UserLogin
+        const response = await prisma.users.findUnique({
+            where: {
+                uname: loginValidate.uname
+            }
+        })
+
+        if (!response) {
+            throw new ResponseError(404, "Uname not found")
+        }
+
+        const checkHashPassword = await bcrypt.compare(loginValidate.password, response.password)
+        if (!checkHashPassword) {
+            throw new ResponseError(404, "Password Not Matched")
+        }
+
+        return toUserResponse(response)
+    }
+
+    
 }

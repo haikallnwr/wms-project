@@ -216,41 +216,6 @@ export default function Navbar({ serverSession }) {
               <span>Receive Items</span>
             </Link>
           </li>
-          <li ref={reportDropDownRef} className={`xl:relative xl:py-2 xl:border-b-2 ${pathname === "/report/warehouse" || pathname === "/report/item" || pathname === "/report/status" ? "xl:border-b-sky-800" : "xl:border-b-transparent"}`}>
-            <button
-              onClick={() => setReportDropDown(!reportDropDown)}
-              className={`flex gap-2 items-center py-3 px-4 ${pathname === "/report/warehouse" || pathname === "/report/item" || pathname === "/report/status" ? "rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-700/25 dark:text-zinc-200" : "rounded-md hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-700/25 dark:hover:text-zinc-200"} transition-colors duration-200 cursor-pointer`}
-            >
-              <IconReportAnalytics size={20} stroke={1.5} />
-              <span className="flex items-center gap-1">
-                <span>Reports</span>
-                <IconChevronDown size={12} />
-              </span>
-            </button>
-
-            <ul className={`xl:absolute w-max rounded-md xl:mt-3 xl:border border-zinc-400/25 dark:border-zinc-600/25 bg-white dark:bg-zinc-800 overflow-hidden z-10 text-sm  transition-all duration-300  ease-in-out origin-top ${reportDropDown ? "opacity-100 scale-100 translate-y-0 visible max-h-100" : "opacity-0 scale-95 -translate-y-2 invisible max-h-0"}`}>
-              <li onClick={() => setIsMenuOpen(false)} className="pl-11  xl:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                <Link onClick={() => setReportDropDown(false)} href="/report/warehouse" className="block w-full">
-                  Purchase Order by Warehouse
-                </Link>
-              </li>
-              <li onClick={() => setIsMenuOpen(false)} className="pl-11  xl:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                <Link onClick={() => setReportDropDown(false)} href="/report/item" className="block w-full">
-                  Purchase Order by Item
-                </Link>
-              </li>
-              <li onClick={() => setIsMenuOpen(false)} className="pl-11 xl:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                <Link onClick={() => setReportDropDown(false)} href="/report/status" className="block w-full">
-                  Purchase Order by Status
-                </Link>
-              </li>
-              <li onClick={() => setIsMenuOpen(false)} className="pl-11 xl:px-4 py-2 hover:bg-zinc-200 dark:hover:bg-zinc-700/25">
-                <Link onClick={() => setReportDropDown(false)} href="/report/receive-item" className="block w-full">
-                  Receive Items
-                </Link>
-              </li>
-            </ul>
-          </li>
         </ul>
       </div>
     </nav>
